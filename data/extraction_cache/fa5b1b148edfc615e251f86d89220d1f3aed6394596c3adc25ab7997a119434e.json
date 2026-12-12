@@ -1,0 +1,186 @@
+{
+  "api": "responses",
+  "cache_key": "fa5b1b148edfc615e251f86d89220d1f3aed6394596c3adc25ab7997a119434e",
+  "cost_usd": "0.000760",
+  "created_at": "2026-12-12T19:12:20.968730Z",
+  "document": {
+    "credit": null,
+    "customer": {
+      "attention_or_requester": null,
+      "bill_to_address_lines": [],
+      "bill_to_name": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "cost_center_or_department": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "references": [
+        {
+          "kind": "original_invoice",
+          "label_as_printed": "invoice",
+          "value": {
+            "evidence": "Our records show invoice TCS-24006 dated 10/31/2026 remains unpaid.",
+            "page": 1,
+            "status": "present",
+            "value": "TCS-24006"
+          }
+        }
+      ],
+      "service_period": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "ship_to": null
+    },
+    "document_type": "past_due_reminder",
+    "document_type_evidence": "PAST DUE REMINDER (SECOND NOTICE)",
+    "embedded_instructions": [],
+    "extraction_notes": [],
+    "identification": {
+      "document_date": {
+        "evidence": "Date: 12/08/2026",
+        "page": 1,
+        "status": "present",
+        "value": "12/08/2026"
+      },
+      "document_number": {
+        "evidence": "Reminder No: TCS-R-2201",
+        "page": 1,
+        "status": "present",
+        "value": "TCS-R-2201"
+      },
+      "document_number_label": "Reminder No",
+      "due_date": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "is_past_due_notice": true,
+      "is_reprint": false,
+      "is_revised": false,
+      "relevant_pages": [
+        1
+      ],
+      "replaces_document_number": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "status_indicator_text": [
+        "PAST DUE REMINDER (SECOND NOTICE)"
+      ],
+      "terms": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "title_as_printed": "PAST DUE REMINDER (SECOND NOTICE)"
+    },
+    "line_items": [],
+    "totals": {
+      "amount_due": {
+        "evidence": "Amount Due: $9,912.40",
+        "page": 1,
+        "status": "present",
+        "value": "$9,912.40"
+      },
+      "currency": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "discount_amount": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "freight_or_delivery": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "other_charges": [],
+      "subtotal": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "tax_amount": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "tax_rate": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "total": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      }
+    },
+    "vendor": {
+      "address_lines": [],
+      "bank_details_text": null,
+      "bank_number_ending": null,
+      "email": null,
+      "name": {
+        "evidence": "Tessaract Cloud Services, Inc.",
+        "page": 1,
+        "status": "present",
+        "value": "Tessaract Cloud Services, Inc."
+      },
+      "payment_change_requests": [],
+      "phone": null,
+      "remit_to_address_lines": [],
+      "remit_to_name": null,
+      "tax_id": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      }
+    }
+  },
+  "document_sha256": "96528f5240fb0389774246e4fcb3d583dbd0005495aa32bdf613144a8daea9b0",
+  "evidence_basis": "text_layer",
+  "extraction_id": "353d1a912c8e413b81dbfbc8474ef6f5",
+  "latency_ms": 8163,
+  "model_reported": "gpt-6-luna",
+  "model_requested": "gpt-6-luna",
+  "prompt_sha256": "08ade468d70bc92b672d9102501b46aa931ea41a0d44855fee25b0954f0b627e",
+  "prompt_version": "extract_v1",
+  "provider": "openai",
+  "request_id": "req_602b0c93206744c1ae41fd00952bf824",
+  "response_id": "resp_0c00ea25ee732158016b1d9c8e5f4487d2b5f5f7e220c2ca6f",
+  "schema_sha256": "d0a3976f141e0f1a9740bb1af6c9e15f94c43cb508dcf88888adedd4a23c3609",
+  "schema_version": 1,
+  "source_filename": "F12_past_due_reminder.pdf",
+  "text_layer_available": true,
+  "usage": {
+    "cached_input_tokens": 3546,
+    "input_tokens": 3676,
+    "output_tokens": 1424,
+    "reasoning_tokens": 370
+  }
+}

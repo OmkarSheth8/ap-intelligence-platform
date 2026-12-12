@@ -1,0 +1,9 @@
+contract_id,vendor_id,kind,description,start_date,end_date,billing,monthly_amount,not_to_exceed,department,account,status
+CTR-2024-011,VND-0107,lease,Headquarters and production facility lease,2024-07-01,2029-06-30,monthly,28500.00,1710000.00,FAC,6100,active
+CTR-2026-003,VND-0109,service,Cloud hosting and data platform (usage-based),2026-01-01,2026-12-31,monthly,,150000.00,ITS,6250,active
+CTR-2026-005,VND-0114,service,Janitorial and building maintenance,2026-01-01,2026-12-31,monthly,6200.00,74400.00,FAC,6700,active
+CTR-2026-006,VND-0120,service,Managed IT help desk,2026-01-01,2026-12-31,monthly,3400.00,40800.00,ITS,6250,active
+CTR-2025-019,VND-0105,subscription,"Analytics platform subscription, calendar 2026",2026-01-01,2026-12-31,annual,,30000.00,ITS,6200,active
+CTR-2026-007,VND-0105,subscription,"Analytics platform subscription, calendar 2027 (renewal)",2027-01-01,2027-12-31,annual,,36000.00,ITS,6200,active
+ENG-2026-002,VND-0112,engagement,Annual financial statement audit and quarterly reviews,2026-01-15,2026-12-31,as_incurred,,68000.00,FIN,6310,active
+ENG-2026-004,VND-0104,engagement,"Outside general counsel, flat monthly fee",2026-01-01,2026-12-31,monthly,5000.00,60000.00,LEG,6300,active

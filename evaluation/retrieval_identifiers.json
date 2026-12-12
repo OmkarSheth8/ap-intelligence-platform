@@ -1,0 +1,14 @@
+{
+ "notice": "Questions that name a record by its exact identifier. Written 2026-12-12 after the comparison showed vector and hybrid ranking missing PO-2026-0412 (R28), and before the identifier rule was measured. Read only by tools/evaluate.py.",
+ "written": "2026-12-12",
+ "questions": [
+  {"id": "I01", "question": "Who approved PO-2026-0161 and when was it ordered?", "relevant": ["PO-2026-0161"]},
+  {"id": "I02", "question": "What is on purchase order PO-2026-0420?", "relevant": ["PO-2026-0420"]},
+  {"id": "I03", "question": "Status and default account of VND-0119?", "relevant": ["VND-0119"]},
+  {"id": "I04", "question": "Tell me about vendor VND-0116.", "relevant": ["VND-0116"]},
+  {"id": "I05", "question": "What period does CTR-2025-019 cover and how is it billed?", "relevant": ["CTR-2025-019"]},
+  {"id": "I06", "question": "Is PO-2026-0303 still open?", "relevant": []},
+  {"id": "I07", "question": "Which department ordered under PO-2026-0067?", "relevant": ["PO-2026-0067"]},
+  {"id": "I08", "question": "What is the not-to-exceed amount on ENG-2026-002?", "relevant": ["ENG-2026-002"]}
+ ]
+}

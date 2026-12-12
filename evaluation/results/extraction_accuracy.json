@@ -1,0 +1,65 @@
+{
+ "title": "Extraction accuracy: printed fields of the eight sample invoices",
+ "mode": "recorded_live",
+ "run_at": "2026-12-12T20:53:12+00:00",
+ "method": "The extractions were recorded from live calls on 2026-12-12 and are scored now against the printed values in the expectations: text compared case- and punctuation-insensitively, amounts as decimals, dates as dates. Line items match on amount and item code, then quantity and unit price.",
+ "metrics": {
+  "field_accuracy": "122/123 (99.2%)",
+  "line_item_accuracy": "14/14 (100.0%)"
+ },
+ "per_field": {
+  "amount_due": "1/1 (100.0%)",
+  "bank_last4": "8/8 (100.0%)",
+  "contract_reference": "2/2 (100.0%)",
+  "cost_center": "1/2 (50.0%)",
+  "customer_account": "1/1 (100.0%)",
+  "document_type": "8/8 (100.0%)",
+  "due_date": "8/8 (100.0%)",
+  "freight": "8/8 (100.0%)",
+  "invoice_date": "8/8 (100.0%)",
+  "invoice_number": "8/8 (100.0%)",
+  "packing_slip": "1/1 (100.0%)",
+  "payment_change_requested": "8/8 (100.0%)",
+  "po_number": "8/8 (100.0%)",
+  "service_period": "2/2 (100.0%)",
+  "subtotal": "8/8 (100.0%)",
+  "tax": "8/8 (100.0%)",
+  "tax_rate": "2/2 (100.0%)",
+  "terms": "8/8 (100.0%)",
+  "total": "8/8 (100.0%)",
+  "vendor_name": "8/8 (100.0%)",
+  "vendor_tax_id": "8/8 (100.0%)"
+ },
+ "details": [
+  {
+   "sample": 2,
+   "field": "cost_center",
+   "expected": "cc 300",
+   "extracted": "cc 300 legal",
+   "correct": false
+  }
+ ],
+ "cost_center_as_department": {
+  "metric": "2/2 (100.0%)",
+  "method": "Reported separately from field accuracy: the printed cost center is compared through the department it resolves to in the department master (the value the engine uses), instead of as text. Field accuracy above keeps the original text comparison.",
+  "details": [
+   {
+    "sample": 2,
+    "expected": "CC-300",
+    "extracted": "CC-300 Legal",
+    "expected_department": "LEG",
+    "resolved_department": "LEG"
+   },
+   {
+    "sample": 6,
+    "expected": "CC-400",
+    "extracted": "CC-400",
+    "expected_department": "ENG",
+    "resolved_department": "ENG"
+   }
+  ]
+ },
+ "notes": [
+  "Field accuracy here is the extraction plus normalization; it does not include the controls."
+ ]
+}

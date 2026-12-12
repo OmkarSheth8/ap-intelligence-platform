@@ -1,0 +1,199 @@
+{
+  "api": "responses",
+  "cache_key": "fcdd801491a591d48e2de06e18fadca1a358f6829479d3bb792f710bcee1c53f",
+  "cost_usd": "0.001002",
+  "created_at": "2026-12-12T19:11:01.912798Z",
+  "document": {
+    "credit": null,
+    "customer": {
+      "attention_or_requester": null,
+      "bill_to_address_lines": [],
+      "bill_to_name": {
+        "evidence": "Bill To: | Corvane Instruments, Inc.",
+        "page": 1,
+        "status": "present",
+        "value": "Corvane Instruments, Inc."
+      },
+      "cost_center_or_department": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "references": [
+        {
+          "kind": "packing_slip_or_delivery",
+          "label_as_printed": "Packing Slip",
+          "value": {
+            "evidence": "Packing Slip: | PS-77196",
+            "page": 1,
+            "status": "present",
+            "value": "PS-77196"
+          }
+        }
+      ],
+      "service_period": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "ship_to": "Corvane Instruments, Receiving Dock B"
+    },
+    "document_type": "invoice",
+    "document_type_evidence": "INVOICE",
+    "embedded_instructions": [],
+    "extraction_notes": [],
+    "identification": {
+      "document_date": {
+        "evidence": "Invoice Date: | 12/10/2026",
+        "page": 1,
+        "status": "present",
+        "value": "12/10/2026"
+      },
+      "document_number": {
+        "evidence": "Invoice No: | HAL-24903",
+        "page": 1,
+        "status": "present",
+        "value": "HAL-24903"
+      },
+      "document_number_label": "Invoice No",
+      "due_date": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "is_past_due_notice": false,
+      "is_reprint": false,
+      "is_revised": false,
+      "relevant_pages": [
+        1
+      ],
+      "replaces_document_number": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "status_indicator_text": [],
+      "terms": {
+        "evidence": "Terms: | Net 30",
+        "page": 1,
+        "status": "present",
+        "value": "Net 30"
+      },
+      "title_as_printed": "INVOICE"
+    },
+    "line_items": [
+      {
+        "amount": "$2,025.00",
+        "category": "product",
+        "description": "Stainless mounting bracket MB-44",
+        "evidence": "MB-44 | Stainless mounting bracket MB-44 | 300 | EA | $6.75 | $2,025.00",
+        "item_code": "MB-44",
+        "page": 1,
+        "quantity": "300",
+        "related_line_index": null,
+        "unit_of_measure": "EA",
+        "unit_price": "$6.75"
+      }
+    ],
+    "totals": {
+      "amount_due": {
+        "evidence": "TOTAL DUE | $2,025.00",
+        "page": 1,
+        "status": "present",
+        "value": "$2,025.00"
+      },
+      "currency": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "discount_amount": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "freight_or_delivery": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "other_charges": [],
+      "subtotal": {
+        "evidence": "Subtotal | $2,025.00",
+        "page": 1,
+        "status": "present",
+        "value": "$2,025.00"
+      },
+      "tax_amount": {
+        "evidence": "Sales Tax (exempt) | $0.00",
+        "page": 1,
+        "status": "present",
+        "value": "$0.00"
+      },
+      "tax_rate": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "total": {
+        "evidence": "TOTAL DUE | $2,025.00",
+        "page": 1,
+        "status": "present",
+        "value": "$2,025.00"
+      }
+    },
+    "vendor": {
+      "address_lines": [
+        "PO Box 4471, Kettle Bend, MN 55998"
+      ],
+      "bank_details_text": "Remit by ACH to our account on file ending 4416.",
+      "bank_number_ending": "4416",
+      "email": null,
+      "name": {
+        "evidence": "HALVORSEN PRECISION COMPONENTS, INC.",
+        "page": 1,
+        "status": "present",
+        "value": "HALVORSEN PRECISION COMPONENTS, INC."
+      },
+      "payment_change_requests": [],
+      "phone": null,
+      "remit_to_address_lines": [],
+      "remit_to_name": null,
+      "tax_id": {
+        "evidence": "Tax ID: 00-3184427",
+        "page": 1,
+        "status": "present",
+        "value": "00-3184427"
+      }
+    }
+  },
+  "document_sha256": "e2ffbe4fa69d79819983e7a0c36b7adac6da87672e54af422804070bbf7d11b7",
+  "evidence_basis": "text_layer",
+  "extraction_id": "7759695a58e54378b02967a96a444723",
+  "latency_ms": 9556,
+  "model_reported": "gpt-6-luna",
+  "model_requested": "gpt-6-luna",
+  "prompt_sha256": "08ade468d70bc92b672d9102501b46aa931ea41a0d44855fee25b0954f0b627e",
+  "prompt_version": "extract_v1",
+  "provider": "openai",
+  "request_id": "req_7319d4aef23c4f36a4a1a87cb2b5ef95",
+  "response_id": "resp_008b3425382336db016b1d9c3e06e887d2b2b7c2f79f502370",
+  "schema_sha256": "d0a3976f141e0f1a9740bb1af6c9e15f94c43cb508dcf88888adedd4a23c3609",
+  "schema_version": 1,
+  "source_filename": "07_halvorsen_HAL-24903.xlsx",
+  "text_layer_available": true,
+  "usage": {
+    "cached_input_tokens": 3546,
+    "input_tokens": 3864,
+    "output_tokens": 1869,
+    "reasoning_tokens": 603
+  }
+}

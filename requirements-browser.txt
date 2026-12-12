@@ -1,0 +1,3 @@
+# Optional: the browser smoke test (tools/smoke_browser.py). Not installed by CI.
+# Uses the installed Microsoft Edge (--browser msedge) or `python -m playwright install chromium`.
+playwright==1.66.0

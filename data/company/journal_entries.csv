@@ -1,0 +1,564 @@
+je_id,entry_date,period,source,reference,description
+JE-2026-000001,2026-01-01,2026-01,opening,OPENING-2026,Opening balance sheet
+JE-2026-000002,2026-01-01,2026-01,ap_invoice,DOC-000010,AP invoice CRP-202601 (Cascade Ridge Properties LLC)
+JE-2026-000003,2026-01-05,2026-01,ap_invoice,DOC-000015,AP invoice PTM-3305 (Pinecrest Travel Management)
+JE-2026-000004,2026-01-06,2026-01,ap_invoice,DOC-000018,AP invoice OLS-30102 (Ostrava Lab Supply Co.)
+JE-2026-000005,2026-01-09,2026-01,ap_invoice,DOC-000115,AP invoice NOS-10250 (Northgate Office Supply Co.)
+JE-2026-000006,2026-01-09,2026-01,ap_payment,PAY-2026-0001,Payment PAY-2026-0001 to Cascade Ridge Properties LLC
+JE-2026-000007,2026-01-09,2026-01,ap_payment,PAY-2026-0002,Payment PAY-2026-0002 to Silverbend Utilities Cooperative
+JE-2026-000008,2026-01-09,2026-01,ap_payment,PAY-2026-0003,"Payment PAY-2026-0003 to Marlowe Freight Lines, Inc."
+JE-2026-000009,2026-01-13,2026-01,goods_receipt,GR-2026-0014,Goods receipt GR-2026-0014 for PO-2026-0017
+JE-2026-000010,2026-01-14,2026-01,goods_receipt,GR-2026-0005,Goods receipt GR-2026-0005 for PO-2026-0006
+JE-2026-000011,2026-01-15,2026-01,goods_receipt,GR-2026-0010,Goods receipt GR-2026-0010 for PO-2026-0011
+JE-2026-000012,2026-01-15,2026-01,ap_invoice,DOC-000016,"AP invoice MFL-40915 (Marlowe Freight Lines, Inc.)"
+JE-2026-000013,2026-01-15,2026-01,ap_invoice,DOC-000147,"AP invoice HAL-24110 (Halvorsen Precision Components, Inc.)"
+JE-2026-000014,2026-01-16,2026-01,ap_invoice,DOC-000149,AP invoice QIP-60961 (Quillon Industrial Plastics Corp.)
+JE-2026-000015,2026-01-16,2026-01,ap_payment,PAY-2026-0004,"Payment PAY-2026-0004 to Halvorsen Precision Components, Inc."
+JE-2026-000016,2026-01-17,2026-01,ap_invoice,DOC-000148,AP invoice KES-87415 (Keswick Electronics Supply LLC)
+JE-2026-000017,2026-01-19,2026-01,ap_invoice,DOC-000019,AP invoice OLS-30119 (Ostrava Lab Supply Co.)
+JE-2026-000018,2026-01-20,2026-01,ap_invoice,DOC-000014,AP invoice SUC-771390 (Silverbend Utilities Cooperative)
+JE-2026-000019,2026-01-22,2026-01,goods_receipt,GR-2026-0018,Goods receipt GR-2026-0018 for PO-2026-0022
+JE-2026-000020,2026-01-22,2026-01,goods_receipt,GR-2026-0023,Goods receipt GR-2026-0023 for PO-2026-0027
+JE-2026-000021,2026-01-23,2026-01,ap_invoice,DOC-000116,AP invoice NOS-10261 (Northgate Office Supply Co.)
+JE-2026-000022,2026-01-23,2026-01,ap_payment,PAY-2026-0005,Payment PAY-2026-0005 to Keswick Electronics Supply LLC
+JE-2026-000023,2026-01-23,2026-01,ap_payment,PAY-2026-0006,Payment PAY-2026-0006 to Quillon Industrial Plastics Corp.
+JE-2026-000024,2026-01-23,2026-01,ap_payment,PAY-2026-0007,Payment PAY-2026-0007 to Pinecrest Travel Management
+JE-2026-000025,2026-01-25,2026-01,ap_invoice,DOC-000150,"AP invoice HAL-24123 (Halvorsen Precision Components, Inc.)"
+JE-2026-000026,2026-01-25,2026-01,ap_invoice,DOC-000151,AP invoice KES-87427 (Keswick Electronics Supply LLC)
+JE-2026-000027,2026-01-28,2026-01,ap_invoice,DOC-000017,AP invoice BV-2600 (Brightwater & Vance LLP)
+JE-2026-000028,2026-01-30,2026-01,ap_payment,PAY-2026-0008,Payment PAY-2026-0008 to Brightwater & Vance LLP
+JE-2026-000029,2026-01-30,2026-01,ap_payment,PAY-2026-0009,"Payment PAY-2026-0009 to Tessaract Cloud Services, Inc."
+JE-2026-000030,2026-01-30,2026-01,ap_payment,PAY-2026-0010,"Payment PAY-2026-0010 to Marlowe Freight Lines, Inc."
+JE-2026-000031,2026-01-30,2026-01,ap_payment,PAY-2026-0011,Payment PAY-2026-0011 to Sorrel Facilities Services Inc.
+JE-2026-000032,2026-01-30,2026-01,ap_payment,PAY-2026-0012,Payment PAY-2026-0012 to Nimbus Desk IT Support LLC
+JE-2026-000033,2026-01-31,2026-01,ap_invoice,DOC-000011,"AP invoice TCS-23905 (Tessaract Cloud Services, Inc.)"
+JE-2026-000034,2026-01-31,2026-01,ap_invoice,DOC-000012,AP invoice SFS-5121 (Sorrel Facilities Services Inc.)
+JE-2026-000035,2026-01-31,2026-01,ap_invoice,DOC-000013,AP invoice NDS-1893 (Nimbus Desk IT Support LLC)
+JE-2026-000036,2026-01-31,2026-01,summary,BNK-01,"Bank fees, January 2026"
+JE-2026-000037,2026-01-31,2026-01,summary,COL-01,"Customer collections, January 2026"
+JE-2026-000038,2026-01-31,2026-01,summary,DEP-01,"Depreciation, January 2026"
+JE-2026-000039,2026-01-31,2026-01,summary,INI-01,"Interest income, January 2026"
+JE-2026-000040,2026-01-31,2026-01,summary,INS-01,"Insurance expense (prepaid amortization), January 2026"
+JE-2026-000041,2026-01-31,2026-01,summary,INT-01,"Interest on long-term debt, January 2026"
+JE-2026-000042,2026-01-31,2026-01,summary,MAT-01,"Materials consumed in production, January 2026"
+JE-2026-000043,2026-01-31,2026-01,summary,PAY-01,"Payroll summary, January 2026"
+JE-2026-000044,2026-01-31,2026-01,summary,REV-01,"Revenue summary, January 2026"
+JE-2026-000045,2026-01-31,2026-01,summary,SWA-01,"Software subscription expense (prepaid amortization), January 2026"
+JE-2026-000046,2026-02-01,2026-02,ap_invoice,DOC-000020,AP invoice CRP-202602 (Cascade Ridge Properties LLC)
+JE-2026-000047,2026-02-05,2026-02,ap_invoice,DOC-000025,AP invoice PTM-3313 (Pinecrest Travel Management)
+JE-2026-000048,2026-02-06,2026-02,ap_invoice,DOC-000028,AP invoice OLS-30136 (Ostrava Lab Supply Co.)
+JE-2026-000049,2026-02-06,2026-02,ap_payment,PAY-2026-0013,Payment PAY-2026-0013 to Northgate Office Supply Co.
+JE-2026-000050,2026-02-06,2026-02,ap_payment,PAY-2026-0014,Payment PAY-2026-0014 to Ostrava Lab Supply Co.
+JE-2026-000051,2026-02-06,2026-02,ap_payment,PAY-2026-0015,Payment PAY-2026-0015 to Silverbend Utilities Cooperative
+JE-2026-000052,2026-02-09,2026-02,ap_invoice,DOC-000117,AP invoice NOS-10272 (Northgate Office Supply Co.)
+JE-2026-000053,2026-02-10,2026-02,goods_receipt,GR-2026-0036,Goods receipt GR-2026-0036 for PO-2026-0045
+JE-2026-000054,2026-02-11,2026-02,goods_receipt,GR-2026-0031,Goods receipt GR-2026-0031 for PO-2026-0039
+JE-2026-000055,2026-02-11,2026-02,ap_invoice,DOC-000154,AP invoice QIP-60968 (Quillon Industrial Plastics Corp.)
+JE-2026-000056,2026-02-12,2026-02,goods_receipt,GR-2026-0027,Goods receipt GR-2026-0027 for PO-2026-0033
+JE-2026-000057,2026-02-13,2026-02,ap_payment,PAY-2026-0016,"Payment PAY-2026-0016 to Halvorsen Precision Components, Inc."
+JE-2026-000058,2026-02-13,2026-02,ap_payment,PAY-2026-0017,Payment PAY-2026-0017 to Cascade Ridge Properties LLC
+JE-2026-000059,2026-02-13,2026-02,ap_payment,PAY-2026-0018,Payment PAY-2026-0018 to Quillon Industrial Plastics Corp.
+JE-2026-000060,2026-02-14,2026-02,ap_invoice,DOC-000153,AP invoice KES-87438 (Keswick Electronics Supply LLC)
+JE-2026-000061,2026-02-15,2026-02,ap_invoice,DOC-000026,"AP invoice MFL-40926 (Marlowe Freight Lines, Inc.)"
+JE-2026-000062,2026-02-15,2026-02,ap_invoice,DOC-000152,"AP invoice HAL-24130 (Halvorsen Precision Components, Inc.)"
+JE-2026-000063,2026-02-20,2026-02,ap_invoice,DOC-000024,AP invoice SUC-771636 (Silverbend Utilities Cooperative)
+JE-2026-000064,2026-02-20,2026-02,ap_invoice,DOC-000137,AP invoice APC-26011 (Arden & Pike CPAs LLP)
+JE-2026-000065,2026-02-20,2026-02,ap_payment,PAY-2026-0019,Payment PAY-2026-0019 to Northgate Office Supply Co.
+JE-2026-000066,2026-02-20,2026-02,ap_payment,PAY-2026-0020,Payment PAY-2026-0020 to Ostrava Lab Supply Co.
+JE-2026-000067,2026-02-20,2026-02,ap_payment,PAY-2026-0021,Payment PAY-2026-0021 to Pinecrest Travel Management
+JE-2026-000068,2026-02-23,2026-02,ap_invoice,DOC-000118,AP invoice NOS-10283 (Northgate Office Supply Co.)
+JE-2026-000069,2026-02-25,2026-02,goods_receipt,GR-2026-0045,Goods receipt GR-2026-0045 for PO-2026-0056
+JE-2026-000070,2026-02-26,2026-02,goods_receipt,GR-2026-0041,Goods receipt GR-2026-0041 for PO-2026-0051
+JE-2026-000071,2026-02-27,2026-02,ap_payment,PAY-2026-0022,"Payment PAY-2026-0022 to Halvorsen Precision Components, Inc."
+JE-2026-000072,2026-02-27,2026-02,ap_payment,PAY-2026-0023,Payment PAY-2026-0023 to Brightwater & Vance LLP
+JE-2026-000073,2026-02-27,2026-02,ap_payment,PAY-2026-0024,"Payment PAY-2026-0024 to Tessaract Cloud Services, Inc."
+JE-2026-000074,2026-02-27,2026-02,ap_payment,PAY-2026-0025,"Payment PAY-2026-0025 to Marlowe Freight Lines, Inc."
+JE-2026-000075,2026-02-27,2026-02,ap_payment,PAY-2026-0026,Payment PAY-2026-0026 to Sorrel Facilities Services Inc.
+JE-2026-000076,2026-02-27,2026-02,ap_payment,PAY-2026-0027,Payment PAY-2026-0027 to Nimbus Desk IT Support LLC
+JE-2026-000077,2026-02-28,2026-02,ap_invoice,DOC-000021,"AP invoice TCS-23917 (Tessaract Cloud Services, Inc.)"
+JE-2026-000078,2026-02-28,2026-02,ap_invoice,DOC-000022,AP invoice SFS-5138 (Sorrel Facilities Services Inc.)
+JE-2026-000079,2026-02-28,2026-02,ap_invoice,DOC-000023,AP invoice NDS-1902 (Nimbus Desk IT Support LLC)
+JE-2026-000080,2026-02-28,2026-02,ap_invoice,DOC-000027,AP invoice BV-2601 (Brightwater & Vance LLP)
+JE-2026-000081,2026-02-28,2026-02,ap_invoice,DOC-000155,"AP invoice HAL-24141 (Halvorsen Precision Components, Inc.)"
+JE-2026-000082,2026-02-28,2026-02,ap_invoice,DOC-000156,AP invoice KES-87449 (Keswick Electronics Supply LLC)
+JE-2026-000083,2026-02-28,2026-02,summary,BNK-02,"Bank fees, February 2026"
+JE-2026-000084,2026-02-28,2026-02,summary,COL-02,"Customer collections, February 2026"
+JE-2026-000085,2026-02-28,2026-02,summary,DEP-02,"Depreciation, February 2026"
+JE-2026-000086,2026-02-28,2026-02,summary,INI-02,"Interest income, February 2026"
+JE-2026-000087,2026-02-28,2026-02,summary,INS-02,"Insurance expense (prepaid amortization), February 2026"
+JE-2026-000088,2026-02-28,2026-02,summary,INT-02,"Interest on long-term debt, February 2026"
+JE-2026-000089,2026-02-28,2026-02,summary,MAT-02,"Materials consumed in production, February 2026"
+JE-2026-000090,2026-02-28,2026-02,summary,PAY-02,"Payroll summary, February 2026"
+JE-2026-000091,2026-02-28,2026-02,summary,REV-02,"Revenue summary, February 2026"
+JE-2026-000092,2026-02-28,2026-02,summary,SWA-02,"Software subscription expense (prepaid amortization), February 2026"
+JE-2026-000093,2026-03-01,2026-03,ap_invoice,DOC-000029,AP invoice CRP-202603 (Cascade Ridge Properties LLC)
+JE-2026-000094,2026-03-05,2026-03,ap_invoice,DOC-000034,AP invoice PTM-3330 (Pinecrest Travel Management)
+JE-2026-000095,2026-03-06,2026-03,ap_invoice,DOC-000037,AP invoice OLS-30152 (Ostrava Lab Supply Co.)
+JE-2026-000096,2026-03-06,2026-03,ap_payment,PAY-2026-0028,Payment PAY-2026-0028 to Keswick Electronics Supply LLC
+JE-2026-000097,2026-03-06,2026-03,ap_payment,PAY-2026-0029,Payment PAY-2026-0029 to Ostrava Lab Supply Co.
+JE-2026-000098,2026-03-09,2026-03,ap_invoice,DOC-000119,AP invoice NOS-10294 (Northgate Office Supply Co.)
+JE-2026-000099,2026-03-10,2026-03,goods_receipt,GR-2026-0049,Goods receipt GR-2026-0049 for PO-2026-0061
+JE-2026-000100,2026-03-10,2026-03,goods_receipt,GR-2026-0054,Goods receipt GR-2026-0054 for PO-2026-0067
+JE-2026-000101,2026-03-10,2026-03,goods_receipt,GR-2026-0058,Goods receipt GR-2026-0058 for PO-2026-0072
+JE-2026-000102,2026-03-10,2026-03,goods_receipt,GR-2026-0062,Goods receipt GR-2026-0062 for PO-2026-0077
+JE-2026-000103,2026-03-11,2026-03,ap_invoice,DOC-000158,"AP invoice HAL-24149 (Halvorsen Precision Components, Inc.)"
+JE-2026-000104,2026-03-11,2026-03,ap_invoice,DOC-000160,AP invoice QIP-60976 (Quillon Industrial Plastics Corp.)
+JE-2026-000105,2026-03-12,2026-03,ap_invoice,DOC-000157,AP invoice CTE-5520 (Calder Test Equipment Co.)
+JE-2026-000106,2026-03-13,2026-03,ap_invoice,DOC-000159,AP invoice KES-87458 (Keswick Electronics Supply LLC)
+JE-2026-000107,2026-03-13,2026-03,ap_payment,PAY-2026-0030,Payment PAY-2026-0030 to Keswick Electronics Supply LLC
+JE-2026-000108,2026-03-13,2026-03,ap_payment,PAY-2026-0031,Payment PAY-2026-0031 to Northgate Office Supply Co.
+JE-2026-000109,2026-03-13,2026-03,ap_payment,PAY-2026-0032,Payment PAY-2026-0032 to Cascade Ridge Properties LLC
+JE-2026-000110,2026-03-13,2026-03,ap_payment,PAY-2026-0033,Payment PAY-2026-0033 to Silverbend Utilities Cooperative
+JE-2026-000111,2026-03-13,2026-03,ap_payment,PAY-2026-0034,Payment PAY-2026-0034 to Quillon Industrial Plastics Corp.
+JE-2026-000112,2026-03-15,2026-03,ap_invoice,DOC-000035,"AP invoice MFL-40942 (Marlowe Freight Lines, Inc.)"
+JE-2026-000113,2026-03-19,2026-03,ap_invoice,DOC-000038,AP invoice OLS-30163 (Ostrava Lab Supply Co.)
+JE-2026-000114,2026-03-20,2026-03,ap_invoice,DOC-000033,AP invoice SUC-771884 (Silverbend Utilities Cooperative)
+JE-2026-000115,2026-03-20,2026-03,ap_payment,PAY-2026-0035,"Payment PAY-2026-0035 to Halvorsen Precision Components, Inc."
+JE-2026-000116,2026-03-20,2026-03,ap_payment,PAY-2026-0036,Payment PAY-2026-0036 to Arden & Pike CPAs LLP
+JE-2026-000117,2026-03-20,2026-03,ap_payment,PAY-2026-0037,Payment PAY-2026-0037 to Pinecrest Travel Management
+JE-2026-000118,2026-03-21,2026-03,goods_receipt,GR-2026-0066,Goods receipt GR-2026-0066 for PO-2026-0082
+JE-2026-000119,2026-03-21,2026-03,goods_receipt,GR-2026-0071,Goods receipt GR-2026-0071 for PO-2026-0088
+JE-2026-000120,2026-03-23,2026-03,ap_invoice,DOC-000120,AP invoice NOS-10305 (Northgate Office Supply Co.)
+JE-2026-000121,2026-03-23,2026-03,ap_invoice,DOC-000161,"AP invoice HAL-24157 (Halvorsen Precision Components, Inc.)"
+JE-2026-000122,2026-03-23,2026-03,ap_invoice,DOC-000162,AP invoice KES-87463 (Keswick Electronics Supply LLC)
+JE-2026-000123,2026-03-27,2026-03,ap_invoice,DOC-000138,AP invoice APC-26020 (Arden & Pike CPAs LLP)
+JE-2026-000124,2026-03-27,2026-03,ap_payment,PAY-2026-0038,"Payment PAY-2026-0038 to Halvorsen Precision Components, Inc."
+JE-2026-000125,2026-03-27,2026-03,ap_payment,PAY-2026-0039,Payment PAY-2026-0039 to Northgate Office Supply Co.
+JE-2026-000126,2026-03-27,2026-03,ap_payment,PAY-2026-0040,Payment PAY-2026-0040 to Brightwater & Vance LLP
+JE-2026-000127,2026-03-27,2026-03,ap_payment,PAY-2026-0041,"Payment PAY-2026-0041 to Tessaract Cloud Services, Inc."
+JE-2026-000128,2026-03-27,2026-03,ap_payment,PAY-2026-0042,"Payment PAY-2026-0042 to Marlowe Freight Lines, Inc."
+JE-2026-000129,2026-03-27,2026-03,ap_payment,PAY-2026-0043,Payment PAY-2026-0043 to Sorrel Facilities Services Inc.
+JE-2026-000130,2026-03-27,2026-03,ap_payment,PAY-2026-0044,Payment PAY-2026-0044 to Nimbus Desk IT Support LLC
+JE-2026-000131,2026-03-28,2026-03,ap_invoice,DOC-000036,AP invoice BV-2602 (Brightwater & Vance LLP)
+JE-2026-000132,2026-03-31,2026-03,ap_invoice,DOC-000030,"AP invoice TCS-23924 (Tessaract Cloud Services, Inc.)"
+JE-2026-000133,2026-03-31,2026-03,ap_invoice,DOC-000031,AP invoice SFS-5156 (Sorrel Facilities Services Inc.)
+JE-2026-000134,2026-03-31,2026-03,ap_invoice,DOC-000032,AP invoice NDS-1917 (Nimbus Desk IT Support LLC)
+JE-2026-000135,2026-03-31,2026-03,ap_invoice,DOC-000142,AP invoice HMS-711 (Harbinger Marketing Studio LLC)
+JE-2026-000136,2026-03-31,2026-03,summary,BNK-03,"Bank fees, March 2026"
+JE-2026-000137,2026-03-31,2026-03,summary,COL-03,"Customer collections, March 2026"
+JE-2026-000138,2026-03-31,2026-03,summary,DBT-03,"Long-term debt principal payment, March 2026"
+JE-2026-000139,2026-03-31,2026-03,summary,DEP-03,"Depreciation, March 2026"
+JE-2026-000140,2026-03-31,2026-03,summary,INI-03,"Interest income, March 2026"
+JE-2026-000141,2026-03-31,2026-03,summary,INS-03,"Insurance expense (prepaid amortization), March 2026"
+JE-2026-000142,2026-03-31,2026-03,summary,INT-03,"Interest on long-term debt, March 2026"
+JE-2026-000143,2026-03-31,2026-03,summary,MAT-03,"Materials consumed in production, March 2026"
+JE-2026-000144,2026-03-31,2026-03,summary,PAY-03,"Payroll summary, March 2026"
+JE-2026-000145,2026-03-31,2026-03,summary,REV-03,"Revenue summary, March 2026"
+JE-2026-000146,2026-03-31,2026-03,summary,SWA-03,"Software subscription expense (prepaid amortization), March 2026"
+JE-2026-000147,2026-04-01,2026-04,ap_invoice,DOC-000039,AP invoice CRP-202604 (Cascade Ridge Properties LLC)
+JE-2026-000148,2026-04-03,2026-04,ap_payment,PAY-2026-0045,Payment PAY-2026-0045 to Keswick Electronics Supply LLC
+JE-2026-000149,2026-04-03,2026-04,ap_payment,PAY-2026-0046,Payment PAY-2026-0046 to Ostrava Lab Supply Co.
+JE-2026-000150,2026-04-05,2026-04,ap_invoice,DOC-000044,AP invoice PTM-3346 (Pinecrest Travel Management)
+JE-2026-000151,2026-04-06,2026-04,ap_invoice,DOC-000047,AP invoice OLS-30178 (Ostrava Lab Supply Co.)
+JE-2026-000152,2026-04-09,2026-04,ap_invoice,DOC-000121,AP invoice NOS-10316 (Northgate Office Supply Co.)
+JE-2026-000153,2026-04-10,2026-04,ap_payment,PAY-2026-0047,"Payment PAY-2026-0047 to Halvorsen Precision Components, Inc."
+JE-2026-000154,2026-04-10,2026-04,ap_payment,PAY-2026-0048,Payment PAY-2026-0048 to Northgate Office Supply Co.
+JE-2026-000155,2026-04-10,2026-04,ap_payment,PAY-2026-0049,Payment PAY-2026-0049 to Cascade Ridge Properties LLC
+JE-2026-000156,2026-04-10,2026-04,ap_payment,PAY-2026-0050,Payment PAY-2026-0050 to Silverbend Utilities Cooperative
+JE-2026-000157,2026-04-10,2026-04,ap_payment,PAY-2026-0051,Payment PAY-2026-0051 to Quillon Industrial Plastics Corp.
+JE-2026-000158,2026-04-10,2026-04,ap_payment,PAY-2026-0052,Payment PAY-2026-0052 to Calder Test Equipment Co.
+JE-2026-000159,2026-04-12,2026-04,goods_receipt,GR-2026-0084,Goods receipt GR-2026-0084 for PO-2026-0103
+JE-2026-000160,2026-04-14,2026-04,goods_receipt,GR-2026-0075,Goods receipt GR-2026-0075 for PO-2026-0093
+JE-2026-000161,2026-04-14,2026-04,ap_invoice,DOC-000165,AP invoice QIP-60984 (Quillon Industrial Plastics Corp.)
+JE-2026-000162,2026-04-15,2026-04,goods_receipt,GR-2026-0079,Goods receipt GR-2026-0079 for PO-2026-0098
+JE-2026-000163,2026-04-15,2026-04,ap_invoice,DOC-000045,"AP invoice MFL-40953 (Marlowe Freight Lines, Inc.)"
+JE-2026-000164,2026-04-16,2026-04,ap_invoice,DOC-000163,"AP invoice HAL-24164 (Halvorsen Precision Components, Inc.)"
+JE-2026-000165,2026-04-16,2026-04,ap_invoice,DOC-000164,AP invoice KES-87475 (Keswick Electronics Supply LLC)
+JE-2026-000166,2026-04-17,2026-04,ap_payment,PAY-2026-0053,Payment PAY-2026-0053 to Keswick Electronics Supply LLC
+JE-2026-000167,2026-04-17,2026-04,ap_payment,PAY-2026-0054,Payment PAY-2026-0054 to Ostrava Lab Supply Co.
+JE-2026-000168,2026-04-17,2026-04,ap_payment,PAY-2026-0055,Payment PAY-2026-0055 to Pinecrest Travel Management
+JE-2026-000169,2026-04-20,2026-04,ap_invoice,DOC-000043,AP invoice SUC-772041 (Silverbend Utilities Cooperative)
+JE-2026-000170,2026-04-20,2026-04,tax_remittance,USE-TAX-Q1,"Use tax return, first quarter"
+JE-2026-000171,2026-04-23,2026-04,ap_invoice,DOC-000122,AP invoice NOS-10327 (Northgate Office Supply Co.)
+JE-2026-000172,2026-04-24,2026-04,ap_payment,PAY-2026-0056,"Payment PAY-2026-0056 to Halvorsen Precision Components, Inc."
+JE-2026-000173,2026-04-24,2026-04,ap_payment,PAY-2026-0057,Payment PAY-2026-0057 to Keswick Electronics Supply LLC
+JE-2026-000174,2026-04-24,2026-04,ap_payment,PAY-2026-0058,Payment PAY-2026-0058 to Northgate Office Supply Co.
+JE-2026-000175,2026-04-24,2026-04,ap_payment,PAY-2026-0059,Payment PAY-2026-0059 to Brightwater & Vance LLP
+JE-2026-000176,2026-04-24,2026-04,ap_payment,PAY-2026-0060,Payment PAY-2026-0060 to Arden & Pike CPAs LLP
+JE-2026-000177,2026-04-25,2026-04,goods_receipt,GR-2026-0094,Goods receipt GR-2026-0094 for PO-2026-0114
+JE-2026-000178,2026-04-26,2026-04,goods_receipt,GR-2026-0089,Goods receipt GR-2026-0089 for PO-2026-0109
+JE-2026-000179,2026-04-27,2026-04,ap_invoice,DOC-000167,AP invoice KES-87481 (Keswick Electronics Supply LLC)
+JE-2026-000180,2026-04-28,2026-04,ap_invoice,DOC-000046,AP invoice BV-2603 (Brightwater & Vance LLP)
+JE-2026-000181,2026-04-29,2026-04,ap_invoice,DOC-000166,"AP invoice HAL-24177 (Halvorsen Precision Components, Inc.)"
+JE-2026-000182,2026-04-30,2026-04,ap_invoice,DOC-000040,"AP invoice TCS-23936 (Tessaract Cloud Services, Inc.)"
+JE-2026-000183,2026-04-30,2026-04,ap_invoice,DOC-000041,AP invoice SFS-5164 (Sorrel Facilities Services Inc.)
+JE-2026-000184,2026-04-30,2026-04,ap_invoice,DOC-000042,AP invoice NDS-1932 (Nimbus Desk IT Support LLC)
+JE-2026-000185,2026-04-30,2026-04,summary,BNK-04,"Bank fees, April 2026"
+JE-2026-000186,2026-04-30,2026-04,summary,COL-04,"Customer collections, April 2026"
+JE-2026-000187,2026-04-30,2026-04,summary,DEP-04,"Depreciation, April 2026"
+JE-2026-000188,2026-04-30,2026-04,summary,INI-04,"Interest income, April 2026"
+JE-2026-000189,2026-04-30,2026-04,summary,INS-04,"Insurance expense (prepaid amortization), April 2026"
+JE-2026-000190,2026-04-30,2026-04,summary,INT-04,"Interest on long-term debt, April 2026"
+JE-2026-000191,2026-04-30,2026-04,summary,MAT-04,"Materials consumed in production, April 2026"
+JE-2026-000192,2026-04-30,2026-04,summary,PAY-04,"Payroll summary, April 2026"
+JE-2026-000193,2026-04-30,2026-04,summary,REV-04,"Revenue summary, April 2026"
+JE-2026-000194,2026-04-30,2026-04,summary,SWA-04,"Software subscription expense (prepaid amortization), April 2026"
+JE-2026-000195,2026-05-01,2026-05,ap_invoice,DOC-000048,AP invoice CRP-202605 (Cascade Ridge Properties LLC)
+JE-2026-000196,2026-05-01,2026-05,ap_payment,PAY-2026-0061,"Payment PAY-2026-0061 to Tessaract Cloud Services, Inc."
+JE-2026-000197,2026-05-01,2026-05,ap_payment,PAY-2026-0062,"Payment PAY-2026-0062 to Marlowe Freight Lines, Inc."
+JE-2026-000198,2026-05-01,2026-05,ap_payment,PAY-2026-0063,Payment PAY-2026-0063 to Harbinger Marketing Studio LLC
+JE-2026-000199,2026-05-01,2026-05,ap_payment,PAY-2026-0064,Payment PAY-2026-0064 to Sorrel Facilities Services Inc.
+JE-2026-000200,2026-05-01,2026-05,ap_payment,PAY-2026-0065,Payment PAY-2026-0065 to Nimbus Desk IT Support LLC
+JE-2026-000201,2026-05-05,2026-05,ap_invoice,DOC-000053,AP invoice PTM-3359 (Pinecrest Travel Management)
+JE-2026-000202,2026-05-06,2026-05,ap_invoice,DOC-000056,AP invoice OLS-30190 (Ostrava Lab Supply Co.)
+JE-2026-000203,2026-05-08,2026-05,ap_payment,PAY-2026-0066,Payment PAY-2026-0066 to Keswick Electronics Supply LLC
+JE-2026-000204,2026-05-08,2026-05,ap_payment,PAY-2026-0067,Payment PAY-2026-0067 to Northgate Office Supply Co.
+JE-2026-000205,2026-05-08,2026-05,ap_payment,PAY-2026-0068,Payment PAY-2026-0068 to Ostrava Lab Supply Co.
+JE-2026-000206,2026-05-08,2026-05,ap_payment,PAY-2026-0069,Payment PAY-2026-0069 to Cascade Ridge Properties LLC
+JE-2026-000207,2026-05-08,2026-05,ap_payment,PAY-2026-0070,Payment PAY-2026-0070 to Silverbend Utilities Cooperative
+JE-2026-000208,2026-05-09,2026-05,ap_invoice,DOC-000123,AP invoice NOS-10338 (Northgate Office Supply Co.)
+JE-2026-000209,2026-05-13,2026-05,goods_receipt,GR-2026-0103,Goods receipt GR-2026-0103 for PO-2026-0126
+JE-2026-000210,2026-05-14,2026-05,ap_invoice,DOC-000169,AP invoice KES-87488 (Keswick Electronics Supply LLC)
+JE-2026-000211,2026-05-15,2026-05,goods_receipt,GR-2026-0099,Goods receipt GR-2026-0099 for PO-2026-0120
+JE-2026-000212,2026-05-15,2026-05,goods_receipt,GR-2026-0107,Goods receipt GR-2026-0107 for PO-2026-0132
+JE-2026-000213,2026-05-15,2026-05,ap_invoice,DOC-000054,"AP invoice MFL-40963 (Marlowe Freight Lines, Inc.)"
+JE-2026-000214,2026-05-15,2026-05,ap_invoice,DOC-000139,AP invoice APC-26026 (Arden & Pike CPAs LLP)
+JE-2026-000215,2026-05-15,2026-05,ap_payment,PAY-2026-0071,"Payment PAY-2026-0071 to Halvorsen Precision Components, Inc."
+JE-2026-000216,2026-05-15,2026-05,ap_payment,PAY-2026-0072,Payment PAY-2026-0072 to Quillon Industrial Plastics Corp.
+JE-2026-000217,2026-05-16,2026-05,ap_invoice,DOC-000168,"AP invoice HAL-24185 (Halvorsen Precision Components, Inc.)"
+JE-2026-000218,2026-05-17,2026-05,ap_invoice,DOC-000170,AP invoice QIP-60995 (Quillon Industrial Plastics Corp.)
+JE-2026-000219,2026-05-19,2026-05,ap_invoice,DOC-000057,AP invoice OLS-30202 (Ostrava Lab Supply Co.)
+JE-2026-000220,2026-05-20,2026-05,ap_invoice,DOC-000052,AP invoice SUC-772202 (Silverbend Utilities Cooperative)
+JE-2026-000221,2026-05-22,2026-05,ap_payment,PAY-2026-0073,Payment PAY-2026-0073 to Northgate Office Supply Co.
+JE-2026-000222,2026-05-22,2026-05,ap_payment,PAY-2026-0074,Payment PAY-2026-0074 to Pinecrest Travel Management
+JE-2026-000223,2026-05-23,2026-05,ap_invoice,DOC-000124,AP invoice NOS-10349 (Northgate Office Supply Co.)
+JE-2026-000224,2026-05-26,2026-05,goods_receipt,GR-2026-0112,Goods receipt GR-2026-0112 for PO-2026-0138
+JE-2026-000225,2026-05-26,2026-05,goods_receipt,GR-2026-0117,Goods receipt GR-2026-0117 for PO-2026-0143
+JE-2026-000226,2026-05-27,2026-05,ap_invoice,DOC-000171,"AP invoice HAL-24197 (Halvorsen Precision Components, Inc.)"
+JE-2026-000227,2026-05-28,2026-05,ap_invoice,DOC-000055,AP invoice BV-2604 (Brightwater & Vance LLP)
+JE-2026-000228,2026-05-28,2026-05,ap_invoice,DOC-000172,AP invoice KES-87493 (Keswick Electronics Supply LLC)
+JE-2026-000229,2026-05-29,2026-05,ap_payment,PAY-2026-0075,"Payment PAY-2026-0075 to Halvorsen Precision Components, Inc."
+JE-2026-000230,2026-05-29,2026-05,ap_payment,PAY-2026-0076,Payment PAY-2026-0076 to Keswick Electronics Supply LLC
+JE-2026-000231,2026-05-29,2026-05,ap_payment,PAY-2026-0077,Payment PAY-2026-0077 to Brightwater & Vance LLP
+JE-2026-000232,2026-05-29,2026-05,ap_payment,PAY-2026-0078,"Payment PAY-2026-0078 to Tessaract Cloud Services, Inc."
+JE-2026-000233,2026-05-29,2026-05,ap_payment,PAY-2026-0079,"Payment PAY-2026-0079 to Marlowe Freight Lines, Inc."
+JE-2026-000234,2026-05-29,2026-05,ap_payment,PAY-2026-0080,Payment PAY-2026-0080 to Sorrel Facilities Services Inc.
+JE-2026-000235,2026-05-29,2026-05,ap_payment,PAY-2026-0081,Payment PAY-2026-0081 to Nimbus Desk IT Support LLC
+JE-2026-000236,2026-05-31,2026-05,ap_invoice,DOC-000049,"AP invoice TCS-23945 (Tessaract Cloud Services, Inc.)"
+JE-2026-000237,2026-05-31,2026-05,ap_invoice,DOC-000050,AP invoice SFS-5178 (Sorrel Facilities Services Inc.)
+JE-2026-000238,2026-05-31,2026-05,ap_invoice,DOC-000051,AP invoice NDS-1944 (Nimbus Desk IT Support LLC)
+JE-2026-000239,2026-05-31,2026-05,summary,BNK-05,"Bank fees, May 2026"
+JE-2026-000240,2026-05-31,2026-05,summary,COL-05,"Customer collections, May 2026"
+JE-2026-000241,2026-05-31,2026-05,summary,DEP-05,"Depreciation, May 2026"
+JE-2026-000242,2026-05-31,2026-05,summary,INI-05,"Interest income, May 2026"
+JE-2026-000243,2026-05-31,2026-05,summary,INS-05,"Insurance expense (prepaid amortization), May 2026"
+JE-2026-000244,2026-05-31,2026-05,summary,INT-05,"Interest on long-term debt, May 2026"
+JE-2026-000245,2026-05-31,2026-05,summary,MAT-05,"Materials consumed in production, May 2026"
+JE-2026-000246,2026-05-31,2026-05,summary,PAY-05,"Payroll summary, May 2026"
+JE-2026-000247,2026-05-31,2026-05,summary,REV-05,"Revenue summary, May 2026"
+JE-2026-000248,2026-05-31,2026-05,summary,SWA-05,"Software subscription expense (prepaid amortization), May 2026"
+JE-2026-000249,2026-06-01,2026-06,ap_invoice,DOC-000058,AP invoice CRP-202606 (Cascade Ridge Properties LLC)
+JE-2026-000250,2026-06-05,2026-06,ap_invoice,DOC-000063,AP invoice PTM-3376 (Pinecrest Travel Management)
+JE-2026-000251,2026-06-05,2026-06,ap_payment,PAY-2026-0082,Payment PAY-2026-0082 to Northgate Office Supply Co.
+JE-2026-000252,2026-06-05,2026-06,ap_payment,PAY-2026-0083,Payment PAY-2026-0083 to Ostrava Lab Supply Co.
+JE-2026-000253,2026-06-06,2026-06,ap_invoice,DOC-000066,AP invoice OLS-30213 (Ostrava Lab Supply Co.)
+JE-2026-000254,2026-06-09,2026-06,ap_invoice,DOC-000125,AP invoice NOS-10360 (Northgate Office Supply Co.)
+JE-2026-000255,2026-06-10,2026-06,goods_receipt,GR-2026-0130,Goods receipt GR-2026-0130 for PO-2026-0161
+JE-2026-000256,2026-06-11,2026-06,goods_receipt,GR-2026-0126,Goods receipt GR-2026-0126 for PO-2026-0155
+JE-2026-000257,2026-06-12,2026-06,ap_payment,PAY-2026-0084,"Payment PAY-2026-0084 to Halvorsen Precision Components, Inc."
+JE-2026-000258,2026-06-12,2026-06,ap_payment,PAY-2026-0085,Payment PAY-2026-0085 to Keswick Electronics Supply LLC
+JE-2026-000259,2026-06-12,2026-06,ap_payment,PAY-2026-0086,Payment PAY-2026-0086 to Cascade Ridge Properties LLC
+JE-2026-000260,2026-06-12,2026-06,ap_payment,PAY-2026-0087,Payment PAY-2026-0087 to Silverbend Utilities Cooperative
+JE-2026-000261,2026-06-12,2026-06,ap_payment,PAY-2026-0088,Payment PAY-2026-0088 to Arden & Pike CPAs LLP
+JE-2026-000262,2026-06-13,2026-06,ap_invoice,DOC-000174,AP invoice KES-87505 (Keswick Electronics Supply LLC)
+JE-2026-000263,2026-06-13,2026-06,ap_invoice,DOC-000175,AP invoice QIP-61005 (Quillon Industrial Plastics Corp.)
+JE-2026-000264,2026-06-14,2026-06,goods_receipt,GR-2026-0122,Goods receipt GR-2026-0122 for PO-2026-0149
+JE-2026-000265,2026-06-15,2026-06,ap_invoice,DOC-000064,"AP invoice MFL-40980 (Marlowe Freight Lines, Inc.)"
+JE-2026-000266,2026-06-16,2026-06,ap_invoice,DOC-000173,"AP invoice HAL-24202 (Halvorsen Precision Components, Inc.)"
+JE-2026-000267,2026-06-19,2026-06,ap_payment,PAY-2026-0089,Payment PAY-2026-0089 to Northgate Office Supply Co.
+JE-2026-000268,2026-06-19,2026-06,ap_payment,PAY-2026-0090,Payment PAY-2026-0090 to Ostrava Lab Supply Co.
+JE-2026-000269,2026-06-19,2026-06,ap_payment,PAY-2026-0091,Payment PAY-2026-0091 to Quillon Industrial Plastics Corp.
+JE-2026-000270,2026-06-19,2026-06,ap_payment,PAY-2026-0092,Payment PAY-2026-0092 to Pinecrest Travel Management
+JE-2026-000271,2026-06-20,2026-06,ap_invoice,DOC-000062,AP invoice SUC-772415 (Silverbend Utilities Cooperative)
+JE-2026-000272,2026-06-23,2026-06,ap_invoice,DOC-000126,AP invoice NOS-10371 (Northgate Office Supply Co.)
+JE-2026-000273,2026-06-24,2026-06,goods_receipt,GR-2026-0135,Goods receipt GR-2026-0135 for PO-2026-0167
+JE-2026-000274,2026-06-25,2026-06,goods_receipt,GR-2026-0140,Goods receipt GR-2026-0140 for PO-2026-0172
+JE-2026-000275,2026-06-25,2026-06,ap_invoice,DOC-000176,"AP invoice HAL-24209 (Halvorsen Precision Components, Inc.)"
+JE-2026-000276,2026-06-26,2026-06,ap_payment,PAY-2026-0093,"Payment PAY-2026-0093 to Halvorsen Precision Components, Inc."
+JE-2026-000277,2026-06-26,2026-06,ap_payment,PAY-2026-0094,Payment PAY-2026-0094 to Keswick Electronics Supply LLC
+JE-2026-000278,2026-06-26,2026-06,ap_payment,PAY-2026-0095,Payment PAY-2026-0095 to Brightwater & Vance LLP
+JE-2026-000279,2026-06-28,2026-06,ap_invoice,DOC-000065,AP invoice BV-2605 (Brightwater & Vance LLP)
+JE-2026-000280,2026-06-28,2026-06,ap_invoice,DOC-000177,AP invoice KES-87518 (Keswick Electronics Supply LLC)
+JE-2026-000281,2026-06-30,2026-06,ap_invoice,DOC-000059,"AP invoice TCS-23957 (Tessaract Cloud Services, Inc.)"
+JE-2026-000282,2026-06-30,2026-06,ap_invoice,DOC-000060,AP invoice SFS-5191 (Sorrel Facilities Services Inc.)
+JE-2026-000283,2026-06-30,2026-06,ap_invoice,DOC-000061,AP invoice NDS-1958 (Nimbus Desk IT Support LLC)
+JE-2026-000284,2026-06-30,2026-06,ap_invoice,DOC-000143,AP invoice HMS-715 (Harbinger Marketing Studio LLC)
+JE-2026-000285,2026-06-30,2026-06,summary,BNK-06,"Bank fees, June 2026"
+JE-2026-000286,2026-06-30,2026-06,summary,COL-06,"Customer collections, June 2026"
+JE-2026-000287,2026-06-30,2026-06,summary,DBT-06,"Long-term debt principal payment, June 2026"
+JE-2026-000288,2026-06-30,2026-06,summary,DEP-06,"Depreciation, June 2026"
+JE-2026-000289,2026-06-30,2026-06,summary,INI-06,"Interest income, June 2026"
+JE-2026-000290,2026-06-30,2026-06,summary,INS-06,"Insurance expense (prepaid amortization), June 2026"
+JE-2026-000291,2026-06-30,2026-06,summary,INT-06,"Interest on long-term debt, June 2026"
+JE-2026-000292,2026-06-30,2026-06,summary,MAT-06,"Materials consumed in production, June 2026"
+JE-2026-000293,2026-06-30,2026-06,summary,PAY-06,"Payroll summary, June 2026"
+JE-2026-000294,2026-06-30,2026-06,summary,REV-06,"Revenue summary, June 2026"
+JE-2026-000295,2026-06-30,2026-06,summary,SWA-06,"Software subscription expense (prepaid amortization), June 2026"
+JE-2026-000296,2026-07-01,2026-07,ap_invoice,DOC-000067,AP invoice CRP-202607 (Cascade Ridge Properties LLC)
+JE-2026-000297,2026-07-01,2026-07,ap_invoice,DOC-000146,"AP invoice BIB-2026-0712 (Benfield Insurance Brokers, Inc.)"
+JE-2026-000298,2026-07-03,2026-07,ap_payment,PAY-2026-0096,Payment PAY-2026-0096 to Ostrava Lab Supply Co.
+JE-2026-000299,2026-07-03,2026-07,ap_payment,PAY-2026-0097,"Payment PAY-2026-0097 to Tessaract Cloud Services, Inc."
+JE-2026-000300,2026-07-03,2026-07,ap_payment,PAY-2026-0098,"Payment PAY-2026-0098 to Marlowe Freight Lines, Inc."
+JE-2026-000301,2026-07-03,2026-07,ap_payment,PAY-2026-0099,Payment PAY-2026-0099 to Sorrel Facilities Services Inc.
+JE-2026-000302,2026-07-03,2026-07,ap_payment,PAY-2026-0100,Payment PAY-2026-0100 to Nimbus Desk IT Support LLC
+JE-2026-000303,2026-07-05,2026-07,ap_invoice,DOC-000072,AP invoice PTM-3390 (Pinecrest Travel Management)
+JE-2026-000304,2026-07-06,2026-07,ap_invoice,DOC-000075,AP invoice OLS-30228 (Ostrava Lab Supply Co.)
+JE-2026-000305,2026-07-09,2026-07,ap_invoice,DOC-000127,AP invoice NOS-10382 (Northgate Office Supply Co.)
+JE-2026-000306,2026-07-10,2026-07,ap_payment,PAY-2026-0101,Payment PAY-2026-0101 to Keswick Electronics Supply LLC
+JE-2026-000307,2026-07-10,2026-07,ap_payment,PAY-2026-0102,Payment PAY-2026-0102 to Northgate Office Supply Co.
+JE-2026-000308,2026-07-10,2026-07,ap_payment,PAY-2026-0103,Payment PAY-2026-0103 to Cascade Ridge Properties LLC
+JE-2026-000309,2026-07-10,2026-07,ap_payment,PAY-2026-0104,Payment PAY-2026-0104 to Silverbend Utilities Cooperative
+JE-2026-000310,2026-07-10,2026-07,ap_payment,PAY-2026-0105,Payment PAY-2026-0105 to Quillon Industrial Plastics Corp.
+JE-2026-000311,2026-07-11,2026-07,goods_receipt,GR-2026-0152,Goods receipt GR-2026-0152 for PO-2026-0189
+JE-2026-000312,2026-07-12,2026-07,goods_receipt,GR-2026-0148,Goods receipt GR-2026-0148 for PO-2026-0183
+JE-2026-000313,2026-07-14,2026-07,goods_receipt,GR-2026-0144,Goods receipt GR-2026-0144 for PO-2026-0177
+JE-2026-000314,2026-07-14,2026-07,ap_invoice,DOC-000180,AP invoice QIP-61016 (Quillon Industrial Plastics Corp.)
+JE-2026-000315,2026-07-15,2026-07,ap_invoice,DOC-000073,"AP invoice MFL-40994 (Marlowe Freight Lines, Inc.)"
+JE-2026-000316,2026-07-15,2026-07,ap_invoice,DOC-000179,AP invoice KES-87528 (Keswick Electronics Supply LLC)
+JE-2026-000317,2026-07-17,2026-07,ap_invoice,DOC-000178,"AP invoice HAL-24222 (Halvorsen Precision Components, Inc.)"
+JE-2026-000318,2026-07-17,2026-07,ap_payment,PAY-2026-0106,"Payment PAY-2026-0106 to Halvorsen Precision Components, Inc."
+JE-2026-000319,2026-07-17,2026-07,ap_payment,PAY-2026-0107,Payment PAY-2026-0107 to Pinecrest Travel Management
+JE-2026-000320,2026-07-19,2026-07,ap_invoice,DOC-000076,AP invoice OLS-30237 (Ostrava Lab Supply Co.)
+JE-2026-000321,2026-07-20,2026-07,ap_invoice,DOC-000071,AP invoice SUC-772598 (Silverbend Utilities Cooperative)
+JE-2026-000322,2026-07-22,2026-07,goods_receipt,GR-2026-0162,Goods receipt GR-2026-0162 for PO-2026-0201
+JE-2026-000323,2026-07-23,2026-07,goods_receipt,GR-2026-0157,Goods receipt GR-2026-0157 for PO-2026-0195
+JE-2026-000324,2026-07-23,2026-07,ap_invoice,DOC-000128,AP invoice NOS-10393 (Northgate Office Supply Co.)
+JE-2026-000325,2026-07-24,2026-07,ap_invoice,DOC-000182,AP invoice KES-87535 (Keswick Electronics Supply LLC)
+JE-2026-000326,2026-07-24,2026-07,ap_payment,PAY-2026-0108,"Payment PAY-2026-0108 to Halvorsen Precision Components, Inc."
+JE-2026-000327,2026-07-24,2026-07,ap_payment,PAY-2026-0109,Payment PAY-2026-0109 to Northgate Office Supply Co.
+JE-2026-000328,2026-07-25,2026-07,ap_invoice,DOC-000181,"AP invoice HAL-24232 (Halvorsen Precision Components, Inc.)"
+JE-2026-000329,2026-07-28,2026-07,ap_invoice,DOC-000074,AP invoice BV-2606 (Brightwater & Vance LLP)
+JE-2026-000330,2026-07-31,2026-07,ap_invoice,DOC-000068,"AP invoice TCS-23969 (Tessaract Cloud Services, Inc.)"
+JE-2026-000331,2026-07-31,2026-07,ap_invoice,DOC-000069,AP invoice SFS-5209 (Sorrel Facilities Services Inc.)
+JE-2026-000332,2026-07-31,2026-07,ap_invoice,DOC-000070,AP invoice NDS-1965 (Nimbus Desk IT Support LLC)
+JE-2026-000333,2026-07-31,2026-07,summary,BNK-07,"Bank fees, July 2026"
+JE-2026-000334,2026-07-31,2026-07,summary,COL-07,"Customer collections, July 2026"
+JE-2026-000335,2026-07-31,2026-07,summary,DEP-07,"Depreciation, July 2026"
+JE-2026-000336,2026-07-31,2026-07,summary,INI-07,"Interest income, July 2026"
+JE-2026-000337,2026-07-31,2026-07,summary,INS-07,"Insurance expense (prepaid amortization), July 2026"
+JE-2026-000338,2026-07-31,2026-07,summary,INT-07,"Interest on long-term debt, July 2026"
+JE-2026-000339,2026-07-31,2026-07,summary,MAT-07,"Materials consumed in production, July 2026"
+JE-2026-000340,2026-07-31,2026-07,summary,PAY-07,"Payroll summary, July 2026"
+JE-2026-000341,2026-07-31,2026-07,summary,REV-07,"Revenue summary, July 2026"
+JE-2026-000342,2026-07-31,2026-07,summary,SWA-07,"Software subscription expense (prepaid amortization), July 2026"
+JE-2026-000343,2026-07-31,2026-07,ap_payment,PAY-2026-0110,Payment PAY-2026-0110 to Keswick Electronics Supply LLC
+JE-2026-000344,2026-07-31,2026-07,ap_payment,PAY-2026-0111,Payment PAY-2026-0111 to Brightwater & Vance LLP
+JE-2026-000345,2026-07-31,2026-07,ap_payment,PAY-2026-0112,"Payment PAY-2026-0112 to Tessaract Cloud Services, Inc."
+JE-2026-000346,2026-07-31,2026-07,ap_payment,PAY-2026-0113,"Payment PAY-2026-0113 to Marlowe Freight Lines, Inc."
+JE-2026-000347,2026-07-31,2026-07,ap_payment,PAY-2026-0114,Payment PAY-2026-0114 to Harbinger Marketing Studio LLC
+JE-2026-000348,2026-07-31,2026-07,ap_payment,PAY-2026-0115,Payment PAY-2026-0115 to Sorrel Facilities Services Inc.
+JE-2026-000349,2026-07-31,2026-07,ap_payment,PAY-2026-0116,"Payment PAY-2026-0116 to Benfield Insurance Brokers, Inc."
+JE-2026-000350,2026-07-31,2026-07,ap_payment,PAY-2026-0117,Payment PAY-2026-0117 to Nimbus Desk IT Support LLC
+JE-2026-000351,2026-08-01,2026-08,ap_invoice,DOC-000077,AP invoice CRP-202608 (Cascade Ridge Properties LLC)
+JE-2026-000352,2026-08-05,2026-08,ap_invoice,DOC-000082,AP invoice PTM-3399 (Pinecrest Travel Management)
+JE-2026-000353,2026-08-06,2026-08,ap_invoice,DOC-000085,AP invoice OLS-30249 (Ostrava Lab Supply Co.)
+JE-2026-000354,2026-08-07,2026-08,ap_payment,PAY-2026-0118,Payment PAY-2026-0118 to Northgate Office Supply Co.
+JE-2026-000355,2026-08-07,2026-08,ap_payment,PAY-2026-0119,Payment PAY-2026-0119 to Ostrava Lab Supply Co.
+JE-2026-000356,2026-08-07,2026-08,ap_payment,PAY-2026-0120,Payment PAY-2026-0120 to Silverbend Utilities Cooperative
+JE-2026-000357,2026-08-09,2026-08,ap_invoice,DOC-000129,AP invoice NOS-10404 (Northgate Office Supply Co.)
+JE-2026-000358,2026-08-11,2026-08,goods_receipt,GR-2026-0171,Goods receipt GR-2026-0171 for PO-2026-0212
+JE-2026-000359,2026-08-13,2026-08,goods_receipt,GR-2026-0166,Goods receipt GR-2026-0166 for PO-2026-0207
+JE-2026-000360,2026-08-13,2026-08,goods_receipt,GR-2026-0175,Goods receipt GR-2026-0175 for PO-2026-0218
+JE-2026-000361,2026-08-13,2026-08,ap_invoice,DOC-000184,AP invoice KES-87543 (Keswick Electronics Supply LLC)
+JE-2026-000362,2026-08-14,2026-08,ap_invoice,DOC-000140,AP invoice APC-26030 (Arden & Pike CPAs LLP)
+JE-2026-000363,2026-08-14,2026-08,ap_invoice,DOC-000183,"AP invoice HAL-24243 (Halvorsen Precision Components, Inc.)"
+JE-2026-000364,2026-08-14,2026-08,ap_invoice,DOC-000185,AP invoice QIP-61026 (Quillon Industrial Plastics Corp.)
+JE-2026-000365,2026-08-14,2026-08,ap_payment,PAY-2026-0121,"Payment PAY-2026-0121 to Halvorsen Precision Components, Inc."
+JE-2026-000366,2026-08-14,2026-08,ap_payment,PAY-2026-0122,Payment PAY-2026-0122 to Keswick Electronics Supply LLC
+JE-2026-000367,2026-08-14,2026-08,ap_payment,PAY-2026-0123,Payment PAY-2026-0123 to Cascade Ridge Properties LLC
+JE-2026-000368,2026-08-14,2026-08,ap_payment,PAY-2026-0124,Payment PAY-2026-0124 to Quillon Industrial Plastics Corp.
+JE-2026-000369,2026-08-15,2026-08,ap_invoice,DOC-000083,"AP invoice MFL-41005 (Marlowe Freight Lines, Inc.)"
+JE-2026-000370,2026-08-20,2026-08,ap_invoice,DOC-000081,AP invoice SUC-772789 (Silverbend Utilities Cooperative)
+JE-2026-000371,2026-08-21,2026-08,ap_payment,PAY-2026-0125,"Payment PAY-2026-0125 to Halvorsen Precision Components, Inc."
+JE-2026-000372,2026-08-21,2026-08,ap_payment,PAY-2026-0126,Payment PAY-2026-0126 to Northgate Office Supply Co.
+JE-2026-000373,2026-08-21,2026-08,ap_payment,PAY-2026-0127,Payment PAY-2026-0127 to Ostrava Lab Supply Co.
+JE-2026-000374,2026-08-21,2026-08,ap_payment,PAY-2026-0128,Payment PAY-2026-0128 to Pinecrest Travel Management
+JE-2026-000375,2026-08-22,2026-08,goods_receipt,GR-2026-0179,Goods receipt GR-2026-0179 for PO-2026-0224
+JE-2026-000376,2026-08-23,2026-08,goods_receipt,GR-2026-0184,Goods receipt GR-2026-0184 for PO-2026-0229
+JE-2026-000377,2026-08-23,2026-08,ap_invoice,DOC-000130,AP invoice NOS-10415 (Northgate Office Supply Co.)
+JE-2026-000378,2026-08-25,2026-08,ap_invoice,DOC-000186,"AP invoice HAL-24254 (Halvorsen Precision Components, Inc.)"
+JE-2026-000379,2026-08-25,2026-08,ap_invoice,DOC-000187,AP invoice KES-87548 (Keswick Electronics Supply LLC)
+JE-2026-000380,2026-08-28,2026-08,ap_invoice,DOC-000084,AP invoice BV-2607 (Brightwater & Vance LLP)
+JE-2026-000381,2026-08-28,2026-08,ap_payment,PAY-2026-0129,Payment PAY-2026-0129 to Keswick Electronics Supply LLC
+JE-2026-000382,2026-08-28,2026-08,ap_payment,PAY-2026-0130,Payment PAY-2026-0130 to Brightwater & Vance LLP
+JE-2026-000383,2026-08-28,2026-08,ap_payment,PAY-2026-0131,"Payment PAY-2026-0131 to Tessaract Cloud Services, Inc."
+JE-2026-000384,2026-08-28,2026-08,ap_payment,PAY-2026-0132,"Payment PAY-2026-0132 to Marlowe Freight Lines, Inc."
+JE-2026-000385,2026-08-28,2026-08,ap_payment,PAY-2026-0133,Payment PAY-2026-0133 to Sorrel Facilities Services Inc.
+JE-2026-000386,2026-08-28,2026-08,ap_payment,PAY-2026-0134,Payment PAY-2026-0134 to Nimbus Desk IT Support LLC
+JE-2026-000387,2026-08-31,2026-08,ap_invoice,DOC-000078,"AP invoice TCS-23982 (Tessaract Cloud Services, Inc.)"
+JE-2026-000388,2026-08-31,2026-08,ap_invoice,DOC-000079,AP invoice SFS-5226 (Sorrel Facilities Services Inc.)
+JE-2026-000389,2026-08-31,2026-08,ap_invoice,DOC-000080,AP invoice NDS-1980 (Nimbus Desk IT Support LLC)
+JE-2026-000390,2026-08-31,2026-08,summary,BNK-08,"Bank fees, August 2026"
+JE-2026-000391,2026-08-31,2026-08,summary,COL-08,"Customer collections, August 2026"
+JE-2026-000392,2026-08-31,2026-08,summary,DEP-08,"Depreciation, August 2026"
+JE-2026-000393,2026-08-31,2026-08,summary,INI-08,"Interest income, August 2026"
+JE-2026-000394,2026-08-31,2026-08,summary,INS-08,"Insurance expense (prepaid amortization), August 2026"
+JE-2026-000395,2026-08-31,2026-08,summary,INT-08,"Interest on long-term debt, August 2026"
+JE-2026-000396,2026-08-31,2026-08,summary,MAT-08,"Materials consumed in production, August 2026"
+JE-2026-000397,2026-08-31,2026-08,summary,PAY-08,"Payroll summary, August 2026"
+JE-2026-000398,2026-08-31,2026-08,summary,REV-08,"Revenue summary, August 2026"
+JE-2026-000399,2026-08-31,2026-08,summary,SWA-08,"Software subscription expense (prepaid amortization), August 2026"
+JE-2026-000400,2026-09-01,2026-09,ap_invoice,DOC-000086,AP invoice CRP-202609 (Cascade Ridge Properties LLC)
+JE-2026-000401,2026-09-04,2026-09,ap_payment,PAY-2026-0135,Payment PAY-2026-0135 to Keswick Electronics Supply LLC
+JE-2026-000402,2026-09-04,2026-09,ap_payment,PAY-2026-0136,Payment PAY-2026-0136 to Ostrava Lab Supply Co.
+JE-2026-000403,2026-09-05,2026-09,ap_invoice,DOC-000091,AP invoice PTM-3410 (Pinecrest Travel Management)
+JE-2026-000404,2026-09-06,2026-09,ap_invoice,DOC-000094,AP invoice OLS-30265 (Ostrava Lab Supply Co.)
+JE-2026-000405,2026-09-09,2026-09,ap_invoice,DOC-000131,AP invoice NOS-10426 (Northgate Office Supply Co.)
+JE-2026-000406,2026-09-11,2026-09,goods_receipt,GR-2026-0198,Goods receipt GR-2026-0198 for PO-2026-0245
+JE-2026-000407,2026-09-11,2026-09,ap_payment,PAY-2026-0137,"Payment PAY-2026-0137 to Halvorsen Precision Components, Inc."
+JE-2026-000408,2026-09-11,2026-09,ap_payment,PAY-2026-0138,Payment PAY-2026-0138 to Northgate Office Supply Co.
+JE-2026-000409,2026-09-11,2026-09,ap_payment,PAY-2026-0139,Payment PAY-2026-0139 to Cascade Ridge Properties LLC
+JE-2026-000410,2026-09-11,2026-09,ap_payment,PAY-2026-0140,Payment PAY-2026-0140 to Silverbend Utilities Cooperative
+JE-2026-000411,2026-09-11,2026-09,ap_payment,PAY-2026-0141,Payment PAY-2026-0141 to Quillon Industrial Plastics Corp.
+JE-2026-000412,2026-09-11,2026-09,ap_payment,PAY-2026-0142,Payment PAY-2026-0142 to Arden & Pike CPAs LLP
+JE-2026-000413,2026-09-13,2026-09,ap_invoice,DOC-000190,AP invoice QIP-61038 (Quillon Industrial Plastics Corp.)
+JE-2026-000414,2026-09-14,2026-09,goods_receipt,GR-2026-0193,Goods receipt GR-2026-0193 for PO-2026-0240
+JE-2026-000415,2026-09-15,2026-09,goods_receipt,GR-2026-0188,Goods receipt GR-2026-0188 for PO-2026-0234
+JE-2026-000416,2026-09-15,2026-09,ap_invoice,DOC-000092,"AP invoice MFL-41022 (Marlowe Freight Lines, Inc.)"
+JE-2026-000417,2026-09-17,2026-09,ap_invoice,DOC-000189,AP invoice KES-87561 (Keswick Electronics Supply LLC)
+JE-2026-000418,2026-09-18,2026-09,ap_invoice,DOC-000188,"AP invoice HAL-24264 (Halvorsen Precision Components, Inc.)"
+JE-2026-000419,2026-09-18,2026-09,ap_payment,PAY-2026-0143,Payment PAY-2026-0143 to Pinecrest Travel Management
+JE-2026-000420,2026-09-19,2026-09,ap_invoice,DOC-000095,AP invoice OLS-30279 (Ostrava Lab Supply Co.)
+JE-2026-000421,2026-09-20,2026-09,ap_invoice,DOC-000090,AP invoice SUC-773020 (Silverbend Utilities Cooperative)
+JE-2026-000422,2026-09-21,2026-09,goods_receipt,GR-2026-0203,Goods receipt GR-2026-0203 for PO-2026-0251
+JE-2026-000423,2026-09-21,2026-09,goods_receipt,GR-2026-0207,Goods receipt GR-2026-0207 for PO-2026-0257
+JE-2026-000424,2026-09-23,2026-09,ap_invoice,DOC-000132,AP invoice NOS-10437 (Northgate Office Supply Co.)
+JE-2026-000425,2026-09-23,2026-09,ap_invoice,DOC-000191,"AP invoice HAL-24274 (Halvorsen Precision Components, Inc.)"
+JE-2026-000426,2026-09-24,2026-09,ap_invoice,DOC-000192,AP invoice KES-87567 (Keswick Electronics Supply LLC)
+JE-2026-000427,2026-09-25,2026-09,ap_payment,PAY-2026-0144,"Payment PAY-2026-0144 to Halvorsen Precision Components, Inc."
+JE-2026-000428,2026-09-25,2026-09,ap_payment,PAY-2026-0145,Payment PAY-2026-0145 to Keswick Electronics Supply LLC
+JE-2026-000429,2026-09-25,2026-09,ap_payment,PAY-2026-0146,Payment PAY-2026-0146 to Northgate Office Supply Co.
+JE-2026-000430,2026-09-25,2026-09,ap_payment,PAY-2026-0147,Payment PAY-2026-0147 to Brightwater & Vance LLP
+JE-2026-000431,2026-09-28,2026-09,ap_invoice,DOC-000093,AP invoice BV-2608 (Brightwater & Vance LLP)
+JE-2026-000432,2026-09-30,2026-09,ap_invoice,DOC-000087,"AP invoice TCS-23990 (Tessaract Cloud Services, Inc.)"
+JE-2026-000433,2026-09-30,2026-09,ap_invoice,DOC-000088,AP invoice SFS-5240 (Sorrel Facilities Services Inc.)
+JE-2026-000434,2026-09-30,2026-09,ap_invoice,DOC-000089,AP invoice NDS-1987 (Nimbus Desk IT Support LLC)
+JE-2026-000435,2026-09-30,2026-09,ap_invoice,DOC-000144,AP invoice HMS-726 (Harbinger Marketing Studio LLC)
+JE-2026-000436,2026-09-30,2026-09,summary,BNK-09,"Bank fees, September 2026"
+JE-2026-000437,2026-09-30,2026-09,summary,COL-09,"Customer collections, September 2026"
+JE-2026-000438,2026-09-30,2026-09,summary,DBT-09,"Long-term debt principal payment, September 2026"
+JE-2026-000439,2026-09-30,2026-09,summary,DEP-09,"Depreciation, September 2026"
+JE-2026-000440,2026-09-30,2026-09,summary,INI-09,"Interest income, September 2026"
+JE-2026-000441,2026-09-30,2026-09,summary,INS-09,"Insurance expense (prepaid amortization), September 2026"
+JE-2026-000442,2026-09-30,2026-09,summary,INT-09,"Interest on long-term debt, September 2026"
+JE-2026-000443,2026-09-30,2026-09,summary,MAT-09,"Materials consumed in production, September 2026"
+JE-2026-000444,2026-09-30,2026-09,summary,PAY-09,"Payroll summary, September 2026"
+JE-2026-000445,2026-09-30,2026-09,summary,REV-09,"Revenue summary, September 2026"
+JE-2026-000446,2026-09-30,2026-09,summary,SWA-09,"Software subscription expense (prepaid amortization), September 2026"
+JE-2026-000447,2026-10-01,2026-10,ap_invoice,DOC-000096,AP invoice CRP-202610 (Cascade Ridge Properties LLC)
+JE-2026-000448,2026-10-02,2026-10,ap_payment,PAY-2026-0148,"Payment PAY-2026-0148 to Tessaract Cloud Services, Inc."
+JE-2026-000449,2026-10-02,2026-10,ap_payment,PAY-2026-0149,"Payment PAY-2026-0149 to Marlowe Freight Lines, Inc."
+JE-2026-000450,2026-10-02,2026-10,ap_payment,PAY-2026-0150,Payment PAY-2026-0150 to Sorrel Facilities Services Inc.
+JE-2026-000451,2026-10-02,2026-10,ap_payment,PAY-2026-0151,Payment PAY-2026-0151 to Nimbus Desk IT Support LLC
+JE-2026-000452,2026-10-05,2026-10,ap_invoice,DOC-000101,AP invoice PTM-3423 (Pinecrest Travel Management)
+JE-2026-000453,2026-10-06,2026-10,ap_invoice,DOC-000104,AP invoice OLS-30291 (Ostrava Lab Supply Co.)
+JE-2026-000454,2026-10-09,2026-10,ap_invoice,DOC-000133,AP invoice NOS-10458 (Northgate Office Supply Co.)
+JE-2026-000455,2026-10-09,2026-10,ap_payment,PAY-2026-0152,Payment PAY-2026-0152 to Keswick Electronics Supply LLC
+JE-2026-000456,2026-10-09,2026-10,ap_payment,PAY-2026-0153,Payment PAY-2026-0153 to Northgate Office Supply Co.
+JE-2026-000457,2026-10-09,2026-10,ap_payment,PAY-2026-0154,Payment PAY-2026-0154 to Ostrava Lab Supply Co.
+JE-2026-000458,2026-10-09,2026-10,ap_payment,PAY-2026-0155,Payment PAY-2026-0155 to Cascade Ridge Properties LLC
+JE-2026-000459,2026-10-09,2026-10,ap_payment,PAY-2026-0156,Payment PAY-2026-0156 to Silverbend Utilities Cooperative
+JE-2026-000460,2026-10-10,2026-10,goods_receipt,GR-2026-0217,Goods receipt GR-2026-0217 for PO-2026-0269
+JE-2026-000461,2026-10-11,2026-10,goods_receipt,GR-2026-0222,Goods receipt GR-2026-0222 for PO-2026-0274
+JE-2026-000462,2026-10-12,2026-10,ap_invoice,DOC-000194,AP invoice KES-87577 (Keswick Electronics Supply LLC)
+JE-2026-000463,2026-10-12,2026-10,ap_invoice,DOC-000195,AP invoice QIP-61049 (Quillon Industrial Plastics Corp.)
+JE-2026-000464,2026-10-15,2026-10,goods_receipt,GR-2026-0212,Goods receipt GR-2026-0212 for PO-2026-0263
+JE-2026-000465,2026-10-15,2026-10,ap_invoice,DOC-000102,"AP invoice MFL-41029 (Marlowe Freight Lines, Inc.)"
+JE-2026-000466,2026-10-16,2026-10,ap_invoice,DOC-000193,"AP invoice HAL-24284 (Halvorsen Precision Components, Inc.)"
+JE-2026-000467,2026-10-16,2026-10,ap_payment,PAY-2026-0157,"Payment PAY-2026-0157 to Halvorsen Precision Components, Inc."
+JE-2026-000468,2026-10-16,2026-10,ap_payment,PAY-2026-0158,Payment PAY-2026-0158 to Ostrava Lab Supply Co.
+JE-2026-000469,2026-10-16,2026-10,ap_payment,PAY-2026-0159,Payment PAY-2026-0159 to Quillon Industrial Plastics Corp.
+JE-2026-000470,2026-10-20,2026-10,ap_invoice,DOC-000100,AP invoice SUC-773246 (Silverbend Utilities Cooperative)
+JE-2026-000471,2026-10-22,2026-10,goods_receipt,GR-2026-0230,Goods receipt GR-2026-0230 for PO-2026-0285
+JE-2026-000472,2026-10-23,2026-10,ap_invoice,DOC-000134,AP invoice NOS-10469 (Northgate Office Supply Co.)
+JE-2026-000473,2026-10-23,2026-10,ap_payment,PAY-2026-0160,"Payment PAY-2026-0160 to Halvorsen Precision Components, Inc."
+JE-2026-000474,2026-10-23,2026-10,ap_payment,PAY-2026-0161,Payment PAY-2026-0161 to Northgate Office Supply Co.
+JE-2026-000475,2026-10-23,2026-10,ap_payment,PAY-2026-0162,Payment PAY-2026-0162 to Pinecrest Travel Management
+JE-2026-000476,2026-10-24,2026-10,goods_receipt,GR-2026-0226,Goods receipt GR-2026-0226 for PO-2026-0279
+JE-2026-000477,2026-10-24,2026-10,ap_invoice,DOC-000197,AP invoice KES-87586 (Keswick Electronics Supply LLC)
+JE-2026-000478,2026-10-27,2026-10,ap_invoice,DOC-000196,"AP invoice HAL-24294 (Halvorsen Precision Components, Inc.)"
+JE-2026-000479,2026-10-28,2026-10,ap_invoice,DOC-000103,AP invoice BV-2609 (Brightwater & Vance LLP)
+JE-2026-000480,2026-10-30,2026-10,ap_payment,PAY-2026-0163,Payment PAY-2026-0163 to Keswick Electronics Supply LLC
+JE-2026-000481,2026-10-30,2026-10,ap_payment,PAY-2026-0164,Payment PAY-2026-0164 to Brightwater & Vance LLP
+JE-2026-000482,2026-10-30,2026-10,ap_payment,PAY-2026-0165,"Payment PAY-2026-0165 to Tessaract Cloud Services, Inc."
+JE-2026-000483,2026-10-30,2026-10,ap_payment,PAY-2026-0166,"Payment PAY-2026-0166 to Marlowe Freight Lines, Inc."
+JE-2026-000484,2026-10-30,2026-10,ap_payment,PAY-2026-0167,Payment PAY-2026-0167 to Harbinger Marketing Studio LLC
+JE-2026-000485,2026-10-30,2026-10,ap_payment,PAY-2026-0168,Payment PAY-2026-0168 to Sorrel Facilities Services Inc.
+JE-2026-000486,2026-10-30,2026-10,ap_payment,PAY-2026-0169,Payment PAY-2026-0169 to Nimbus Desk IT Support LLC
+JE-2026-000487,2026-10-31,2026-10,ap_invoice,DOC-000097,"AP invoice TCS-24005 (Tessaract Cloud Services, Inc.)"
+JE-2026-000488,2026-10-31,2026-10,ap_invoice,DOC-000098,AP invoice SFS-5249 (Sorrel Facilities Services Inc.)
+JE-2026-000489,2026-10-31,2026-10,ap_invoice,DOC-000099,AP invoice NDS-2000 (Nimbus Desk IT Support LLC)
+JE-2026-000490,2026-10-31,2026-10,summary,BNK-10,"Bank fees, October 2026"
+JE-2026-000491,2026-10-31,2026-10,summary,COL-10,"Customer collections, October 2026"
+JE-2026-000492,2026-10-31,2026-10,summary,DEP-10,"Depreciation, October 2026"
+JE-2026-000493,2026-10-31,2026-10,summary,INI-10,"Interest income, October 2026"
+JE-2026-000494,2026-10-31,2026-10,summary,INS-10,"Insurance expense (prepaid amortization), October 2026"
+JE-2026-000495,2026-10-31,2026-10,summary,INT-10,"Interest on long-term debt, October 2026"
+JE-2026-000496,2026-10-31,2026-10,summary,MAT-10,"Materials consumed in production, October 2026"
+JE-2026-000497,2026-10-31,2026-10,summary,PAY-10,"Payroll summary, October 2026"
+JE-2026-000498,2026-10-31,2026-10,summary,REV-10,"Revenue summary, October 2026"
+JE-2026-000499,2026-10-31,2026-10,summary,SWA-10,"Software subscription expense (prepaid amortization), October 2026"
+JE-2026-000500,2026-11-01,2026-11,ap_invoice,DOC-000105,AP invoice CRP-202611 (Cascade Ridge Properties LLC)
+JE-2026-000501,2026-11-05,2026-11,ap_invoice,DOC-000110,AP invoice PTM-3436 (Pinecrest Travel Management)
+JE-2026-000502,2026-11-06,2026-11,ap_invoice,DOC-000112,AP invoice OLS-30301 (Ostrava Lab Supply Co.)
+JE-2026-000503,2026-11-06,2026-11,ap_payment,PAY-2026-0170,Payment PAY-2026-0170 to Keswick Electronics Supply LLC
+JE-2026-000504,2026-11-06,2026-11,ap_payment,PAY-2026-0171,Payment PAY-2026-0171 to Northgate Office Supply Co.
+JE-2026-000505,2026-11-06,2026-11,ap_payment,PAY-2026-0172,Payment PAY-2026-0172 to Ostrava Lab Supply Co.
+JE-2026-000506,2026-11-06,2026-11,ap_payment,PAY-2026-0173,Payment PAY-2026-0173 to Silverbend Utilities Cooperative
+JE-2026-000507,2026-11-09,2026-11,ap_invoice,DOC-000135,AP invoice NOS-10480 (Northgate Office Supply Co.)
+JE-2026-000508,2026-11-11,2026-11,goods_receipt,GR-2026-0248,Goods receipt GR-2026-0248 for PO-2026-0306
+JE-2026-000509,2026-11-13,2026-11,ap_invoice,DOC-000141,AP invoice APC-26036 (Arden & Pike CPAs LLP)
+JE-2026-000510,2026-11-13,2026-11,ap_invoice,DOC-000145,AP invoice HMS-735 (Harbinger Marketing Studio LLC)
+JE-2026-000511,2026-11-13,2026-11,ap_invoice,DOC-000201,AP invoice QIP-61054 (Quillon Industrial Plastics Corp.)
+JE-2026-000512,2026-11-13,2026-11,ap_payment,PAY-2026-0174,"Payment PAY-2026-0174 to Halvorsen Precision Components, Inc."
+JE-2026-000513,2026-11-13,2026-11,ap_payment,PAY-2026-0175,Payment PAY-2026-0175 to Cascade Ridge Properties LLC
+JE-2026-000514,2026-11-13,2026-11,ap_payment,PAY-2026-0176,Payment PAY-2026-0176 to Quillon Industrial Plastics Corp.
+JE-2026-000515,2026-11-14,2026-11,goods_receipt,GR-2026-0243,Goods receipt GR-2026-0243 for PO-2026-0301
+JE-2026-000516,2026-11-15,2026-11,goods_receipt,GR-2026-0238,Goods receipt GR-2026-0238 for PO-2026-0296
+JE-2026-000517,2026-11-15,2026-11,ap_invoice,DOC-000111,"AP invoice MFL-41048 (Marlowe Freight Lines, Inc.)"
+JE-2026-000518,2026-11-17,2026-11,ap_invoice,DOC-000199,"AP invoice HAL-24301 (Halvorsen Precision Components, Inc.)"
+JE-2026-000519,2026-11-17,2026-11,ap_invoice,DOC-000200,AP invoice KES-87598 (Keswick Electronics Supply LLC)
+JE-2026-000520,2026-11-19,2026-11,ap_invoice,DOC-000113,AP invoice OLS-30311 (Ostrava Lab Supply Co.)
+JE-2026-000521,2026-11-20,2026-11,ap_invoice,DOC-000109,AP invoice SUC-773469 (Silverbend Utilities Cooperative)
+JE-2026-000522,2026-11-20,2026-11,ap_payment,PAY-2026-0177,Payment PAY-2026-0177 to Northgate Office Supply Co.
+JE-2026-000523,2026-11-20,2026-11,ap_payment,PAY-2026-0178,Payment PAY-2026-0178 to Pinecrest Travel Management
+JE-2026-000524,2026-11-22,2026-11,goods_receipt,GR-2026-0252,Goods receipt GR-2026-0252 for PO-2026-0312
+JE-2026-000525,2026-11-23,2026-11,goods_receipt,GR-2026-0257,Goods receipt GR-2026-0257 for PO-2026-0317
+JE-2026-000526,2026-11-23,2026-11,ap_invoice,DOC-000136,AP invoice NOS-10491 (Northgate Office Supply Co.)
+JE-2026-000527,2026-11-23,2026-11,ap_invoice,DOC-000202,"AP invoice HAL-24311 (Halvorsen Precision Components, Inc.)"
+JE-2026-000528,2026-11-24,2026-11,goods_receipt,GR-2026-0234,Goods receipt GR-2026-0234 for PO-2026-0291
+JE-2026-000529,2026-11-24,2026-11,ap_invoice,DOC-000203,AP invoice KES-87608 (Keswick Electronics Supply LLC)
+JE-2026-000530,2026-11-25,2026-11,ap_invoice,DOC-000198,AP invoice CTE-5874 (Calder Test Equipment Co.)
+JE-2026-000531,2026-11-27,2026-11,ap_payment,PAY-2026-0179,"Payment PAY-2026-0179 to Halvorsen Precision Components, Inc."
+JE-2026-000532,2026-11-27,2026-11,ap_payment,PAY-2026-0180,Payment PAY-2026-0180 to Keswick Electronics Supply LLC
+JE-2026-000533,2026-11-27,2026-11,ap_payment,PAY-2026-0181,Payment PAY-2026-0181 to Brightwater & Vance LLP
+JE-2026-000534,2026-11-27,2026-11,ap_payment,PAY-2026-0182,"Payment PAY-2026-0182 to Tessaract Cloud Services, Inc."
+JE-2026-000535,2026-11-27,2026-11,ap_payment,PAY-2026-0183,"Payment PAY-2026-0183 to Marlowe Freight Lines, Inc."
+JE-2026-000536,2026-11-27,2026-11,ap_payment,PAY-2026-0184,Payment PAY-2026-0184 to Sorrel Facilities Services Inc.
+JE-2026-000537,2026-11-27,2026-11,ap_payment,PAY-2026-0185,Payment PAY-2026-0185 to Nimbus Desk IT Support LLC
+JE-2026-000538,2026-11-30,2026-11,ap_invoice,DOC-000106,"AP invoice TCS-24023 (Tessaract Cloud Services, Inc.)"
+JE-2026-000539,2026-11-30,2026-11,ap_invoice,DOC-000107,AP invoice SFS-5259 (Sorrel Facilities Services Inc.)
+JE-2026-000540,2026-11-30,2026-11,ap_invoice,DOC-000108,AP invoice NDS-2014 (Nimbus Desk IT Support LLC)
+JE-2026-000541,2026-11-30,2026-11,summary,BNK-11,"Bank fees, November 2026"
+JE-2026-000542,2026-11-30,2026-11,summary,COL-11,"Customer collections, November 2026"
+JE-2026-000543,2026-11-30,2026-11,summary,DEP-11,"Depreciation, November 2026"
+JE-2026-000544,2026-11-30,2026-11,summary,INI-11,"Interest income, November 2026"
+JE-2026-000545,2026-11-30,2026-11,summary,INS-11,"Insurance expense (prepaid amortization), November 2026"
+JE-2026-000546,2026-11-30,2026-11,summary,INT-11,"Interest on long-term debt, November 2026"
+JE-2026-000547,2026-11-30,2026-11,summary,MAT-11,"Materials consumed in production, November 2026"
+JE-2026-000548,2026-11-30,2026-11,summary,PAY-11,"Payroll summary, November 2026"
+JE-2026-000549,2026-11-30,2026-11,summary,REV-11,"Revenue summary, November 2026"
+JE-2026-000550,2026-11-30,2026-11,summary,SWA-11,"Software subscription expense (prepaid amortization), November 2026"
+JE-2026-000551,2026-12-01,2026-12,ap_invoice,DOC-000114,AP invoice CRP-202612 (Cascade Ridge Properties LLC)
+JE-2026-000552,2026-12-02,2026-12,goods_receipt,GR-2026-0305,Goods receipt GR-2026-0305 for PO-2026-0398
+JE-2026-000553,2026-12-03,2026-12,goods_receipt,GR-2026-0311,Goods receipt GR-2026-0311 for PO-2026-0412
+JE-2026-000554,2026-12-04,2026-12,ap_payment,PAY-2026-0186,Payment PAY-2026-0186 to Ostrava Lab Supply Co.
+JE-2026-000555,2026-12-08,2026-12,goods_receipt,GR-2026-0314,Goods receipt GR-2026-0314 for PO-2026-0415
+JE-2026-000556,2026-12-10,2026-12,goods_receipt,GR-2026-0317,Goods receipt GR-2026-0317 for PO-2026-0420
+JE-2026-000557,2026-12-11,2026-12,ap_payment,PAY-2026-0187,Payment PAY-2026-0187 to Keswick Electronics Supply LLC
+JE-2026-000558,2026-12-11,2026-12,ap_payment,PAY-2026-0188,Payment PAY-2026-0188 to Northgate Office Supply Co.
+JE-2026-000559,2026-12-11,2026-12,ap_payment,PAY-2026-0189,Payment PAY-2026-0189 to Cascade Ridge Properties LLC
+JE-2026-000560,2026-12-11,2026-12,ap_payment,PAY-2026-0190,Payment PAY-2026-0190 to Silverbend Utilities Cooperative
+JE-2026-000561,2026-12-11,2026-12,ap_payment,PAY-2026-0191,Payment PAY-2026-0191 to Quillon Industrial Plastics Corp.
+JE-2026-000562,2026-12-11,2026-12,ap_payment,PAY-2026-0192,Payment PAY-2026-0192 to Arden & Pike CPAs LLP
+JE-2026-000563,2026-12-11,2026-12,ap_payment,PAY-2026-0193,Payment PAY-2026-0193 to Harbinger Marketing Studio LLC

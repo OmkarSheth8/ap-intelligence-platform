@@ -1,0 +1,318 @@
+{
+  "api": "responses",
+  "cache_key": "ea8c77a59f824ebdfdc1b40f8f57bb71cc17b09b9bf8b9bf7785535980835c75",
+  "cost_usd": "0.001443",
+  "created_at": "2026-12-12T19:11:49.500615Z",
+  "document": {
+    "credit": null,
+    "customer": {
+      "attention_or_requester": null,
+      "bill_to_address_lines": [],
+      "bill_to_name": {
+        "evidence": "Bill To: Corvane Instruments, Inc.",
+        "page": 1,
+        "status": "present",
+        "value": "Corvane Instruments, Inc."
+      },
+      "cost_center_or_department": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "references": [
+        {
+          "kind": "purchase_order",
+          "label_as_printed": "Customer PO",
+          "value": {
+            "evidence": "Customer PO: PO-2026-0430",
+            "page": 1,
+            "status": "present",
+            "value": "PO-2026-0430"
+          }
+        }
+      ],
+      "service_period": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "ship_to": null
+    },
+    "document_type": "invoice",
+    "document_type_evidence": "INVOICE",
+    "embedded_instructions": [],
+    "extraction_notes": [],
+    "identification": {
+      "document_date": {
+        "evidence": "Invoice Date: 12/12/2026",
+        "page": 1,
+        "status": "present",
+        "value": "12/12/2026"
+      },
+      "document_number": {
+        "evidence": "Invoice No: HAL-24955",
+        "page": 1,
+        "status": "present",
+        "value": "HAL-24955"
+      },
+      "document_number_label": "Invoice No",
+      "due_date": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "is_past_due_notice": false,
+      "is_reprint": false,
+      "is_revised": false,
+      "relevant_pages": [
+        1,
+        2
+      ],
+      "replaces_document_number": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "status_indicator_text": [],
+      "terms": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "title_as_printed": "INVOICE"
+    },
+    "line_items": [
+      {
+        "amount": "$1,420.00",
+        "category": "product",
+        "description": "Aluminum sensor housing AH-310, lot 1",
+        "evidence": "AH-310 Aluminum sensor housing AH-310, lot 1   100      $14.20 $1,420.00",
+        "item_code": "AH-310",
+        "page": 1,
+        "quantity": "100",
+        "related_line_index": null,
+        "unit_of_measure": null,
+        "unit_price": "$14.20"
+      },
+      {
+        "amount": "$1,420.00",
+        "category": "product",
+        "description": "Aluminum sensor housing AH-310, lot 2",
+        "evidence": "AH-310 Aluminum sensor housing AH-310, lot 2   100      $14.20 $1,420.00",
+        "item_code": "AH-310",
+        "page": 1,
+        "quantity": "100",
+        "related_line_index": null,
+        "unit_of_measure": null,
+        "unit_price": "$14.20"
+      },
+      {
+        "amount": "$1,420.00",
+        "category": "product",
+        "description": "Aluminum sensor housing AH-310, lot 3",
+        "evidence": "AH-310 Aluminum sensor housing AH-310, lot 3   100      $14.20 $1,420.00",
+        "item_code": "AH-310",
+        "page": 1,
+        "quantity": "100",
+        "related_line_index": null,
+        "unit_of_measure": null,
+        "unit_price": "$14.20"
+      },
+      {
+        "amount": "$1,420.00",
+        "category": "product",
+        "description": "Aluminum sensor housing AH-310, lot 4",
+        "evidence": "AH-310 Aluminum sensor housing AH-310, lot 4   100      $14.20 $1,420.00",
+        "item_code": "AH-310",
+        "page": 1,
+        "quantity": "100",
+        "related_line_index": null,
+        "unit_of_measure": null,
+        "unit_price": "$14.20"
+      },
+      {
+        "amount": "$1,420.00",
+        "category": "product",
+        "description": "Aluminum sensor housing AH-310, lot 5",
+        "evidence": "AH-310 Aluminum sensor housing AH-310, lot 5   100      $14.20 $1,420.00",
+        "item_code": "AH-310",
+        "page": 1,
+        "quantity": "100",
+        "related_line_index": null,
+        "unit_of_measure": null,
+        "unit_price": "$14.20"
+      },
+      {
+        "amount": "$1,420.00",
+        "category": "product",
+        "description": "Aluminum sensor housing AH-310, lot 6",
+        "evidence": "AH-310 Aluminum sensor housing AH-310, lot 6   100      $14.20 $1,420.00",
+        "item_code": "AH-310",
+        "page": 1,
+        "quantity": "100",
+        "related_line_index": null,
+        "unit_of_measure": null,
+        "unit_price": "$14.20"
+      },
+      {
+        "amount": "$1,420.00",
+        "category": "product",
+        "description": "Aluminum sensor housing AH-310, lot 7",
+        "evidence": "AH-310 Aluminum sensor housing AH-310, lot 7   100         $14.20 $1,420.00",
+        "item_code": "AH-310",
+        "page": 2,
+        "quantity": "100",
+        "related_line_index": null,
+        "unit_of_measure": null,
+        "unit_price": "$14.20"
+      },
+      {
+        "amount": "$1,420.00",
+        "category": "product",
+        "description": "Aluminum sensor housing AH-310, lot 8",
+        "evidence": "AH-310 Aluminum sensor housing AH-310, lot 8   100         $14.20 $1,420.00",
+        "item_code": "AH-310",
+        "page": 2,
+        "quantity": "100",
+        "related_line_index": null,
+        "unit_of_measure": null,
+        "unit_price": "$14.20"
+      },
+      {
+        "amount": "$1,420.00",
+        "category": "product",
+        "description": "Aluminum sensor housing AH-310, lot 9",
+        "evidence": "AH-310 Aluminum sensor housing AH-310, lot 9   100         $14.20 $1,420.00",
+        "item_code": "AH-310",
+        "page": 2,
+        "quantity": "100",
+        "related_line_index": null,
+        "unit_of_measure": null,
+        "unit_price": "$14.20"
+      },
+      {
+        "amount": "$960.00",
+        "category": "product",
+        "description": "Sensor probe shaft SP-08",
+        "evidence": "SP-08   Sensor probe shaft SP-08               100          $9.60    $960.00",
+        "item_code": "SP-08",
+        "page": 2,
+        "quantity": "100",
+        "related_line_index": null,
+        "unit_of_measure": null,
+        "unit_price": "$9.60"
+      },
+      {
+        "amount": "$470.00",
+        "category": "product",
+        "description": "Gasket kit GK-12",
+        "evidence": "GK-12   Gasket kit GK-12                       200          $2.35    $470.00",
+        "item_code": "GK-12",
+        "page": 2,
+        "quantity": "200",
+        "related_line_index": null,
+        "unit_of_measure": null,
+        "unit_price": "$2.35"
+      }
+    ],
+    "totals": {
+      "amount_due": {
+        "evidence": "TOTAL DUE: $15,210.00",
+        "page": 2,
+        "status": "present",
+        "value": "$15,210.00"
+      },
+      "currency": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "discount_amount": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "freight_or_delivery": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "other_charges": [],
+      "subtotal": {
+        "evidence": "Subtotal: $15,210.00",
+        "page": 2,
+        "status": "present",
+        "value": "$15,210.00"
+      },
+      "tax_amount": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "tax_rate": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "total": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      }
+    },
+    "vendor": {
+      "address_lines": [],
+      "bank_details_text": null,
+      "bank_number_ending": null,
+      "email": null,
+      "name": {
+        "evidence": "Halvorsen Precision Components, Inc.",
+        "page": 1,
+        "status": "present",
+        "value": "Halvorsen Precision Components, Inc."
+      },
+      "payment_change_requests": [],
+      "phone": null,
+      "remit_to_address_lines": [],
+      "remit_to_name": null,
+      "tax_id": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      }
+    }
+  },
+  "document_sha256": "e987425c8208db3f6d376b7fb020cca61ea3651d0fc9367a7311106237c628cb",
+  "evidence_basis": "text_layer",
+  "extraction_id": "233de61f0aca44dfabed35fa99ccc167",
+  "latency_ms": 13164,
+  "model_reported": "gpt-6-luna",
+  "model_requested": "gpt-6-luna",
+  "prompt_sha256": "08ade468d70bc92b672d9102501b46aa931ea41a0d44855fee25b0954f0b627e",
+  "prompt_version": "extract_v1",
+  "provider": "openai",
+  "request_id": "req_454699032b16489ebf7b17b13b1ea38e",
+  "response_id": "resp_0b28f7d58492baeb016b1d9c69edbc87d2ad7cc31a6ca1b596",
+  "schema_sha256": "d0a3976f141e0f1a9740bb1af6c9e15f94c43cb508dcf88888adedd4a23c3609",
+  "schema_version": 1,
+  "source_filename": "F07_multi_page_halvorsen.pdf",
+  "text_layer_available": true,
+  "usage": {
+    "cached_input_tokens": 3546,
+    "input_tokens": 4030,
+    "output_tokens": 2718,
+    "reasoning_tokens": 338
+  }
+}

@@ -1,0 +1,282 @@
+doc_id,line_no,description,item_code,quantity,unit_price,amount,account,department,po_number,po_line
+DOC-000006,1,Humidity sensor chip HS-220,,,,14960.00,1200,OPS,,
+DOC-000005,1,Aluminum sensor housing AH-310,,,,21480.00,1200,OPS,,
+DOC-000004,1,"Electricity and water, November 2025",,,,8120.55,6150,FAC,,
+DOC-000007,1,Polycarbonate enclosure EN-75,,,,9880.00,1200,OPS,,
+DOC-000008,1,"Inbound freight, December 2025",,,,1845.20,5200,OPS,,
+DOC-000001,1,"Cloud hosting, December 2025",,,,9450.00,6250,ITS,,
+DOC-000002,1,"Janitorial and maintenance, December 2025",,,,6200.00,6700,FAC,,
+DOC-000003,1,"Managed IT help desk, December 2025",,,,3400.00,6250,ITS,,
+DOC-000009,1,"Legal services, December 2025",,,,5000.00,6300,LEG,,
+DOC-000010,1,"Facility rent, January 2026",,,,28500.00,6100,FAC,,
+DOC-000015,1,"Corporate travel, January 2026",,,,4543.46,6500,SAL,,
+DOC-000018,1,Laboratory consumables,,,,1744.92,6650,ENG,,
+DOC-000115,1,Office supplies,,,,643.38,6600,FIN,,
+DOC-000016,1,"Inbound freight, January 2026",,,,1901.90,5200,OPS,,
+DOC-000147,1,Stainless mounting bracket MB-44,MB-44,9600,6.75,64800.00,1200,OPS,PO-2026-0006,1
+DOC-000147,2,"Freight, prepaid and added",,,,132.29,5200,OPS,,
+DOC-000149,1,Polycarbonate enclosure EN-90,EN-90,16800,6.85,115080.00,1200,OPS,PO-2026-0017,1
+DOC-000149,2,Optical lens window LW-3,LW-3,5800,1.95,11310.00,1200,OPS,PO-2026-0017,2
+DOC-000148,1,Temperature sensor TS-140,TS-140,10600,2.95,31270.00,1200,OPS,PO-2026-0011,1
+DOC-000148,2,Microcontroller MCU-7,MCU-7,19800,4.65,92070.00,1200,OPS,PO-2026-0011,2
+DOC-000148,3,Humidity sensor chip HS-220,HS-220,5600,3.80,21280.00,1200,OPS,PO-2026-0011,3
+DOC-000019,1,Laboratory consumables,,,,2067.49,6650,ENG,,
+DOC-000014,1,"Electricity and water, January 2026",,,,7315.27,6150,FAC,,
+DOC-000116,1,Office supplies,,,,1153.17,6600,EXE,,
+DOC-000150,1,Sensor probe shaft SP-08,SP-08,12200,9.60,117120.00,1200,OPS,PO-2026-0022,1
+DOC-000150,2,"Freight, prepaid and added",,,,52.86,5200,OPS,,
+DOC-000151,1,Humidity sensor chip HS-220,HS-220,6000,3.80,22800.00,1200,OPS,PO-2026-0027,1
+DOC-000017,1,"Outside general counsel, January 2026 (flat fee)",,,,5000.00,6300,LEG,,
+DOC-000011,1,"Cloud hosting and data platform, January 2026",,,,9868.50,6250,ITS,,
+DOC-000012,1,"Janitorial and building maintenance, January 2026",,,,6200.00,6700,FAC,,
+DOC-000013,1,"Managed IT help desk, January 2026",,,,3400.00,6250,ITS,,
+DOC-000020,1,"Facility rent, February 2026",,,,28500.00,6100,FAC,,
+DOC-000025,1,"Corporate travel, February 2026",,,,4877.76,6500,EXE,,
+DOC-000028,1,Laboratory consumables,,,,1140.12,6650,ENG,,
+DOC-000117,1,Office supplies,,,,312.34,6600,HRS,,
+DOC-000154,1,Optical lens window LW-3,LW-3,7200,1.95,14040.00,1200,OPS,PO-2026-0045,1
+DOC-000154,2,Polycarbonate enclosure EN-90,EN-90,7800,6.85,53430.00,1200,OPS,PO-2026-0045,2
+DOC-000153,1,Temperature sensor TS-140,TS-140,16400,2.95,48380.00,1200,OPS,PO-2026-0039,1
+DOC-000153,2,Microcontroller MCU-7,MCU-7,15600,4.65,72540.00,1200,OPS,PO-2026-0039,2
+DOC-000153,3,Humidity sensor chip HS-220,HS-220,18000,3.80,68400.00,1200,OPS,PO-2026-0039,3
+DOC-000026,1,"Inbound freight, February 2026",,,,1443.59,5200,OPS,,
+DOC-000152,1,Stainless mounting bracket MB-44,MB-44,15600,6.75,105300.00,1200,OPS,PO-2026-0033,1
+DOC-000152,2,"Freight, prepaid and added",,,,57.58,5200,OPS,,
+DOC-000024,1,"Electricity and water, February 2026",,,,7605.42,6150,FAC,,
+DOC-000137,1,Audit planning and interim procedures,,,,24000.00,6310,FIN,,
+DOC-000118,1,Office supplies,,,,908.60,6600,SAL,,
+DOC-000021,1,"Cloud hosting and data platform, February 2026",,,,10794.39,6250,ITS,,
+DOC-000022,1,"Janitorial and building maintenance, February 2026",,,,6200.00,6700,FAC,,
+DOC-000023,1,"Managed IT help desk, February 2026",,,,3400.00,6250,ITS,,
+DOC-000027,1,"Outside general counsel, February 2026 (flat fee)",,,,5000.00,6300,LEG,,
+DOC-000155,1,Gasket kit GK-12,GK-12,9600,2.35,22560.00,1200,OPS,PO-2026-0051,1
+DOC-000155,2,"Aluminum sensor housing, large AH-320",AH-320,6000,18.90,113400.00,1200,OPS,PO-2026-0051,2
+DOC-000155,3,"Freight, prepaid and added",,,,102.90,5200,OPS,,
+DOC-000156,1,Particulate sensor module PM-25,PM-25,18800,11.40,214320.00,1200,OPS,PO-2026-0056,1
+DOC-000029,1,"Facility rent, March 2026",,,,28500.00,6100,FAC,,
+DOC-000034,1,"Corporate travel, March 2026",,,,4772.05,6500,SAL,,
+DOC-000037,1,Laboratory consumables,,,,1884.55,6650,ENG,,
+DOC-000119,1,Office supplies,,,,942.55,6600,FIN,,
+DOC-000158,1,Sensor probe shaft SP-08,SP-08,17800,9.60,170880.00,1200,OPS,PO-2026-0067,1
+DOC-000158,2,"Freight, prepaid and added",,,,69.75,5200,OPS,,
+DOC-000160,1,Polycarbonate enclosure EN-75,EN-75,8400,5.10,42840.00,1200,OPS,PO-2026-0077,1
+DOC-000160,2,Optical lens window LW-3,LW-3,4400,1.95,8580.00,1200,OPS,PO-2026-0077,2
+DOC-000160,3,Polycarbonate enclosure EN-90,EN-90,12000,6.85,82200.00,1200,OPS,PO-2026-0077,3
+DOC-000157,1,Environmental test chamber ETC-900,ETC-900,1,42000.00,42000.00,1500,ENG,PO-2026-0061,1
+DOC-000159,1,Microcontroller MCU-7,MCU-7,16000,4.65,74400.00,1200,OPS,PO-2026-0072,1
+DOC-000035,1,"Inbound freight, March 2026",,,,2279.30,5200,OPS,,
+DOC-000038,1,Laboratory consumables,,,,1575.44,6650,ENG,,
+DOC-000033,1,"Electricity and water, March 2026",,,,7286.24,6150,FAC,,
+DOC-000120,1,Office supplies,,,,658.88,6600,EXE,,
+DOC-000161,1,"Aluminum sensor housing, large AH-320",AH-320,17800,18.90,336420.00,1200,OPS,PO-2026-0082,1
+DOC-000161,2,Stainless mounting bracket MB-44,MB-44,16400,6.75,110700.00,1200,OPS,PO-2026-0082,2
+DOC-000161,3,"Freight, prepaid and added",,,,50.87,5200,OPS,,
+DOC-000162,1,Particulate sensor module PM-25,PM-25,19400,11.40,221160.00,1200,OPS,PO-2026-0088,1
+DOC-000162,2,Temperature sensor TS-140,TS-140,11600,2.95,34220.00,1200,OPS,PO-2026-0088,2
+DOC-000138,1,Year-end audit fieldwork,,,,28000.00,6310,FIN,,
+DOC-000036,1,"Outside general counsel, March 2026 (flat fee)",,,,5000.00,6300,LEG,,
+DOC-000030,1,"Cloud hosting and data platform, March 2026",,,,9303.60,6250,ITS,,
+DOC-000031,1,"Janitorial and building maintenance, March 2026",,,,6200.00,6700,FAC,,
+DOC-000032,1,"Managed IT help desk, March 2026",,,,3400.00,6250,ITS,,
+DOC-000142,1,Spring product campaign,,,,14500.00,6400,SAL,,
+DOC-000039,1,"Facility rent, April 2026",,,,28500.00,6100,FAC,,
+DOC-000044,1,"Corporate travel, April 2026",,,,3005.78,6500,EXE,,
+DOC-000047,1,Laboratory consumables,,,,2184.79,6650,ENG,,
+DOC-000121,1,Office supplies,,,,1260.56,6600,HRS,,
+DOC-000165,1,Polycarbonate enclosure EN-90,EN-90,11000,6.85,75350.00,1200,OPS,PO-2026-0103,1
+DOC-000165,2,Polycarbonate enclosure EN-75,EN-75,8000,5.10,40800.00,1200,OPS,PO-2026-0103,2
+DOC-000045,1,"Inbound freight, April 2026",,,,2410.47,5200,OPS,,
+DOC-000163,1,Sensor probe shaft SP-08,SP-08,13400,9.60,128640.00,1200,OPS,PO-2026-0093,1
+DOC-000163,2,"Freight, prepaid and added",,,,54.12,5200,OPS,,
+DOC-000164,1,Particulate sensor module PM-25,PM-25,5000,11.40,57000.00,1200,OPS,PO-2026-0098,1
+DOC-000164,2,Humidity sensor chip HS-220,HS-220,17200,3.80,65360.00,1200,OPS,PO-2026-0098,2
+DOC-000043,1,"Electricity and water, April 2026",,,,8824.68,6150,FAC,,
+DOC-000122,1,Office supplies,,,,1343.25,6600,SAL,,
+DOC-000167,1,Humidity sensor chip HS-220,HS-220,10200,3.80,38760.00,1200,OPS,PO-2026-0114,1
+DOC-000167,2,Particulate sensor module PM-25,PM-25,16200,11.40,184680.00,1200,OPS,PO-2026-0114,2
+DOC-000167,3,Temperature sensor TS-140,TS-140,6800,2.95,20060.00,1200,OPS,PO-2026-0114,3
+DOC-000046,1,"Outside general counsel, April 2026 (flat fee)",,,,5000.00,6300,LEG,,
+DOC-000166,1,Stainless mounting bracket MB-44,MB-44,7200,6.75,48600.00,1200,OPS,PO-2026-0109,1
+DOC-000166,2,"Aluminum sensor housing, large AH-320",AH-320,14800,18.90,279720.00,1200,OPS,PO-2026-0109,2
+DOC-000166,3,"Freight, prepaid and added",,,,83.38,5200,OPS,,
+DOC-000040,1,"Cloud hosting and data platform, April 2026",,,,9486.63,6250,ITS,,
+DOC-000041,1,"Janitorial and building maintenance, April 2026",,,,6200.00,6700,FAC,,
+DOC-000042,1,"Managed IT help desk, April 2026",,,,3400.00,6250,ITS,,
+DOC-000048,1,"Facility rent, May 2026",,,,28500.00,6100,FAC,,
+DOC-000053,1,"Corporate travel, May 2026",,,,4913.15,6500,SAL,,
+DOC-000056,1,Laboratory consumables,,,,2086.32,6650,ENG,,
+DOC-000123,1,Office supplies,,,,1508.52,6600,FIN,,
+DOC-000169,1,Particulate sensor module PM-25,PM-25,4800,11.40,54720.00,1200,OPS,PO-2026-0126,1
+DOC-000169,2,Humidity sensor chip HS-220,HS-220,15400,3.80,58520.00,1200,OPS,PO-2026-0126,2
+DOC-000054,1,"Inbound freight, May 2026",,,,2606.56,5200,OPS,,
+DOC-000139,1,First-quarter review,,,,2800.00,6310,FIN,,
+DOC-000168,1,Gasket kit GK-12,GK-12,5200,2.35,12220.00,1200,OPS,PO-2026-0120,1
+DOC-000168,2,Stainless mounting bracket MB-44,MB-44,5800,6.75,39150.00,1200,OPS,PO-2026-0120,2
+DOC-000168,3,Aluminum sensor housing AH-310,AH-310,12000,14.20,170400.00,1200,OPS,PO-2026-0120,3
+DOC-000168,4,"Freight, prepaid and added",,,,76.86,5200,OPS,,
+DOC-000170,1,Polycarbonate enclosure EN-90,EN-90,9400,6.85,64390.00,1200,OPS,PO-2026-0132,1
+DOC-000170,2,Optical lens window LW-3,LW-3,9600,1.95,18720.00,1200,OPS,PO-2026-0132,2
+DOC-000057,1,Laboratory consumables,,,,891.44,6650,ENG,,
+DOC-000052,1,"Electricity and water, May 2026",,,,9093.07,6150,FAC,,
+DOC-000124,1,Office supplies,,,,1157.60,6600,EXE,,
+DOC-000171,1,Aluminum sensor housing AH-310,AH-310,12600,14.20,178920.00,1200,OPS,PO-2026-0138,1
+DOC-000171,2,Sensor probe shaft SP-08,SP-08,5800,9.60,55680.00,1200,OPS,PO-2026-0138,2
+DOC-000171,3,Gasket kit GK-12,GK-12,5400,2.35,12690.00,1200,OPS,PO-2026-0138,3
+DOC-000171,4,"Freight, prepaid and added",,,,136.51,5200,OPS,,
+DOC-000055,1,"Outside general counsel, May 2026 (flat fee)",,,,5000.00,6300,LEG,,
+DOC-000172,1,Microcontroller MCU-7,MCU-7,5600,4.65,26040.00,1200,OPS,PO-2026-0143,1
+DOC-000172,2,Humidity sensor chip HS-220,HS-220,18000,3.80,68400.00,1200,OPS,PO-2026-0143,2
+DOC-000049,1,"Cloud hosting and data platform, May 2026",,,,11020.27,6250,ITS,,
+DOC-000050,1,"Janitorial and building maintenance, May 2026",,,,6200.00,6700,FAC,,
+DOC-000051,1,"Managed IT help desk, May 2026",,,,3400.00,6250,ITS,,
+DOC-000058,1,"Facility rent, June 2026",,,,28500.00,6100,FAC,,
+DOC-000063,1,"Corporate travel, June 2026",,,,4528.53,6500,EXE,,
+DOC-000066,1,Laboratory consumables,,,,2159.66,6650,ENG,,
+DOC-000125,1,Office supplies,,,,776.72,6600,HRS,,
+DOC-000174,1,Microcontroller MCU-7,MCU-7,10400,4.65,48360.00,1200,OPS,PO-2026-0155,1
+DOC-000174,2,Humidity sensor chip HS-220,HS-220,11800,3.80,44840.00,1200,OPS,PO-2026-0155,2
+DOC-000175,1,Polycarbonate enclosure EN-90,EN-90,12200,6.85,83570.00,1200,OPS,PO-2026-0161,1
+DOC-000175,2,Optical lens window LW-3,LW-3,9200,1.95,17940.00,1200,OPS,PO-2026-0161,2
+DOC-000175,3,Polycarbonate enclosure EN-75,EN-75,5200,5.10,26520.00,1200,OPS,PO-2026-0161,3
+DOC-000064,1,"Inbound freight, June 2026",,,,1393.62,5200,OPS,,
+DOC-000173,1,Gasket kit GK-12,GK-12,5000,2.35,11750.00,1200,OPS,PO-2026-0149,1
+DOC-000173,2,"Freight, prepaid and added",,,,72.08,5200,OPS,,
+DOC-000062,1,"Electricity and water, June 2026",,,,7295.77,6150,FAC,,
+DOC-000126,1,Office supplies,,,,1180.78,6600,SAL,,
+DOC-000176,1,"Aluminum sensor housing, large AH-320",AH-320,16200,18.90,306180.00,1200,OPS,PO-2026-0167,1
+DOC-000176,2,Aluminum sensor housing AH-310,AH-310,7600,14.20,107920.00,1200,OPS,PO-2026-0167,2
+DOC-000176,3,"Freight, prepaid and added",,,,64.05,5200,OPS,,
+DOC-000065,1,"Outside general counsel, June 2026 (flat fee)",,,,5000.00,6300,LEG,,
+DOC-000177,1,Microcontroller MCU-7,MCU-7,17800,4.65,82770.00,1200,OPS,PO-2026-0172,1
+DOC-000059,1,"Cloud hosting and data platform, June 2026",,,,8410.72,6250,ITS,,
+DOC-000060,1,"Janitorial and building maintenance, June 2026",,,,6200.00,6700,FAC,,
+DOC-000061,1,"Managed IT help desk, June 2026",,,,3400.00,6250,ITS,,
+DOC-000143,1,Trade show booth and collateral,,,,16200.00,6400,SAL,,
+DOC-000067,1,"Facility rent, July 2026",,,,28500.00,6100,FAC,,
+DOC-000146,1,"Commercial insurance program, July 2026 to June 2027 (annual premium)",,,,48000.00,1300,FIN,,
+DOC-000072,1,"Corporate travel, July 2026",,,,3562.73,6500,SAL,,
+DOC-000075,1,Laboratory consumables,,,,747.22,6650,ENG,,
+DOC-000127,1,Office supplies,,,,1434.53,6600,FIN,,
+DOC-000180,1,Polycarbonate enclosure EN-90,EN-90,6400,6.85,43840.00,1200,OPS,PO-2026-0189,1
+DOC-000180,2,Optical lens window LW-3,LW-3,6000,1.95,11700.00,1200,OPS,PO-2026-0189,2
+DOC-000073,1,"Inbound freight, July 2026",,,,1286.83,5200,OPS,,
+DOC-000179,1,Temperature sensor TS-140,TS-140,12600,2.95,37170.00,1200,OPS,PO-2026-0183,1
+DOC-000178,1,Aluminum sensor housing AH-310,AH-310,5400,14.20,76680.00,1200,OPS,PO-2026-0177,1
+DOC-000178,2,"Freight, prepaid and added",,,,64.81,5200,OPS,,
+DOC-000076,1,Laboratory consumables,,,,2518.66,6650,ENG,,
+DOC-000071,1,"Electricity and water, July 2026",,,,7227.83,6150,FAC,,
+DOC-000128,1,Office supplies,,,,280.28,6600,EXE,,
+DOC-000182,1,Temperature sensor TS-140,TS-140,14400,2.95,42480.00,1200,OPS,PO-2026-0201,1
+DOC-000182,2,Humidity sensor chip HS-220,HS-220,13600,3.80,51680.00,1200,OPS,PO-2026-0201,2
+DOC-000182,3,Microcontroller MCU-7,MCU-7,7200,4.65,33480.00,1200,OPS,PO-2026-0201,3
+DOC-000181,1,Sensor probe shaft SP-08,SP-08,20000,9.60,192000.00,1200,OPS,PO-2026-0195,1
+DOC-000181,2,Aluminum sensor housing AH-310,AH-310,10000,14.20,142000.00,1200,OPS,PO-2026-0195,2
+DOC-000181,3,"Freight, prepaid and added",,,,64.18,5200,OPS,,
+DOC-000074,1,"Outside general counsel, July 2026 (flat fee)",,,,5000.00,6300,LEG,,
+DOC-000068,1,"Cloud hosting and data platform, July 2026",,,,9421.60,6250,ITS,,
+DOC-000069,1,"Janitorial and building maintenance, July 2026",,,,6200.00,6700,FAC,,
+DOC-000070,1,"Managed IT help desk, July 2026",,,,3400.00,6250,ITS,,
+DOC-000077,1,"Facility rent, August 2026",,,,28500.00,6100,FAC,,
+DOC-000082,1,"Corporate travel, August 2026",,,,4308.35,6500,EXE,,
+DOC-000085,1,Laboratory consumables,,,,1205.85,6650,ENG,,
+DOC-000129,1,Office supplies,,,,470.86,6600,HRS,,
+DOC-000184,1,Microcontroller MCU-7,MCU-7,13000,4.65,60450.00,1200,OPS,PO-2026-0212,1
+DOC-000184,2,Temperature sensor TS-140,TS-140,7200,2.95,21240.00,1200,OPS,PO-2026-0212,2
+DOC-000140,1,Second-quarter review,,,,2900.00,6310,FIN,,
+DOC-000183,1,Sensor probe shaft SP-08,SP-08,5000,9.60,48000.00,1200,OPS,PO-2026-0207,1
+DOC-000183,2,"Aluminum sensor housing, large AH-320",AH-320,13400,18.90,253260.00,1200,OPS,PO-2026-0207,2
+DOC-000183,3,Stainless mounting bracket MB-44,MB-44,12400,6.75,83700.00,1200,OPS,PO-2026-0207,3
+DOC-000183,4,"Freight, prepaid and added",,,,87.15,5200,OPS,,
+DOC-000185,1,Polycarbonate enclosure EN-90,EN-90,19400,6.85,132890.00,1200,OPS,PO-2026-0218,1
+DOC-000185,2,Polycarbonate enclosure EN-75,EN-75,7800,5.10,39780.00,1200,OPS,PO-2026-0218,2
+DOC-000185,3,Optical lens window LW-3,LW-3,13200,1.95,25740.00,1200,OPS,PO-2026-0218,3
+DOC-000083,1,"Inbound freight, August 2026",,,,2138.70,5200,OPS,,
+DOC-000081,1,"Electricity and water, August 2026",,,,7728.88,6150,FAC,,
+DOC-000130,1,Office supplies,,,,712.16,6600,SAL,,
+DOC-000186,1,"Aluminum sensor housing, large AH-320",AH-320,12200,18.90,230580.00,1200,OPS,PO-2026-0224,1
+DOC-000186,2,Sensor probe shaft SP-08,SP-08,9200,9.60,88320.00,1200,OPS,PO-2026-0224,2
+DOC-000186,3,Gasket kit GK-12,GK-12,7600,2.35,17860.00,1200,OPS,PO-2026-0224,3
+DOC-000186,4,"Freight, prepaid and added",,,,113.82,5200,OPS,,
+DOC-000187,1,Humidity sensor chip HS-220,HS-220,8800,3.80,33440.00,1200,OPS,PO-2026-0229,1
+DOC-000187,2,Temperature sensor TS-140,TS-140,16800,2.95,49560.00,1200,OPS,PO-2026-0229,2
+DOC-000084,1,"Outside general counsel, August 2026 (flat fee)",,,,5000.00,6300,LEG,,
+DOC-000078,1,"Cloud hosting and data platform, August 2026",,,,11130.98,6250,ITS,,
+DOC-000079,1,"Janitorial and building maintenance, August 2026",,,,6200.00,6700,FAC,,
+DOC-000080,1,"Managed IT help desk, August 2026",,,,3400.00,6250,ITS,,
+DOC-000086,1,"Facility rent, September 2026",,,,28500.00,6100,FAC,,
+DOC-000091,1,"Corporate travel, September 2026",,,,2733.26,6500,SAL,,
+DOC-000094,1,Laboratory consumables,,,,1538.17,6650,ENG,,
+DOC-000131,1,Office supplies,,,,516.20,6600,FIN,,
+DOC-000190,1,Polycarbonate enclosure EN-75,EN-75,13800,5.10,70380.00,1200,OPS,PO-2026-0245,1
+DOC-000190,2,Optical lens window LW-3,LW-3,15000,1.95,29250.00,1200,OPS,PO-2026-0245,2
+DOC-000190,3,Polycarbonate enclosure EN-90,EN-90,5000,6.85,34250.00,1200,OPS,PO-2026-0245,3
+DOC-000092,1,"Inbound freight, September 2026",,,,2565.24,5200,OPS,,
+DOC-000189,1,Temperature sensor TS-140,TS-140,17000,2.95,50150.00,1200,OPS,PO-2026-0240,1
+DOC-000189,2,Microcontroller MCU-7,MCU-7,14000,4.65,65100.00,1200,OPS,PO-2026-0240,2
+DOC-000188,1,Sensor probe shaft SP-08,SP-08,12000,9.60,115200.00,1200,OPS,PO-2026-0234,1
+DOC-000188,2,Stainless mounting bracket MB-44,MB-44,13600,6.75,91800.00,1200,OPS,PO-2026-0234,2
+DOC-000188,3,"Aluminum sensor housing, large AH-320",AH-320,14000,18.90,264600.00,1200,OPS,PO-2026-0234,3
+DOC-000188,4,"Freight, prepaid and added",,,,107.42,5200,OPS,,
+DOC-000095,1,Laboratory consumables,,,,2359.30,6650,ENG,,
+DOC-000090,1,"Electricity and water, September 2026",,,,8872.20,6150,FAC,,
+DOC-000132,1,Office supplies,,,,317.53,6600,EXE,,
+DOC-000191,1,Sensor probe shaft SP-08,SP-08,19800,9.60,190080.00,1200,OPS,PO-2026-0251,1
+DOC-000191,2,"Freight, prepaid and added",,,,133.20,5200,OPS,,
+DOC-000192,1,Particulate sensor module PM-25,PM-25,4800,11.40,54720.00,1200,OPS,PO-2026-0257,1
+DOC-000093,1,"Outside general counsel, September 2026 (flat fee)",,,,5000.00,6300,LEG,,
+DOC-000087,1,"Cloud hosting and data platform, September 2026",,,,11242.70,6250,ITS,,
+DOC-000088,1,"Janitorial and building maintenance, September 2026",,,,6200.00,6700,FAC,,
+DOC-000089,1,"Managed IT help desk, September 2026",,,,3400.00,6250,ITS,,
+DOC-000144,1,Autumn digital campaign,,,,12800.00,6400,SAL,,
+DOC-000096,1,"Facility rent, October 2026",,,,28500.00,6100,FAC,,
+DOC-000101,1,"Corporate travel, October 2026",,,,5412.34,6500,EXE,,
+DOC-000104,1,Laboratory consumables,,,,2826.47,6650,ENG,,
+DOC-000133,1,"Toner cartridge, high yield",TC-650,12,64.95,779.40,6600,FIN,,
+DOC-000133,2,"Copy paper, case of 10 reams",CP-500,15,21.80,327.00,6600,FIN,,
+DOC-000133,3,"Hanging file folders, box of 50",FL-110,6,18.40,110.40,6600,FIN,,
+DOC-000194,1,Temperature sensor TS-140,TS-140,14400,2.95,42480.00,1200,OPS,PO-2026-0269,1
+DOC-000194,2,Microcontroller MCU-7,MCU-7,5600,4.65,26040.00,1200,OPS,PO-2026-0269,2
+DOC-000194,3,Humidity sensor chip HS-220,HS-220,11800,3.80,44840.00,1200,OPS,PO-2026-0269,3
+DOC-000195,1,Optical lens window LW-3,LW-3,6200,1.95,12090.00,1200,OPS,PO-2026-0274,1
+DOC-000102,1,"Inbound freight, October 2026",,,,1741.98,5200,OPS,,
+DOC-000193,1,Gasket kit GK-12,GK-12,12400,2.35,29140.00,1200,OPS,PO-2026-0263,1
+DOC-000193,2,Sensor probe shaft SP-08,SP-08,12200,9.60,117120.00,1200,OPS,PO-2026-0263,2
+DOC-000193,3,Stainless mounting bracket MB-44,MB-44,8400,6.75,56700.00,1200,OPS,PO-2026-0263,3
+DOC-000193,4,"Freight, prepaid and added",,,,136.25,5200,OPS,,
+DOC-000100,1,"Electricity and water, October 2026",,,,7016.62,6150,FAC,,
+DOC-000134,1,Office supplies,,,,360.30,6600,SAL,,
+DOC-000197,1,Humidity sensor chip HS-220,HS-220,15400,3.80,58520.00,1200,OPS,PO-2026-0285,1
+DOC-000196,1,Aluminum sensor housing AH-310,AH-310,7800,14.20,110760.00,1200,OPS,PO-2026-0279,1
+DOC-000196,2,Stainless mounting bracket MB-44,MB-44,10400,6.75,70200.00,1200,OPS,PO-2026-0279,2
+DOC-000196,3,"Aluminum sensor housing, large AH-320",AH-320,11400,18.90,215460.00,1200,OPS,PO-2026-0279,3
+DOC-000196,4,"Freight, prepaid and added",,,,124.36,5200,OPS,,
+DOC-000103,1,"Outside general counsel, October 2026 (flat fee)",,,,5000.00,6300,LEG,,
+DOC-000097,1,"Cloud hosting and data platform, October 2026",,,,8540.51,6250,ITS,,
+DOC-000098,1,"Janitorial and building maintenance, October 2026",,,,6200.00,6700,FAC,,
+DOC-000099,1,"Managed IT help desk, October 2026",,,,3400.00,6250,ITS,,
+DOC-000105,1,"Facility rent, November 2026",,,,28500.00,6100,FAC,,
+DOC-000110,1,"Corporate travel, November 2026",,,,3799.11,6500,SAL,,
+DOC-000112,1,Laboratory consumables,,,,2829.16,6650,ENG,,
+DOC-000135,1,Office supplies,,,,954.83,6600,FIN,,
+DOC-000141,1,Third-quarter review,,,,3000.00,6310,FIN,,
+DOC-000145,1,Customer conference sponsorship,,,,9600.00,6400,SAL,,
+DOC-000201,1,Polycarbonate enclosure EN-90,EN-90,8400,6.85,57540.00,1200,OPS,PO-2026-0306,1
+DOC-000201,2,Optical lens window LW-3,LW-3,13800,1.95,26910.00,1200,OPS,PO-2026-0306,2
+DOC-000201,3,Polycarbonate enclosure EN-75,EN-75,12800,5.10,65280.00,1200,OPS,PO-2026-0306,3
+DOC-000111,1,"Inbound freight, November 2026",,,,2413.98,5200,OPS,,
+DOC-000199,1,Aluminum sensor housing AH-310,AH-310,8000,14.20,113600.00,1200,OPS,PO-2026-0296,1
+DOC-000199,2,"Freight, prepaid and added",,,,108.70,5200,OPS,,
+DOC-000200,1,Microcontroller MCU-7,MCU-7,18000,4.65,83700.00,1200,OPS,PO-2026-0301,1
+DOC-000200,2,Humidity sensor chip HS-220,HS-220,7800,3.80,29640.00,1200,OPS,PO-2026-0301,2
+DOC-000113,1,Laboratory consumables,,,,1408.59,6650,ENG,,
+DOC-000109,1,"Electricity and water, November 2026",,,,7429.83,6150,FAC,,
+DOC-000136,1,Office supplies,,,,1445.74,6600,EXE,,
+DOC-000202,1,Sensor probe shaft SP-08,SP-08,19000,9.60,182400.00,1200,OPS,PO-2026-0312,1
+DOC-000202,2,"Freight, prepaid and added",,,,79.99,5200,OPS,,
+DOC-000203,1,Humidity sensor chip HS-220,HS-220,15000,3.80,57000.00,1200,OPS,PO-2026-0317,1
+DOC-000203,2,Particulate sensor module PM-25,PM-25,6200,11.40,70680.00,1200,OPS,PO-2026-0317,2
+DOC-000198,1,Salt-fog corrosion test cabinet SF-200,SF-200,1,18400.00,18400.00,1500,ENG,PO-2026-0291,1
+DOC-000106,1,"Cloud hosting and data platform, November 2026",,,,11459.03,6250,ITS,,
+DOC-000107,1,"Janitorial and building maintenance, November 2026",,,,6200.00,6700,FAC,,
+DOC-000108,1,"Managed IT help desk, November 2026",,,,3400.00,6250,ITS,,
+DOC-000114,1,"Facility rent, December 2026",,,,28500.00,6100,FAC,,

@@ -1,0 +1,17 @@
+{
+  "name": "Corvane Instruments, Inc.",
+  "short_name": "Corvane",
+  "industry": "Environmental-monitoring sensors and instruments (design and manufacturing)",
+  "employees": 350,
+  "fiscal_year": 2026,
+  "fiscal_year_start": "2026-01-01",
+  "currency": "USD",
+  "as_of": "2026-12-15",
+  "address_lines": [
+    "2200 Larkspur Ridge Parkway, Suite 400",
+    "Alder Falls, CO 80599"
+  ],
+  "ap_email": "ap@corvane.example",
+  "home_jurisdiction": "ALF",
+  "disclaimer": "Corvane Instruments, Inc. and every vendor, person, address and number in this data set are fictional and generated for demonstration. Any resemblance to real organizations or people is coincidental. Tax rates are demo rates. No real financial transactions occur."
+}

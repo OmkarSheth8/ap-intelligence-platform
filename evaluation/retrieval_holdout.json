@@ -1,0 +1,32 @@
+{
+ "notice": "Holdout set for choosing the retrieval configuration. Written 2026-12-12, before any measurement of it, in wording deliberately different from the policy text and from retrieval_questions.json. Never used to tune anything; read only by tools/evaluate.py.",
+ "written": "2026-12-12",
+ "questions": [
+  {"id": "H01", "question": "If a supplier asks us to send future remittances to a different account, can we still record their bill?", "relevant": ["POL-AP#9", "POL-VND#4"]},
+  {"id": "H02", "question": "Who is allowed to shut a month so nothing more lands in it?", "relevant": ["POL-CLOSE#1", "POL-AP#2"]},
+  {"id": "H03", "question": "Can the software sign off on a bill by itself after reading it?", "relevant": ["POL-AI#2", "POL-AP#3", "POL-APM#3"]},
+  {"id": "H04", "question": "What do we do with a bill priced in euros?", "relevant": ["POL-AP#4"]},
+  {"id": "H05", "question": "A supplier sent a past-due reminder for an amount; do we book it?", "relevant": ["POL-AP#4"]},
+  {"id": "H06", "question": "May a supplier we stopped doing business with send us new bills?", "relevant": ["POL-VND#1", "POL-AP#9"]},
+  {"id": "H07", "question": "The tax on a bill was computed incorrectly; may AP fix the figure itself?", "relevant": ["POL-AP#4", "POL-TAX#3"]},
+  {"id": "H08", "question": "Which ledger account absorbs a small gap between the ordered and billed unit cost?", "relevant": ["POL-AP#7", "POL-COD#2"]},
+  {"id": "H09", "question": "How much shipping may a supplier add to a bill, and where is it booked?", "relevant": ["POL-AP#7", "POL-COD#2"]},
+  {"id": "H10", "question": "Is a laptop costing 1,800 dollars recorded as a fixed asset?", "relevant": ["POL-AP#11", "POL-COD#2"]},
+  {"id": "H11", "question": "Where does the value of parts that arrived but were never billed sit at month end?", "relevant": ["POL-CLOSE#2", "POL-AP#11"]},
+  {"id": "H12", "question": "How are services we used last month but have not been billed for yet handled?", "relevant": ["POL-CLOSE#2"]},
+  {"id": "H13", "question": "What gets written down every time someone touches an invoice?", "relevant": ["POL-AP#16"]},
+  {"id": "H14", "question": "Will the assistant make something up when it does not have the data?", "relevant": ["POL-AI#2"]},
+  {"id": "H15", "question": "What happens to a scanned image that has no selectable text?", "relevant": ["POL-AI#3"]},
+  {"id": "H16", "question": "Can we use the phone number printed on a newcomer's bill to confirm their banking?", "relevant": ["POL-VND#2"]},
+  {"id": "H17", "question": "Can a department leader sign off on spending for another team?", "relevant": ["POL-AP#3", "POL-APM#2"]},
+  {"id": "H18", "question": "Above what amount does a matched order-backed bill need the chief financial officer?", "relevant": ["POL-APM#1"]},
+  {"id": "H19", "question": "Two bills from one supplier share the amount and date but carry different numbers; what now?", "relevant": ["POL-AP#8"]},
+  {"id": "H20", "question": "Is it fine to pay the rent on our building without an order?", "relevant": ["POL-AP#6"]},
+  {"id": "H21", "question": "Who is our landlord and what do we pay each month?", "relevant": ["CTR-2024-011", "VND-0107"]},
+  {"id": "H22", "question": "What does the hosting agreement cover and how is it priced?", "relevant": ["CTR-2026-003"]},
+  {"id": "H23", "question": "Which firm examines our year-end financial statements?", "relevant": ["ENG-2026-002", "VND-0112"]},
+  {"id": "H24", "question": "An out-of-state seller shipped us taxable equipment and charged no tax; what do we owe?", "relevant": ["POL-TAX#4"]},
+  {"id": "H25", "question": "Are components that go into the products we sell taxed when we buy them?", "relevant": ["POL-TAX#2"]},
+  {"id": "H26", "question": "Who cleans and maintains the building, and under which agreement?", "relevant": ["CTR-2026-005", "VND-0114"]}
+ ]
+}

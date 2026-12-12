@@ -1,0 +1,244 @@
+{
+  "api": "responses",
+  "cache_key": "9e43eb44afccb3a0d8be911eb125126e702f66d588d64beed41bac09d51e901e",
+  "cost_usd": "0.000673",
+  "created_at": "2026-12-12T19:11:20.836340Z",
+  "document": {
+    "credit": {
+      "credit_subtotal": {
+        "evidence": "Credit Subtotal: ($47.00)",
+        "page": 1,
+        "status": "present",
+        "value": "($47.00)"
+      },
+      "credited_items": [
+        "Gasket kit GK-12 (returned)"
+      ],
+      "credited_tax": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "original_invoice_numbers": [
+        {
+          "evidence": "Original Invoice: HAL-24871",
+          "page": 1,
+          "status": "present",
+          "value": "HAL-24871"
+        }
+      ],
+      "original_po_reference": {
+        "evidence": "Customer PO: PO-2026-0412",
+        "page": 1,
+        "status": "present",
+        "value": "PO-2026-0412"
+      },
+      "reason_text": "20 gasket kits returned, damaged in transit",
+      "total_credit": {
+        "evidence": "Total Credit: ($47.00)",
+        "page": 1,
+        "status": "present",
+        "value": "($47.00)"
+      }
+    },
+    "customer": {
+      "attention_or_requester": null,
+      "bill_to_address_lines": [],
+      "bill_to_name": {
+        "evidence": "Bill To: Corvane Instruments, Inc.",
+        "page": 1,
+        "status": "present",
+        "value": "Corvane Instruments, Inc."
+      },
+      "cost_center_or_department": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "references": [
+        {
+          "kind": "original_invoice",
+          "label_as_printed": "Original Invoice",
+          "value": {
+            "evidence": "Original Invoice: HAL-24871",
+            "page": 1,
+            "status": "present",
+            "value": "HAL-24871"
+          }
+        },
+        {
+          "kind": "purchase_order",
+          "label_as_printed": "Customer PO",
+          "value": {
+            "evidence": "Customer PO: PO-2026-0412",
+            "page": 1,
+            "status": "present",
+            "value": "PO-2026-0412"
+          }
+        }
+      ],
+      "service_period": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "ship_to": null
+    },
+    "document_type": "credit_note",
+    "document_type_evidence": "CREDIT MEMO",
+    "embedded_instructions": [],
+    "extraction_notes": [],
+    "identification": {
+      "document_date": {
+        "evidence": "Date: 12/11/2026",
+        "page": 1,
+        "status": "present",
+        "value": "12/11/2026"
+      },
+      "document_number": {
+        "evidence": "Credit Memo No: HAL-CM-0318",
+        "page": 1,
+        "status": "present",
+        "value": "HAL-CM-0318"
+      },
+      "document_number_label": "Credit Memo No",
+      "due_date": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "is_past_due_notice": false,
+      "is_reprint": false,
+      "is_revised": false,
+      "relevant_pages": [
+        1
+      ],
+      "replaces_document_number": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "status_indicator_text": [],
+      "terms": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "title_as_printed": "CREDIT MEMO"
+    },
+    "line_items": [
+      {
+        "amount": "($47.00)",
+        "category": "return",
+        "description": "Gasket kit GK-12 (returned)",
+        "evidence": "GK-12 Gasket kit GK-12 (returned) 20 $2.35 ($47.00)",
+        "item_code": "GK-12",
+        "page": 1,
+        "quantity": "20",
+        "related_line_index": null,
+        "unit_of_measure": null,
+        "unit_price": "$2.35"
+      }
+    ],
+    "totals": {
+      "amount_due": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "currency": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "discount_amount": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "freight_or_delivery": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "other_charges": [],
+      "subtotal": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "tax_amount": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "tax_rate": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "total": {
+        "evidence": "Total Credit: ($47.00)",
+        "page": 1,
+        "status": "present",
+        "value": "($47.00)"
+      }
+    },
+    "vendor": {
+      "address_lines": [],
+      "bank_details_text": null,
+      "bank_number_ending": null,
+      "email": null,
+      "name": {
+        "evidence": "Halvorsen Precision Components, Inc.",
+        "page": 1,
+        "status": "present",
+        "value": "Halvorsen Precision Components, Inc."
+      },
+      "payment_change_requests": [],
+      "phone": null,
+      "remit_to_address_lines": [],
+      "remit_to_name": null,
+      "tax_id": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      }
+    }
+  },
+  "document_sha256": "34ba6ddc48c538ecf7168db989a17487a785a225d3193baa579b79fed03e85f1",
+  "evidence_basis": "text_layer",
+  "extraction_id": "2d9b1e1cba944cd99951e39ba628c540",
+  "latency_ms": 6873,
+  "model_reported": "gpt-6-luna",
+  "model_requested": "gpt-6-luna",
+  "prompt_sha256": "08ade468d70bc92b672d9102501b46aa931ea41a0d44855fee25b0954f0b627e",
+  "prompt_version": "extract_v1",
+  "provider": "openai",
+  "request_id": "req_f5e35a5654cf4b4292eb8004d10cc9b6",
+  "response_id": "resp_071dda682c0e5504016b1d9c5384d487d2b20bdd84d4e434fc",
+  "schema_sha256": "d0a3976f141e0f1a9740bb1af6c9e15f94c43cb508dcf88888adedd4a23c3609",
+  "schema_version": 1,
+  "source_filename": "F01_credit_note_halvorsen.pdf",
+  "text_layer_available": true,
+  "usage": {
+    "cached_input_tokens": 3546,
+    "input_tokens": 3729,
+    "output_tokens": 1239,
+    "reasoning_tokens": 259
+  }
+}

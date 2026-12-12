@@ -1,0 +1,7 @@
+role,name,title,approval_limit,permissions
+ap_clerk,Jordan Ellis,AP Clerk,,upload;process;correct;request_information;reject_with_reason
+ap_manager,Priya Natarajan,AP Manager,50000.00,approve_po_matched;post;override_request;reject_with_reason;run_payments
+department_head,Department Head (acting for the invoice's department),Department Head,10000.00,approve_department
+controller,Elena Brooks,Controller,25000.00,approve;post;reverse;close_period;reject_with_reason
+cfo,Thomas Reyes,CFO,,approve;reject_with_reason
+treasury,Grace Liu,Treasury Analyst,,verify_bank_details;release_payment_hold;run_payments

@@ -1,0 +1,10 @@
+department,name,cost_center,head
+EXE,Executive,CC-100,Thomas Reyes
+FIN,Finance & Accounting,CC-200,Elena Brooks
+LEG,Legal,CC-300,Marcus Hale
+ENG,Engineering & R&D,CC-400,Lena Ortiz
+OPS,Manufacturing Operations,CC-500,Samuel Okafor
+SAL,Sales & Marketing,CC-600,Nadia Brennan
+ITS,Information Technology,CC-700,Ravi Menon
+FAC,Facilities,CC-800,Owen Castillo
+HRS,Human Resources,CC-900,Hana Sato

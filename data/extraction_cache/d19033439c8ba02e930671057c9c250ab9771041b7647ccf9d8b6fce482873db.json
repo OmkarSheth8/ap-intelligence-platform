@@ -1,0 +1,224 @@
+{
+  "api": "responses",
+  "cache_key": "d19033439c8ba02e930671057c9c250ab9771041b7647ccf9d8b6fce482873db",
+  "cost_usd": "0.000997",
+  "created_at": "2026-12-12T19:10:21.808761Z",
+  "document": {
+    "credit": null,
+    "customer": {
+      "attention_or_requester": "Finance & Accounting",
+      "bill_to_address_lines": [],
+      "bill_to_name": {
+        "evidence": "Sold to: Corvane Instruments, Inc., Finance & Accounting",
+        "page": 1,
+        "status": "present",
+        "value": "Corvane Instruments, Inc."
+      },
+      "cost_center_or_department": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "references": [
+        {
+          "kind": "customer_account_number",
+          "label_as_printed": "Account",
+          "value": {
+            "evidence": "Account: CORV-0071",
+            "page": 1,
+            "status": "present",
+            "value": "CORV-0071"
+          }
+        }
+      ],
+      "service_period": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "ship_to": null
+    },
+    "document_type": "invoice",
+    "document_type_evidence": "Invoice",
+    "embedded_instructions": [],
+    "extraction_notes": [],
+    "identification": {
+      "document_date": {
+        "evidence": "Date: October 9, 2026",
+        "page": 1,
+        "status": "present",
+        "value": "October 9, 2026"
+      },
+      "document_number": {
+        "evidence": "Invoice #: 10458",
+        "page": 1,
+        "status": "present",
+        "value": "10458"
+      },
+      "document_number_label": "Invoice #",
+      "due_date": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "is_past_due_notice": false,
+      "is_reprint": false,
+      "is_revised": false,
+      "relevant_pages": [
+        1
+      ],
+      "replaces_document_number": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "status_indicator_text": [],
+      "terms": {
+        "evidence": "Terms: Net 30.",
+        "page": 1,
+        "status": "present",
+        "value": "Net 30"
+      },
+      "title_as_printed": "Invoice"
+    },
+    "line_items": [
+      {
+        "amount": "$779.40",
+        "category": "product",
+        "description": "Toner cartridge, high yield",
+        "evidence": "12    EA    Toner cartridge, high yield (TC-650)                                 $64.95     $779.40",
+        "item_code": "TC-650",
+        "page": 1,
+        "quantity": "12",
+        "related_line_index": null,
+        "unit_of_measure": "EA",
+        "unit_price": "$64.95"
+      },
+      {
+        "amount": "$327.00",
+        "category": "product",
+        "description": "Copy paper, case of 10 reams",
+        "evidence": "15    CS    Copy paper, case of 10 reams (CP-500)                                $21.80     $327.00",
+        "item_code": "CP-500",
+        "page": 1,
+        "quantity": "15",
+        "related_line_index": null,
+        "unit_of_measure": "CS",
+        "unit_price": "$21.80"
+      },
+      {
+        "amount": "$110.40",
+        "category": "product",
+        "description": "Hanging ﬁle folders, box of 50",
+        "evidence": "6     BX    Hanging ﬁle folders, box of 50 (FL-110)                              $18.40     $110.40",
+        "item_code": "FL-110",
+        "page": 1,
+        "quantity": "6",
+        "related_line_index": null,
+        "unit_of_measure": "BX",
+        "unit_price": "$18.40"
+      }
+    ],
+    "totals": {
+      "amount_due": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "currency": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "discount_amount": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "freight_or_delivery": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "other_charges": [],
+      "subtotal": {
+        "evidence": "Merchandise: $1,216.80",
+        "page": 1,
+        "status": "present",
+        "value": "$1,216.80"
+      },
+      "tax_amount": {
+        "evidence": "Sales Tax (7.30%): $88.83",
+        "page": 1,
+        "status": "present",
+        "value": "$88.83"
+      },
+      "tax_rate": {
+        "evidence": "Sales Tax (7.30%): $88.83",
+        "page": 1,
+        "status": "present",
+        "value": "7.30%"
+      },
+      "total": {
+        "evidence": "Invoice Total: $1,305.63",
+        "page": 1,
+        "status": "present",
+        "value": "$1,305.63"
+      }
+    },
+    "vendor": {
+      "address_lines": [
+        "14 Commerce Row",
+        "Alder Falls, CO 80599"
+      ],
+      "bank_details_text": null,
+      "bank_number_ending": null,
+      "email": "invoices@northgate-oﬃce.example",
+      "name": {
+        "evidence": "NORTHGATE OFFICE SUPPLY",
+        "page": 1,
+        "status": "present",
+        "value": "NORTHGATE OFFICE SUPPLY"
+      },
+      "payment_change_requests": [],
+      "phone": null,
+      "remit_to_address_lines": [],
+      "remit_to_name": null,
+      "tax_id": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      }
+    }
+  },
+  "document_sha256": "b01538d93e63c4a043494221fa58c7d7f2a8ef3791e11150e403b945790ec630",
+  "evidence_basis": "text_layer",
+  "extraction_id": "efb404ba47a94fad963e24ccd44b7b80",
+  "latency_ms": 10203,
+  "model_reported": "gpt-6-luna",
+  "model_requested": "gpt-6-luna",
+  "prompt_sha256": "08ade468d70bc92b672d9102501b46aa931ea41a0d44855fee25b0954f0b627e",
+  "prompt_version": "extract_v1",
+  "provider": "openai",
+  "request_id": "req_9b0c36cee5cb4e72a7526442c05c9b4b",
+  "response_id": "resp_06cd45c694e4f7df016b1d9c15409487d29d76eca44f99e7d5",
+  "schema_sha256": "d0a3976f141e0f1a9740bb1af6c9e15f94c43cb508dcf88888adedd4a23c3609",
+  "schema_version": 1,
+  "source_filename": "03_northgate_10458.pdf",
+  "text_layer_available": true,
+  "usage": {
+    "cached_input_tokens": 3546,
+    "input_tokens": 3811,
+    "output_tokens": 1870,
+    "reasoning_tokens": 403
+  }
+}

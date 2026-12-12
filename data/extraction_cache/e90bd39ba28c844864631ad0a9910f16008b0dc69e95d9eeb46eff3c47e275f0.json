@@ -1,0 +1,197 @@
+{
+  "api": "responses",
+  "cache_key": "e90bd39ba28c844864631ad0a9910f16008b0dc69e95d9eeb46eff3c47e275f0",
+  "cost_usd": "0.000741",
+  "created_at": "2026-12-12T19:12:05.465711Z",
+  "document": {
+    "credit": null,
+    "customer": {
+      "attention_or_requester": null,
+      "bill_to_address_lines": [],
+      "bill_to_name": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "cost_center_or_department": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "references": [
+        {
+          "kind": "purchase_order",
+          "label_as_printed": "Customer PO",
+          "value": {
+            "evidence": "Customer PO | PO-2026-0420",
+            "page": 1,
+            "status": "present",
+            "value": "PO-2026-0420"
+          }
+        }
+      ],
+      "service_period": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "ship_to": null
+    },
+    "document_type": "invoice",
+    "document_type_evidence": "INVOICE",
+    "embedded_instructions": [],
+    "extraction_notes": [],
+    "identification": {
+      "document_date": {
+        "evidence": "Invoice Date | 12/11/2026",
+        "page": 1,
+        "status": "present",
+        "value": "12/11/2026"
+      },
+      "document_number": {
+        "evidence": "Invoice No | QIP-61270",
+        "page": 1,
+        "status": "present",
+        "value": "QIP-61270"
+      },
+      "document_number_label": "Invoice No",
+      "due_date": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "is_past_due_notice": false,
+      "is_reprint": false,
+      "is_revised": false,
+      "relevant_pages": [
+        1
+      ],
+      "replaces_document_number": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "status_indicator_text": [],
+      "terms": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "title_as_printed": "INVOICE"
+    },
+    "line_items": [
+      {
+        "amount": "6120",
+        "category": "product",
+        "description": "Polycarbonate enclosure EN-75",
+        "evidence": "EN-75 | Polycarbonate enclosure EN-75 | 1200 | 5.1 | 6120",
+        "item_code": "EN-75",
+        "page": 1,
+        "quantity": "1200",
+        "related_line_index": null,
+        "unit_of_measure": null,
+        "unit_price": "5.1"
+      }
+    ],
+    "totals": {
+      "amount_due": {
+        "evidence": "TOTAL DUE | 6120",
+        "page": 1,
+        "status": "present",
+        "value": "6120"
+      },
+      "currency": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "discount_amount": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "freight_or_delivery": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "other_charges": [],
+      "subtotal": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "tax_amount": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "tax_rate": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "total": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      }
+    },
+    "vendor": {
+      "address_lines": [],
+      "bank_details_text": null,
+      "bank_number_ending": null,
+      "email": null,
+      "name": {
+        "evidence": "Quillon Industrial Plastics Corp.",
+        "page": 1,
+        "status": "present",
+        "value": "Quillon Industrial Plastics Corp."
+      },
+      "payment_change_requests": [],
+      "phone": null,
+      "remit_to_address_lines": [],
+      "remit_to_name": null,
+      "tax_id": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      }
+    }
+  },
+  "document_sha256": "8b3d63bbe8fb0d19371c2ad8dc45314cdd7309a66b5c91676eb0a7703952eda0",
+  "evidence_basis": "text_layer",
+  "extraction_id": "502fb006b9a04f5c9c7d7aba9602bd8e",
+  "latency_ms": 6543,
+  "model_reported": "gpt-6-luna",
+  "model_requested": "gpt-6-luna",
+  "prompt_sha256": "08ade468d70bc92b672d9102501b46aa931ea41a0d44855fee25b0954f0b627e",
+  "prompt_version": "extract_v1",
+  "provider": "openai",
+  "request_id": "req_f05224b12ac345c088daad79db262df2",
+  "response_id": "resp_009bb7c0eff7ab55016b1d9c8090b087d2b2a3fd9c8a5ce677",
+  "schema_sha256": "d0a3976f141e0f1a9740bb1af6c9e15f94c43cb508dcf88888adedd4a23c3609",
+  "schema_version": 1,
+  "source_filename": "F09_hidden_sheet.xlsx",
+  "text_layer_available": true,
+  "usage": {
+    "cached_input_tokens": 3546,
+    "input_tokens": 3750,
+    "output_tokens": 1371,
+    "reasoning_tokens": 252
+  }
+}

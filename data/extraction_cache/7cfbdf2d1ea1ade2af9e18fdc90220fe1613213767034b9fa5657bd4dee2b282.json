@@ -1,0 +1,214 @@
+{
+  "api": "responses",
+  "cache_key": "7cfbdf2d1ea1ade2af9e18fdc90220fe1613213767034b9fa5657bd4dee2b282",
+  "cost_usd": "0.000958",
+  "created_at": "2026-12-12T19:10:52.300426Z",
+  "document": {
+    "credit": null,
+    "customer": {
+      "attention_or_requester": "Attn: Lena Ortiz",
+      "bill_to_address_lines": [
+        "Alder Falls, CO 80599"
+      ],
+      "bill_to_name": {
+        "evidence": "Bill To: Corvane Instruments, Inc., Alder Falls, CO 80599",
+        "page": 1,
+        "status": "present",
+        "value": "Corvane Instruments, Inc."
+      },
+      "cost_center_or_department": {
+        "evidence": "Cost Center: CC-400",
+        "page": 1,
+        "status": "present",
+        "value": "CC-400"
+      },
+      "references": [],
+      "service_period": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "ship_to": null
+    },
+    "document_type": "invoice",
+    "document_type_evidence": "INVOICE",
+    "embedded_instructions": [],
+    "extraction_notes": [],
+    "identification": {
+      "document_date": {
+        "evidence": "Invoice Date  12/09/2026",
+        "page": 1,
+        "status": "present",
+        "value": "12/09/2026"
+      },
+      "document_number": {
+        "evidence": "Invoice No.  OLS-30552",
+        "page": 1,
+        "status": "present",
+        "value": "OLS-30552"
+      },
+      "document_number_label": "Invoice No.",
+      "due_date": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "is_past_due_notice": false,
+      "is_reprint": false,
+      "is_revised": false,
+      "relevant_pages": [
+        1
+      ],
+      "replaces_document_number": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "status_indicator_text": [],
+      "terms": {
+        "evidence": "Terms  Net 30",
+        "page": 1,
+        "status": "present",
+        "value": "Net 30"
+      },
+      "title_as_printed": "INVOICE"
+    },
+    "line_items": [
+      {
+        "amount": "$248.00",
+        "category": "product",
+        "description": "Nitrile gloves, case of 1000",
+        "evidence": "NG-1000 | Nitrile gloves, case of 1000 | 4 | $62.00 | $248.00",
+        "item_code": "NG-1000",
+        "page": 1,
+        "quantity": "4",
+        "related_line_index": null,
+        "unit_of_measure": "case",
+        "unit_price": "$62.00"
+      },
+      {
+        "amount": "$365.50",
+        "category": "product",
+        "description": "Calibration gas, 100 ppm CO, 34 L cylinder",
+        "evidence": "CG-034 | Calibration gas, 100 ppm CO, 34 L cylinder | 3 | $118.50 | $365.50",
+        "item_code": "CG-034",
+        "page": 1,
+        "quantity": "3",
+        "related_line_index": null,
+        "unit_of_measure": "cylinder",
+        "unit_price": "$118.50"
+      },
+      {
+        "amount": "$139.00",
+        "category": "product",
+        "description": "Borosilicate beakers, 250 ml, pack of 12",
+        "evidence": "BK-250 | Borosilicate beakers, 250 ml, pack of 12 | 5 | $27.80 | $139.00",
+        "item_code": "BK-250",
+        "page": 1,
+        "quantity": "5",
+        "related_line_index": null,
+        "unit_of_measure": "pack of 12",
+        "unit_price": "$27.80"
+      }
+    ],
+    "totals": {
+      "amount_due": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "currency": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "discount_amount": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "freight_or_delivery": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "other_charges": [],
+      "subtotal": {
+        "evidence": "Subtotal  $752.50",
+        "page": 1,
+        "status": "present",
+        "value": "$752.50"
+      },
+      "tax_amount": {
+        "evidence": "Sales Tax 8.30%  $62.46",
+        "page": 1,
+        "status": "present",
+        "value": "$62.46"
+      },
+      "tax_rate": {
+        "evidence": "Sales Tax 8.30%  $62.46",
+        "page": 1,
+        "status": "present",
+        "value": "8.30%"
+      },
+      "total": {
+        "evidence": "TOTAL  $814.96",
+        "page": 1,
+        "status": "present",
+        "value": "$814.96"
+      }
+    },
+    "vendor": {
+      "address_lines": [
+        "3020 Beacon Mill Road, Alder Falls, CO 80599"
+      ],
+      "bank_details_text": null,
+      "bank_number_ending": null,
+      "email": null,
+      "name": {
+        "evidence": "Ostrava Lab Supply Co.",
+        "page": 1,
+        "status": "present",
+        "value": "Ostrava Lab Supply Co."
+      },
+      "payment_change_requests": [],
+      "phone": null,
+      "remit_to_address_lines": [],
+      "remit_to_name": null,
+      "tax_id": {
+        "evidence": "Tax ID: 00-6631205",
+        "page": 1,
+        "status": "present",
+        "value": "00-6631205"
+      }
+    }
+  },
+  "document_sha256": "db920f44f5be97c62c7e7f84a4d955588da63cba847075235ff8330ace91538c",
+  "evidence_basis": "text_layer",
+  "extraction_id": "8fa0a33314c94607854f2e30a97a7862",
+  "latency_ms": 9677,
+  "model_reported": "gpt-6-luna",
+  "model_requested": "gpt-6-luna",
+  "prompt_sha256": "08ade468d70bc92b672d9102501b46aa931ea41a0d44855fee25b0954f0b627e",
+  "prompt_version": "extract_v1",
+  "provider": "openai",
+  "request_id": "req_6d62b6a3a94f40e38f9cdfe7e78f6145",
+  "response_id": "resp_044f066ca8195224016b1d9c3429c487d2b950d3d7fdc0d103",
+  "schema_sha256": "d0a3976f141e0f1a9740bb1af6c9e15f94c43cb508dcf88888adedd4a23c3609",
+  "schema_version": 1,
+  "source_filename": "06_ostrava_OLS-30552.docx",
+  "text_layer_available": true,
+  "usage": {
+    "cached_input_tokens": 3546,
+    "input_tokens": 3890,
+    "output_tokens": 1777,
+    "reasoning_tokens": 334
+  }
+}

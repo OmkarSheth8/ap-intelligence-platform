@@ -1,0 +1,203 @@
+{
+  "api": "responses",
+  "cache_key": "7e6631bd950e4770ad416f183a03c8b17cced256303284346b3329aac8f1e501",
+  "cost_usd": "0.001113",
+  "created_at": "2026-12-12T19:10:11.560870Z",
+  "document": {
+    "credit": null,
+    "customer": {
+      "attention_or_requester": "Marcus Hale, General Counsel",
+      "bill_to_address_lines": [
+        "2200 Larkspur Ridge Parkway, Suite 400",
+        "Alder Falls, CO 80599"
+      ],
+      "bill_to_name": {
+        "evidence": "Bill To: Corvane Instruments, Inc., 2200 Larkspur Ridge Parkway, Suite 400, Alder Falls, CO 80599",
+        "page": 1,
+        "status": "present",
+        "value": "Corvane Instruments, Inc."
+      },
+      "cost_center_or_department": {
+        "evidence": "Cost Center: CC-300 Legal",
+        "page": 1,
+        "status": "present",
+        "value": "CC-300 Legal"
+      },
+      "references": [
+        {
+          "kind": "contract_or_agreement",
+          "label_as_printed": "Engagement",
+          "value": {
+            "evidence": "Engagement: ENG-2026-004 (outside general counsel)",
+            "page": 1,
+            "status": "present",
+            "value": "ENG-2026-004"
+          }
+        }
+      ],
+      "service_period": {
+        "evidence": "Service Period: November 1, 2026 to November 30, 2026",
+        "page": 1,
+        "status": "present",
+        "value": "November 1, 2026 to November 30, 2026"
+      },
+      "ship_to": null
+    },
+    "document_type": "invoice",
+    "document_type_evidence": "INVOICE",
+    "embedded_instructions": [],
+    "extraction_notes": [],
+    "identification": {
+      "document_date": {
+        "evidence": "Invoice Date  November 30, 2026",
+        "page": 1,
+        "status": "present",
+        "value": "November 30, 2026"
+      },
+      "document_number": {
+        "evidence": "Invoice No.  BV-2610",
+        "page": 1,
+        "status": "present",
+        "value": "BV-2610"
+      },
+      "document_number_label": "Invoice No.",
+      "due_date": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "is_past_due_notice": false,
+      "is_reprint": false,
+      "is_revised": false,
+      "relevant_pages": [
+        1
+      ],
+      "replaces_document_number": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "status_indicator_text": [],
+      "terms": {
+        "evidence": "Terms  Net 30",
+        "page": 1,
+        "status": "present",
+        "value": "Net 30"
+      },
+      "title_as_printed": "INVOICE"
+    },
+    "line_items": [
+      {
+        "amount": "$5,000.00",
+        "category": "professional_service",
+        "description": "Outside general counsel services, November 2026, flat monthly fee per engagement letter",
+        "evidence": "Outside general counsel services, November 2026, flat monthly fee per engagement letter | - | Flat fee | $5,000.00",
+        "item_code": null,
+        "page": 1,
+        "quantity": "-",
+        "related_line_index": null,
+        "unit_of_measure": "Hours",
+        "unit_price": "Flat fee"
+      }
+    ],
+    "totals": {
+      "amount_due": {
+        "evidence": "TOTAL DUE  $5,000.00",
+        "page": 1,
+        "status": "present",
+        "value": "$5,000.00"
+      },
+      "currency": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "discount_amount": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "freight_or_delivery": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "other_charges": [],
+      "subtotal": {
+        "evidence": "Subtotal  $5,000.00",
+        "page": 1,
+        "status": "present",
+        "value": "$5,000.00"
+      },
+      "tax_amount": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "tax_rate": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "total": {
+        "evidence": "TOTAL DUE  $5,000.00",
+        "page": 1,
+        "status": "present",
+        "value": "$5,000.00"
+      }
+    },
+    "vendor": {
+      "address_lines": [
+        "500 Granite Plaza, 12th Floor",
+        "Denholm, CO 80598"
+      ],
+      "bank_details_text": "Please remit by ACH to our account on file ending 5521.",
+      "bank_number_ending": "5521",
+      "email": null,
+      "name": {
+        "evidence": "Brightwater & Vance LLP",
+        "page": 1,
+        "status": "present",
+        "value": "Brightwater & Vance LLP"
+      },
+      "payment_change_requests": [],
+      "phone": null,
+      "remit_to_address_lines": [],
+      "remit_to_name": null,
+      "tax_id": {
+        "evidence": "Tax ID: 00-7714032",
+        "page": 1,
+        "status": "present",
+        "value": "00-7714032"
+      }
+    }
+  },
+  "document_sha256": "8e78841b7df396d6599805f9ba504759e2657bd4835cefea6809da2009fc7faa",
+  "evidence_basis": "text_layer",
+  "extraction_id": "f2e990ba24334b7db8876a23abac4031",
+  "latency_ms": 10497,
+  "model_reported": "gpt-6-luna",
+  "model_requested": "gpt-6-luna",
+  "prompt_sha256": "08ade468d70bc92b672d9102501b46aa931ea41a0d44855fee25b0954f0b627e",
+  "prompt_version": "extract_v1",
+  "provider": "openai",
+  "request_id": "req_e9804a72884746e095a58e4296a308a6",
+  "response_id": "resp_02b8940e4e0ef390016b1d9c0a9b7487d2a2dcda2ad78c0aaa",
+  "schema_sha256": "d0a3976f141e0f1a9740bb1af6c9e15f94c43cb508dcf88888adedd4a23c3609",
+  "schema_version": 1,
+  "source_filename": "02_brightwater_vance_BV-2610.docx",
+  "text_layer_available": true,
+  "usage": {
+    "cached_input_tokens": 3546,
+    "input_tokens": 3885,
+    "output_tokens": 2088,
+    "reasoning_tokens": 741
+  }
+}

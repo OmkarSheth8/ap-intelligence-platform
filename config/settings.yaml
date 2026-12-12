@@ -1,0 +1,106 @@
+# AP Intelligence Platform: runtime settings.
+#
+# Accounting policy parameters live in policy.yaml. Secrets never live in this file: the OpenAI key is read
+# from the environment variable named below (Streamlit Community Cloud exports root-level secrets as
+# environment variables) or a gitignored .env file. Paths are relative to the project root.
+
+schema_version: 1
+
+app:
+  product_name: "AP Intelligence Platform"
+  demo_as_of: "2026-12-15"          # fixed so aging and due dates do not drift; shown on every report
+  company_file: "data/company/company.json"
+  source_url: "https://github.com/OmkarSheth8/ap-intelligence-platform"                    # the public repository URL, set at release; shown in the sidebar and About page (AGPL-3.0 s13)
+
+paths:
+  data_dir: "data"
+  prompts_dir: "prompts"
+  recorded_extractions: "data/extraction_cache"
+  embeddings_dir: "data/embeddings"
+  policies_dir: "data/policies"
+  samples_dir: "data/samples"
+  company_dir: "data/company"
+
+ai:
+  provider: "openai"
+  api_key_env_var: "OPENAI_API_KEY"
+  store_responses: false            # requests are not stored for later retrieval by the API
+  timeout_seconds: 120
+  max_retries: 2                    # rate limits, timeouts, connection and 5xx errors only
+  models:
+    extraction:
+      id: "gpt-6-luna"
+      max_output_tokens: 16000      # bounds the worst-case cost of one attempt (reasoning tokens included)
+    reasoning:                      # classification suggestions, exception explanations, the assistant
+      id: "gpt-6-luna"
+      max_output_tokens: 4000
+      reasoning_effort: "low"
+    embedding:
+      id: "text-embedding-3-small"
+      dimensions: 512
+  # USD per 1M tokens. The cost of a call is estimated from the tokens the API reports and these prices.
+  pricing:
+    "gpt-6-luna":
+      input_per_million: "0.10"
+      cached_input_per_million: "0.01"
+      output_per_million: "0.50"
+      source: "https://developers.openai.com/api/docs/pricing"
+      as_of: "2026-11-25"
+    "text-embedding-3-small":
+      input_per_million: "0.02"
+      source: "https://developers.openai.com/api/docs/models/text-embedding-3-small"
+      as_of: "2026-12-12"
+
+extraction:
+  prompt_file: "prompts/extract_v1.md"
+  prompt_version: "extract_v1"
+  schema_version: 1
+  limits:
+    max_file_mb: 5
+    max_pages: 10
+    max_documents: 10
+    min_chars_per_page: 25
+  arithmetic:
+    line_extension_tolerance: "0.01"
+    percentage_tolerance: "0.01"
+  estimate:                          # planning only; actual tokens come from API responses
+    request_overhead_tokens: 6000
+    input_tokens_per_page: 1800
+    output_tokens_base: 1500
+    output_tokens_per_page: 900
+  # The company's own reference formats. A reference whose printed format says another kind gets an advisory.
+  reference_formats:
+    purchase_order: "^PO-\\d{4}-\\d{4}$"
+    contract_or_agreement: "^(CTR|ENG)-\\d{4}-\\d{3}$"
+
+assistant:
+  prompt_file: "prompts/assistant_v2.md"
+  prompt_version: "assistant_v2"
+  question_char_limit: 800
+  max_records: 8                     # record groups given to the model per question
+  record_char_limit: 1800            # characters of one record group
+  answer_char_limit: 2500
+  knowledge_hits: 4                  # policy and master-data passages retrieved per question
+  # Chosen by the rule fixed before the comparison (evaluation/results/retrieval_comparison.json, DEC-047):
+  # hybrid led on the holdout's MRR@10; vector-only was within one question on top-4 and citations.
+  retrieval_mode: "hybrid"
+
+public:
+  # Live AI in the public app runs only with a configured key AND the operator's opt-in AND a stated
+  # provider-side hard limit (APFI_LIVE_AI = "on", APFI_PROVIDER_HARD_LIMIT_USD), within these limits, and
+  # never past the daily cap. Sample invoices always replay recorded extractions (no cost).
+  live_ai_enabled: true
+  daily_budget_usd: "1.00"           # application-level cap across all visitors, per UTC day
+  session_limits:
+    live_extractions: 5
+    assistant_questions: 10
+    ai_explanations: 20
+    uploads: 10
+  workspace_ttl_minutes: 120
+  min_seconds_between_ai_requests: 3
+  max_ai_requests_per_minute: 30     # across every visitor of one server process
+
+development:
+  # Absolute limit for paid calls made by development tools (recording extractions and embeddings).
+  lifetime_budget_usd: "3.00"
+  spend_ledger_env_var: "APFI_DEV_SPEND_LEDGER"

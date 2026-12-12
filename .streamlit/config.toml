@@ -1,0 +1,57 @@
+# Streamlit settings for the AP Intelligence Platform (local and Streamlit Community Cloud).
+
+[server]
+headless = true
+runOnSave = false
+# Megabytes per file; equal to extraction.limits.max_file_mb in config/settings.yaml, which intake enforces again.
+maxUploadSize = 5
+enableXsrfProtection = true
+
+[client]
+# No developer menu, and no error details (tracebacks) in the browser: pages show a reference code instead.
+toolbarMode = "minimal"
+showErrorDetails = "none"
+
+[browser]
+gatherUsageStats = false
+
+# Design system: navy navigation, teal actions, slate background, white cards. Every status also carries a
+# label and an icon, never colour alone.
+[theme]
+base = "light"
+primaryColor = "#0F766E"
+backgroundColor = "#F5F7FA"
+secondaryBackgroundColor = "#EEF2F6"
+textColor = "#0F172A"
+linkColor = "#0F766E"
+borderColor = "#E2E8F0"
+dataframeBorderColor = "#E2E8F0"
+dataframeHeaderBackgroundColor = "#F1F5F9"
+baseRadius = "0.5rem"
+buttonRadius = "0.375rem"
+font = "sans-serif"
+baseFontSize = 15
+headingFontSizes = ["1.65rem", "1.25rem", "1.05rem", "0.95rem", "0.875rem", "0.8rem"]
+headingFontWeights = [700, 600, 600, 600, 600, 600]
+metricValueFontSize = "1.6rem"
+showWidgetBorder = true
+greenColor = "#15803D"
+greenBackgroundColor = "#DCFCE7"
+greenTextColor = "#166534"
+orangeColor = "#B45309"
+orangeBackgroundColor = "#FEF3C7"
+orangeTextColor = "#92400E"
+redColor = "#B91C1C"
+redBackgroundColor = "#FEE2E2"
+redTextColor = "#991B1B"
+grayColor = "#64748B"
+grayBackgroundColor = "#E2E8F0"
+grayTextColor = "#334155"
+chartCategoricalColors = ["#0F766E", "#102840", "#64748B", "#B45309", "#7C3AED", "#0369A1"]
+
+[theme.sidebar]
+backgroundColor = "#102840"
+secondaryBackgroundColor = "#17324F"
+textColor = "#E2E8F0"
+primaryColor = "#5EEAD4"
+borderColor = "#24405F"

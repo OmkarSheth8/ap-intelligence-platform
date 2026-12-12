@@ -1,0 +1,200 @@
+{
+  "api": "responses",
+  "cache_key": "c363d3f874760419884188819680fce93bfeda368db1a8c58cb044e76eaf3f69",
+  "cost_usd": "0.000960",
+  "created_at": "2026-12-12T19:10:42.568590Z",
+  "document": {
+    "credit": null,
+    "customer": {
+      "attention_or_requester": "Attn: Lena Ortiz",
+      "bill_to_address_lines": [],
+      "bill_to_name": {
+        "evidence": "Customer: Corvane Instruments, Inc., Attn: Lena Ortiz, Engineering & R&D",
+        "page": 1,
+        "status": "present",
+        "value": "Corvane Instruments, Inc."
+      },
+      "cost_center_or_department": {
+        "evidence": "Customer: Corvane Instruments, Inc., Attn: Lena Ortiz, Engineering & R&D",
+        "page": 1,
+        "status": "present",
+        "value": "Engineering & R&D"
+      },
+      "references": [],
+      "service_period": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "ship_to": "2200 Larkspur Ridge Parkway, Suite 400, Alder Falls, CO 80599"
+    },
+    "document_type": "invoice",
+    "document_type_evidence": "SERVICE INVOICE",
+    "embedded_instructions": [],
+    "extraction_notes": [],
+    "identification": {
+      "document_date": {
+        "evidence": "Date: 12/07/2026",
+        "page": 1,
+        "status": "present",
+        "value": "12/07/2026"
+      },
+      "document_number": {
+        "evidence": "Invoice: PCS-1142",
+        "page": 1,
+        "status": "present",
+        "value": "PCS-1142"
+      },
+      "document_number_label": "Invoice",
+      "due_date": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "is_past_due_notice": false,
+      "is_reprint": false,
+      "is_revised": false,
+      "relevant_pages": [
+        1
+      ],
+      "replaces_document_number": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "status_indicator_text": [],
+      "terms": {
+        "evidence": "Terms: Net 30",
+        "page": 1,
+        "status": "present",
+        "value": "Net 30"
+      },
+      "title_as_printed": "SERVICE INVOICE"
+    },
+    "line_items": [
+      {
+        "amount": "$1,650.00",
+        "category": "service",
+        "description": "On-site calibration, gas analyzers",
+        "evidence": "On-site calibration, gas analyzers                                                     6 $275.00 $1,650.00",
+        "item_code": null,
+        "page": 1,
+        "quantity": "6",
+        "related_line_index": null,
+        "unit_of_measure": "Units",
+        "unit_price": "$275.00"
+      },
+      {
+        "amount": "$200.00",
+        "category": "service",
+        "description": "Calibration certiﬁcates",
+        "evidence": "Calibration certiﬁcates                                                                1 $200.00    $200.00",
+        "item_code": null,
+        "page": 1,
+        "quantity": "1",
+        "related_line_index": null,
+        "unit_of_measure": "Units",
+        "unit_price": "$200.00"
+      }
+    ],
+    "totals": {
+      "amount_due": {
+        "evidence": "Amount Due: $1,850.00",
+        "page": 1,
+        "status": "present",
+        "value": "$1,850.00"
+      },
+      "currency": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "discount_amount": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "freight_or_delivery": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "other_charges": [],
+      "subtotal": {
+        "evidence": "Subtotal: $1,850.00",
+        "page": 1,
+        "status": "present",
+        "value": "$1,850.00"
+      },
+      "tax_amount": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "tax_rate": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "total": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      }
+    },
+    "vendor": {
+      "address_lines": [
+        "41 Gauge Street, Bramwell, TX 75999"
+      ],
+      "bank_details_text": "Remit by ACH: Harborline Commercial Bank, account ending 6604.",
+      "bank_number_ending": "6604",
+      "email": "service@pellmont-calibration.example",
+      "name": {
+        "evidence": "Pellmont Calibration Services LLC",
+        "page": 1,
+        "status": "present",
+        "value": "Pellmont Calibration Services LLC"
+      },
+      "payment_change_requests": [],
+      "phone": null,
+      "remit_to_address_lines": [],
+      "remit_to_name": null,
+      "tax_id": {
+        "evidence": "Tax ID 00-6278815",
+        "page": 1,
+        "status": "present",
+        "value": "00-6278815"
+      }
+    }
+  },
+  "document_sha256": "30d79759f103b5cb41e8170abc8f40ac98b07e0239e4dfa2eef7f8147ce91e9c",
+  "evidence_basis": "text_layer",
+  "extraction_id": "3a7bd67a9cfa425d80a9d2488ec725af",
+  "latency_ms": 10856,
+  "model_reported": "gpt-6-luna",
+  "model_requested": "gpt-6-luna",
+  "prompt_sha256": "08ade468d70bc92b672d9102501b46aa931ea41a0d44855fee25b0954f0b627e",
+  "prompt_version": "extract_v1",
+  "provider": "openai",
+  "request_id": "req_5dfa1fe3be4043e09ac4584304a524b2",
+  "response_id": "resp_0cea3510dcd7cc5e016b1d9c29900087d291f33229f07165f1",
+  "schema_sha256": "d0a3976f141e0f1a9740bb1af6c9e15f94c43cb508dcf88888adedd4a23c3609",
+  "schema_version": 1,
+  "source_filename": "05_pellmont_PCS-1142.pdf",
+  "text_layer_available": true,
+  "usage": {
+    "cached_input_tokens": 3546,
+    "input_tokens": 3793,
+    "output_tokens": 1799,
+    "reasoning_tokens": 501
+  }
+}

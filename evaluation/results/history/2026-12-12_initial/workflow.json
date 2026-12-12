@@ -1,0 +1,72 @@
+{
+ "title": "Workflow, controls and accounting on the eight samples",
+ "mode": "offline_replay",
+ "run_at": "2026-12-12T20:04:06+00:00",
+ "method": "The samples are processed in a fresh session from their recorded extractions; vendor, controls, status, holds, approver, line coding and the draft entry are compared with the expectations. Then the approvable samples are approved by the expected role, posted and paid as Treasury.",
+ "metrics": {
+  "all_checks": "68/75 (90.7%)",
+  "vendor identified": "8/8 (100.0%)",
+  "failed controls": "7/8 (87.5%)",
+  "review controls": "7/8 (87.5%)",
+  "status after validation": "8/8 (100.0%)",
+  "posting hold": "8/8 (100.0%)",
+  "payment hold": "4/8 (50.0%)",
+  "approver routed": "3/3 (100.0%)",
+  "classification (line accounts)": "5/6 (83.3%)",
+  "draft journal entry": "3/3 (100.0%)",
+  "posting period": "3/3 (100.0%)",
+  "approved and posted entry": "3/3 (100.0%)",
+  "payment allowed or blocked as expected": "3/3 (100.0%)",
+  "held invoice cannot be paid (attempted)": "6/6 (100.0%)",
+  "reconciliations holding afterwards": "4/4 (100.0%)"
+ },
+ "details": [
+  {
+   "sample": 3,
+   "check": "payment hold",
+   "expected": "True",
+   "actual": "False"
+  },
+  {
+   "sample": 4,
+   "check": "payment hold",
+   "expected": "True",
+   "actual": "False"
+  },
+  {
+   "sample": 5,
+   "check": "failed controls",
+   "expected": "['CTL-04']",
+   "actual": "['CTL-03', 'CTL-04']"
+  },
+  {
+   "sample": 6,
+   "check": "payment hold",
+   "expected": "True",
+   "actual": "False"
+  },
+  {
+   "sample": 7,
+   "check": "payment hold",
+   "expected": "True",
+   "actual": "False"
+  },
+  {
+   "sample": 7,
+   "check": "classification (line accounts)",
+   "expected": "{'2050'}",
+   "actual": "{'1200'}"
+  },
+  {
+   "sample": 8,
+   "check": "review controls",
+   "expected": "['CTL-17']",
+   "actual": "['CTL-03', 'CTL-17']"
+  }
+ ],
+ "notes": [
+  "'Payment hold' compares an active payment-hold record. The expectations mark every invoice held before posting as payment-held; the policy (POL-AP 15.2) defines a payment hold for approved, recorded invoices, so the engine records one only where a control blocks payment (CTL-04, CTL-05). An unposted invoice can never be paid (database rule); the separate attempted-payment check measures that. The expectations are not edited.",
+  "Samples 05 and 08 also show CTL-03 (extraction confidence): see DEC-023 for 05; 08 reads MEDIUM.",
+  "Classification is compared through the account each product or service line is coded to, using the coding guide's account for the expected category (inventory via 2050 GRNI, legal 6300, lab consumables 6650, prepaid software 1310)."
+ ]
+}

@@ -1,0 +1,203 @@
+{
+  "api": "responses",
+  "cache_key": "efc97e6a71471b4068aebc62ce253d61102a89e6c6e1cf8d34d5a6480b1d908a",
+  "cost_usd": "0.001031",
+  "created_at": "2026-12-12T19:10:31.666124Z",
+  "document": {
+    "credit": null,
+    "customer": {
+      "attention_or_requester": null,
+      "bill_to_address_lines": [
+        "2200 Larkspur Ridge Parkway, Suite 400",
+        "Alder Falls, CO 80599"
+      ],
+      "bill_to_name": {
+        "evidence": "Bill To | Corvane Instruments, Inc.",
+        "page": 1,
+        "status": "present",
+        "value": "Corvane Instruments, Inc."
+      },
+      "cost_center_or_department": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "references": [
+        {
+          "kind": "purchase_order",
+          "label_as_printed": "Customer PO",
+          "value": {
+            "evidence": "Customer PO | PO-2026-0398",
+            "page": 1,
+            "status": "present",
+            "value": "PO-2026-0398"
+          }
+        }
+      ],
+      "service_period": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "ship_to": null
+    },
+    "document_type": "invoice",
+    "document_type_evidence": "INVOICE",
+    "embedded_instructions": [],
+    "extraction_notes": [],
+    "identification": {
+      "document_date": {
+        "evidence": "Invoice Date | 12/05/2026",
+        "page": 1,
+        "status": "present",
+        "value": "12/05/2026"
+      },
+      "document_number": {
+        "evidence": "Invoice Number | KES-88317",
+        "page": 1,
+        "status": "present",
+        "value": "KES-88317"
+      },
+      "document_number_label": "Invoice Number",
+      "due_date": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "is_past_due_notice": false,
+      "is_reprint": false,
+      "is_revised": false,
+      "relevant_pages": [
+        1
+      ],
+      "replaces_document_number": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "status_indicator_text": [],
+      "terms": {
+        "evidence": "Payment Terms | Net 45",
+        "page": 1,
+        "status": "present",
+        "value": "Net 45"
+      },
+      "title_as_printed": "INVOICE"
+    },
+    "line_items": [
+      {
+        "amount": "$4,250.00",
+        "category": "product",
+        "description": "Humidity sensor chip HS-220",
+        "evidence": "HS-220 | Humidity sensor chip HS-220 | 1000 | $4.25 | $4,250.00",
+        "item_code": "HS-220",
+        "page": 1,
+        "quantity": "1000",
+        "related_line_index": null,
+        "unit_of_measure": null,
+        "unit_price": "$4.25"
+      }
+    ],
+    "totals": {
+      "amount_due": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "currency": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "discount_amount": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "freight_or_delivery": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "other_charges": [],
+      "subtotal": {
+        "evidence": "Subtotal | $4,250.00",
+        "page": 1,
+        "status": "present",
+        "value": "$4,250.00"
+      },
+      "tax_amount": {
+        "evidence": "Sales Tax (exempt) | $0.00",
+        "page": 1,
+        "status": "present",
+        "value": "$0.00"
+      },
+      "tax_rate": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "total": {
+        "evidence": "Invoice Total | $4,250.00",
+        "page": 1,
+        "status": "present",
+        "value": "$4,250.00"
+      }
+    },
+    "vendor": {
+      "address_lines": [
+        "880 Foundry Lane",
+        "Marrow Creek, OR 97899"
+      ],
+      "bank_details_text": "ACH remittance to account ending 6032",
+      "bank_number_ending": "6032",
+      "email": null,
+      "name": {
+        "evidence": "Keswick Electronics Supply LLC",
+        "page": 1,
+        "status": "present",
+        "value": "Keswick Electronics Supply LLC"
+      },
+      "payment_change_requests": [],
+      "phone": null,
+      "remit_to_address_lines": [],
+      "remit_to_name": null,
+      "tax_id": {
+        "evidence": "Tax ID 00-5520913",
+        "page": 1,
+        "status": "present",
+        "value": "00-5520913"
+      }
+    }
+  },
+  "document_sha256": "53a5b835b6e74c10db2a0d75c653952895b92ea4c80edededf37723b8ec5896f",
+  "evidence_basis": "text_layer",
+  "extraction_id": "f400074cd00747f1b1a73935f0864cd4",
+  "latency_ms": 9800,
+  "model_reported": "gpt-6-luna",
+  "model_requested": "gpt-6-luna",
+  "prompt_sha256": "08ade468d70bc92b672d9102501b46aa931ea41a0d44855fee25b0954f0b627e",
+  "prompt_version": "extract_v1",
+  "provider": "openai",
+  "request_id": "req_1cd682a2d69a48d28a98edde7fe5ec2e",
+  "response_id": "resp_036ff3da330e38be016b1d9c1f687c87d2ba92dae807c08947",
+  "schema_sha256": "d0a3976f141e0f1a9740bb1af6c9e15f94c43cb508dcf88888adedd4a23c3609",
+  "schema_version": 1,
+  "source_filename": "04_keswick_KES-88317.xlsx",
+  "text_layer_available": true,
+  "usage": {
+    "cached_input_tokens": 3546,
+    "input_tokens": 3854,
+    "output_tokens": 1929,
+    "reasoning_tokens": 675
+  }
+}

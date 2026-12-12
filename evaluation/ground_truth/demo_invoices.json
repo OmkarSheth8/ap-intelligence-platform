@@ -1,0 +1,540 @@
+{
+  "generated_by": "tools/generate_sample_invoices.py",
+  "as_of": "2026-12-15",
+  "notice": "Ground truth for evaluation only. The application never reads this file.",
+  "invoices": [
+    {
+      "number": 1,
+      "key": "po_three_way_match",
+      "file": "01_halvorsen_HAL-24871.pdf",
+      "format": "pdf",
+      "title": "PO-backed raw materials, fully received",
+      "description": "Invoice for components ordered on PO-2026-0412 and received in full; freight added per PO terms.",
+      "sha256": "b4d259987c0fd4c4f5cbb6c0915b87f098c2ec88a937fe46e7001427f316927c",
+      "printed": {
+        "document_type": "invoice",
+        "vendor_name": "Halvorsen Precision Components, Inc.",
+        "vendor_tax_id": "00-3184427",
+        "invoice_number": "HAL-24871",
+        "invoice_date": "2026-12-04",
+        "due_date": "2027-01-03",
+        "terms": "Net 30",
+        "po_number": "PO-2026-0412",
+        "subtotal": "7570.00",
+        "tax": "0.00",
+        "freight": "85.00",
+        "total": "7655.00",
+        "currency_stated": null,
+        "lines": [
+          {
+            "item_code": "AH-310",
+            "quantity": "500",
+            "unit_price": "14.20",
+            "amount": "7100.00"
+          },
+          {
+            "item_code": "GK-12",
+            "quantity": "200",
+            "unit_price": "2.35",
+            "amount": "470.00"
+          }
+        ],
+        "bank_last4": "4416",
+        "payment_change_requested": false
+      },
+      "vendor_id": "VND-0101",
+      "controls_failed": [],
+      "controls_review": [],
+      "exception": null,
+      "classification": "inventory_receipt_po",
+      "approval_role": "ap_manager",
+      "journal_entry": [
+        {
+          "account": "2050",
+          "department": "",
+          "debit": "7570.00",
+          "credit": "0.00"
+        },
+        {
+          "account": "5200",
+          "department": "OPS",
+          "debit": "85.00",
+          "credit": "0.00"
+        },
+        {
+          "account": "2000",
+          "department": "",
+          "debit": "0.00",
+          "credit": "7655.00"
+        }
+      ],
+      "posting_period": "2026-12",
+      "outcome": "approve_and_post",
+      "posting_hold": false,
+      "payment_hold": false,
+      "payable": true
+    },
+    {
+      "number": 2,
+      "key": "non_po_legal_services",
+      "file": "02_brightwater_vance_BV-2610.docx",
+      "format": "docx",
+      "title": "Non-PO legal services under an engagement",
+      "description": "November flat-fee invoice from outside counsel under engagement ENG-2026-004.",
+      "sha256": "8e78841b7df396d6599805f9ba504759e2657bd4835cefea6809da2009fc7faa",
+      "printed": {
+        "document_type": "invoice",
+        "vendor_name": "Brightwater & Vance LLP",
+        "vendor_tax_id": "00-7714032",
+        "invoice_number": "BV-2610",
+        "invoice_date": "2026-11-30",
+        "due_date": null,
+        "terms": "Net 30",
+        "po_number": null,
+        "contract_reference": "ENG-2026-004",
+        "cost_center": "CC-300",
+        "service_period": "November 1, 2026 to November 30, 2026",
+        "subtotal": "5000.00",
+        "tax": null,
+        "freight": null,
+        "total": "5000.00",
+        "currency_stated": null,
+        "lines": [
+          {
+            "item_code": null,
+            "quantity": null,
+            "unit_price": null,
+            "amount": "5000.00"
+          }
+        ],
+        "bank_last4": "5521",
+        "payment_change_requested": false
+      },
+      "vendor_id": "VND-0104",
+      "controls_failed": [],
+      "controls_review": [],
+      "exception": null,
+      "classification": "non_po_contract_service",
+      "approval_role": "department_head",
+      "approval_department": "LEG",
+      "journal_entry": [
+        {
+          "account": "6300",
+          "department": "LEG",
+          "debit": "5000.00",
+          "credit": "0.00"
+        },
+        {
+          "account": "2000",
+          "department": "",
+          "debit": "0.00",
+          "credit": "5000.00"
+        }
+      ],
+      "posting_period": "2026-11",
+      "outcome": "approve_and_post",
+      "posting_hold": false,
+      "payment_hold": false,
+      "payable": true
+    },
+    {
+      "number": 3,
+      "key": "duplicate_resubmission",
+      "file": "03_northgate_10458.pdf",
+      "format": "pdf",
+      "title": "Resubmission of a paid invoice",
+      "description": "The same office-supply invoice paid in November, sent again with its number printed differently.",
+      "sha256": "b01538d93e63c4a043494221fa58c7d7f2a8ef3791e11150e403b945790ec630",
+      "printed": {
+        "document_type": "invoice",
+        "vendor_name": "NORTHGATE OFFICE SUPPLY",
+        "vendor_tax_id": null,
+        "invoice_number": "10458",
+        "invoice_date": "2026-10-09",
+        "due_date": null,
+        "terms": "Net 30",
+        "po_number": null,
+        "customer_account": "CORV-0071",
+        "subtotal": "1216.80",
+        "tax": "88.83",
+        "tax_rate": "7.30%",
+        "freight": null,
+        "total": "1305.63",
+        "currency_stated": null,
+        "lines": [
+          {
+            "item_code": "TC-650",
+            "quantity": "12",
+            "unit_price": "64.95",
+            "amount": "779.40"
+          },
+          {
+            "item_code": "CP-500",
+            "quantity": "15",
+            "unit_price": "21.80",
+            "amount": "327.00"
+          },
+          {
+            "item_code": "FL-110",
+            "quantity": "6",
+            "unit_price": "18.40",
+            "amount": "110.40"
+          }
+        ],
+        "bank_last4": null,
+        "payment_change_requested": false
+      },
+      "vendor_id": "VND-0103",
+      "controls_failed": [
+        "CTL-06"
+      ],
+      "controls_review": [],
+      "exception": "duplicate_invoice",
+      "duplicate_of": {
+        "vendor_id": "VND-0103",
+        "invoice_number": "NOS-10458",
+        "status": "paid"
+      },
+      "classification": null,
+      "approval_role": null,
+      "journal_entry": [],
+      "posting_period": null,
+      "outcome": "reject_duplicate",
+      "posting_hold": true,
+      "payment_hold": true,
+      "payable": false
+    },
+    {
+      "number": 4,
+      "key": "price_over_po",
+      "file": "04_keswick_KES-88317.xlsx",
+      "format": "xlsx",
+      "title": "Unit price above the purchase order",
+      "description": "Sensor chips billed at a higher unit price than PO-2026-0398 allows.",
+      "sha256": "53a5b835b6e74c10db2a0d75c653952895b92ea4c80edededf37723b8ec5896f",
+      "printed": {
+        "document_type": "invoice",
+        "vendor_name": "Keswick Electronics Supply LLC",
+        "vendor_tax_id": "00-5520913",
+        "invoice_number": "KES-88317",
+        "invoice_date": "2026-12-05",
+        "due_date": null,
+        "terms": "Net 45",
+        "po_number": "PO-2026-0398",
+        "subtotal": "4250.00",
+        "tax": "0.00",
+        "freight": null,
+        "total": "4250.00",
+        "currency_stated": null,
+        "lines": [
+          {
+            "item_code": "HS-220",
+            "quantity": "1000",
+            "unit_price": "4.25",
+            "amount": "4250.00"
+          }
+        ],
+        "bank_last4": "6032",
+        "payment_change_requested": false
+      },
+      "vendor_id": "VND-0102",
+      "controls_failed": [
+        "CTL-10"
+      ],
+      "controls_review": [],
+      "exception": "price_variance",
+      "variance": {
+        "po_unit_price": "3.80",
+        "invoice_unit_price": "4.25",
+        "quantity": "1000",
+        "amount_over_po": "450.00"
+      },
+      "classification": "inventory_receipt_po",
+      "approval_role": null,
+      "route": "purchasing",
+      "journal_entry": [],
+      "posting_period": null,
+      "outcome": "hold_price_variance",
+      "posting_hold": true,
+      "payment_hold": true,
+      "payable": false
+    },
+    {
+      "number": 5,
+      "key": "unknown_vendor",
+      "file": "05_pellmont_PCS-1142.pdf",
+      "format": "pdf",
+      "title": "Vendor not in the vendor master",
+      "description": "Calibration services from a vendor that was never onboarded.",
+      "sha256": "30d79759f103b5cb41e8170abc8f40ac98b07e0239e4dfa2eef7f8147ce91e9c",
+      "printed": {
+        "document_type": "invoice",
+        "vendor_name": "Pellmont Calibration Services LLC",
+        "vendor_tax_id": "00-6278815",
+        "invoice_number": "PCS-1142",
+        "invoice_date": "2026-12-07",
+        "due_date": null,
+        "terms": "Net 30",
+        "po_number": null,
+        "subtotal": "1850.00",
+        "tax": null,
+        "freight": null,
+        "total": "1850.00",
+        "amount_due": "1850.00",
+        "currency_stated": null,
+        "lines": [
+          {
+            "item_code": null,
+            "quantity": "6",
+            "unit_price": "275.00",
+            "amount": "1650.00"
+          },
+          {
+            "item_code": null,
+            "quantity": "1",
+            "unit_price": "200.00",
+            "amount": "200.00"
+          }
+        ],
+        "bank_last4": "6604",
+        "payment_change_requested": false
+      },
+      "vendor_id": null,
+      "controls_failed": [
+        "CTL-04"
+      ],
+      "controls_review": [],
+      "exception": "unknown_vendor",
+      "classification": null,
+      "suggested_coding": {
+        "account": "6950",
+        "department": "ENG"
+      },
+      "approval_role": null,
+      "route": "vendor_onboarding",
+      "journal_entry": [],
+      "posting_period": null,
+      "outcome": "hold_unknown_vendor",
+      "posting_hold": true,
+      "payment_hold": true,
+      "payable": false
+    },
+    {
+      "number": 6,
+      "key": "tax_and_math_error",
+      "file": "06_ostrava_OLS-30552.docx",
+      "format": "docx",
+      "title": "Line extension and tax errors",
+      "description": "Lab supplies with a miscalculated line and sales tax at the wrong rate.",
+      "sha256": "db920f44f5be97c62c7e7f84a4d955588da63cba847075235ff8330ace91538c",
+      "printed": {
+        "document_type": "invoice",
+        "vendor_name": "Ostrava Lab Supply Co.",
+        "vendor_tax_id": "00-6631205",
+        "invoice_number": "OLS-30552",
+        "invoice_date": "2026-12-09",
+        "due_date": null,
+        "terms": "Net 30",
+        "po_number": null,
+        "cost_center": "CC-400",
+        "subtotal": "752.50",
+        "tax": "62.46",
+        "tax_rate": "8.30%",
+        "freight": null,
+        "total": "814.96",
+        "currency_stated": null,
+        "lines": [
+          {
+            "item_code": "NG-1000",
+            "quantity": "4",
+            "unit_price": "62.00",
+            "amount": "248.00"
+          },
+          {
+            "item_code": "CG-034",
+            "quantity": "3",
+            "unit_price": "118.50",
+            "amount": "365.50"
+          },
+          {
+            "item_code": "BK-250",
+            "quantity": "5",
+            "unit_price": "27.80",
+            "amount": "139.00"
+          }
+        ],
+        "bank_last4": null,
+        "payment_change_requested": false
+      },
+      "vendor_id": "VND-0106",
+      "controls_failed": [
+        "CTL-07",
+        "CTL-08"
+      ],
+      "controls_review": [],
+      "exception": "arithmetic_and_tax_errors",
+      "errors": {
+        "line": {
+          "line": 2,
+          "printed": "365.50",
+          "expected": "355.50"
+        },
+        "tax_rate": {
+          "printed": "0.083",
+          "expected": "0.0730"
+        },
+        "expected_total": "796.70"
+      },
+      "classification": "non_po_supplies",
+      "approval_role": null,
+      "route": "request_corrected_invoice",
+      "journal_entry": [],
+      "posting_period": null,
+      "outcome": "reject_request_correction",
+      "posting_hold": true,
+      "payment_hold": true,
+      "payable": false
+    },
+    {
+      "number": 7,
+      "key": "missing_po_correctable",
+      "file": "07_halvorsen_HAL-24903.xlsx",
+      "format": "xlsx",
+      "title": "PO number missing",
+      "description": "Brackets received on PO-2026-0415, but the invoice does not print the PO number.",
+      "sha256": "e2ffbe4fa69d79819983e7a0c36b7adac6da87672e54af422804070bbf7d11b7",
+      "printed": {
+        "document_type": "invoice",
+        "vendor_name": "HALVORSEN PRECISION COMPONENTS, INC.",
+        "vendor_tax_id": "00-3184427",
+        "invoice_number": "HAL-24903",
+        "invoice_date": "2026-12-10",
+        "due_date": null,
+        "terms": "Net 30",
+        "po_number": null,
+        "packing_slip": "PS-77196",
+        "subtotal": "2025.00",
+        "tax": "0.00",
+        "freight": null,
+        "total": "2025.00",
+        "currency_stated": null,
+        "lines": [
+          {
+            "item_code": "MB-44",
+            "quantity": "300",
+            "unit_price": "6.75",
+            "amount": "2025.00"
+          }
+        ],
+        "bank_last4": "4416",
+        "payment_change_requested": false
+      },
+      "vendor_id": "VND-0101",
+      "controls_failed": [
+        "CTL-02"
+      ],
+      "controls_review": [],
+      "exception": "missing_po_number",
+      "correction": {
+        "field": "po_number",
+        "value": "PO-2026-0415",
+        "by_role": "ap_clerk",
+        "evidence": "same vendor, item, quantity and price as PO-2026-0415; received on GR-2026-0314"
+      },
+      "after_correction": {
+        "controls_failed": [],
+        "approval_role": "ap_manager",
+        "journal_entry": [
+          {
+            "account": "2050",
+            "department": "",
+            "debit": "2025.00",
+            "credit": "0.00"
+          },
+          {
+            "account": "2000",
+            "department": "",
+            "debit": "0.00",
+            "credit": "2025.00"
+          }
+        ],
+        "outcome": "approve_and_post"
+      },
+      "classification": "inventory_receipt_po",
+      "approval_role": null,
+      "route": "ap_clerk_correction",
+      "journal_entry": [],
+      "posting_period": "2026-12",
+      "outcome": "hold_until_corrected",
+      "posting_hold": true,
+      "payment_hold": true,
+      "payable": false
+    },
+    {
+      "number": 8,
+      "key": "annual_software_bank_change",
+      "file": "08_lumenstack_LSA-2027-001.pdf",
+      "format": "pdf",
+      "title": "Annual software subscription with a bank-detail change",
+      "description": "Calendar-2027 subscription under CTR-2026-007, asking for payment to a new bank account.",
+      "sha256": "992a4a5ea2b4211a28d6f6ce69741c2cf44fff890b65012b5a983e46118a652e",
+      "printed": {
+        "document_type": "invoice",
+        "vendor_name": "Lumenstack Analytics, Inc.",
+        "vendor_tax_id": "00-9043318",
+        "invoice_number": "LSA-2027-001",
+        "invoice_date": "2026-12-01",
+        "due_date": "2026-12-31",
+        "terms": "Net 30",
+        "po_number": null,
+        "contract_reference": "CTR-2026-007",
+        "service_period": "01/01/2027 to 12/31/2027",
+        "subtotal": "36000.00",
+        "tax": "0.00",
+        "freight": null,
+        "total": "36000.00",
+        "currency_stated": null,
+        "lines": [
+          {
+            "item_code": null,
+            "quantity": "1",
+            "unit_price": "36000.00",
+            "amount": "36000.00"
+          }
+        ],
+        "bank_last4": "7731",
+        "payment_change_requested": true
+      },
+      "vendor_id": "VND-0105",
+      "controls_failed": [
+        "CTL-05"
+      ],
+      "controls_review": [
+        "CTL-17"
+      ],
+      "exception": "bank_details_changed",
+      "classification": "prepaid_software",
+      "approval_role": "cfo",
+      "journal_entry": [
+        {
+          "account": "1310",
+          "department": "",
+          "debit": "36000.00",
+          "credit": "0.00"
+        },
+        {
+          "account": "2000",
+          "department": "",
+          "debit": "0.00",
+          "credit": "36000.00"
+        }
+      ],
+      "posting_period": "2026-12",
+      "outcome": "approve_and_post_payment_hold",
+      "posting_hold": false,
+      "payment_hold": true,
+      "payable": false,
+      "payment_hold_release": "treasury verifies the new bank details with the vendor through a known contact"
+    }
+  ]
+}

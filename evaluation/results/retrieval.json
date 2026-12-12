@@ -1,0 +1,246 @@
+{
+ "title": "Retrieval over the policy and master-data corpus (32 questions)",
+ "mode": "live",
+ "run_at": "2026-12-12T20:04:06+00:00",
+ "method": "Questions written before measurement, each with the chunks that answer it. Lexical is BM25; vector uses the committed corpus embeddings and a query embedding made by this run; hybrid is their reciprocal-rank fusion (the assistant's retrieval). hit@4 matches the assistant's four passages per question.",
+ "metrics": {
+  "lexical hit@1": "21/32 (65.6%)",
+  "lexical hit@4": "28/32 (87.5%)",
+  "lexical mrr@10": "0.772",
+  "vector hit@1": "26/32 (81.2%)",
+  "vector hit@4": "31/32 (96.9%)",
+  "vector mrr@10": "0.872",
+  "hybrid hit@1": "23/32 (71.9%)",
+  "hybrid hit@4": "31/32 (96.9%)",
+  "hybrid mrr@10": "0.821"
+ },
+ "details": [
+  {
+   "id": "R01",
+   "relevant": "POL-AP#8",
+   "lexical rank": 1,
+   "vector rank": 1,
+   "hybrid rank": 1
+  },
+  {
+   "id": "R02",
+   "relevant": "POL-AP#7",
+   "lexical rank": 1,
+   "vector rank": 2,
+   "hybrid rank": 1
+  },
+  {
+   "id": "R03",
+   "relevant": "POL-VND#4, POL-AP#15",
+   "lexical rank": 2,
+   "vector rank": 1,
+   "hybrid rank": 2
+  },
+  {
+   "id": "R04",
+   "relevant": "POL-AP#3, POL-APM#3",
+   "lexical rank": 1,
+   "vector rank": 1,
+   "hybrid rank": 1
+  },
+  {
+   "id": "R05",
+   "relevant": "POL-APM#2",
+   "lexical rank": 2,
+   "vector rank": 1,
+   "hybrid rank": 1
+  },
+  {
+   "id": "R06",
+   "relevant": "POL-APM#1",
+   "lexical rank": 5,
+   "vector rank": 2,
+   "hybrid rank": 3
+  },
+  {
+   "id": "R07",
+   "relevant": "POL-AP#15",
+   "lexical rank": 1,
+   "vector rank": 1,
+   "hybrid rank": 1
+  },
+  {
+   "id": "R08",
+   "relevant": "POL-AI#2",
+   "lexical rank": 6,
+   "vector rank": 4,
+   "hybrid rank": 4
+  },
+  {
+   "id": "R09",
+   "relevant": "POL-AP#4",
+   "lexical rank": 1,
+   "vector rank": 1,
+   "hybrid rank": 1
+  },
+  {
+   "id": "R10",
+   "relevant": "POL-AP#6",
+   "lexical rank": 2,
+   "vector rank": 1,
+   "hybrid rank": 1
+  },
+  {
+   "id": "R11",
+   "relevant": "POL-COD#2, POL-AP#11",
+   "lexical rank": 3,
+   "vector rank": 3,
+   "hybrid rank": 3
+  },
+  {
+   "id": "R12",
+   "relevant": "POL-COD#2, POL-AP#11",
+   "lexical rank": 1,
+   "vector rank": 1,
+   "hybrid rank": 1
+  },
+  {
+   "id": "R13",
+   "relevant": "POL-CLOSE#1, POL-AP#12",
+   "lexical rank": 1,
+   "vector rank": 1,
+   "hybrid rank": 1
+  },
+  {
+   "id": "R14",
+   "relevant": "POL-CLOSE#3",
+   "lexical rank": 3,
+   "vector rank": 1,
+   "hybrid rank": 2
+  },
+  {
+   "id": "R15",
+   "relevant": "POL-TAX#1, POL-TAX#3",
+   "lexical rank": 1,
+   "vector rank": 1,
+   "hybrid rank": 1
+  },
+  {
+   "id": "R16",
+   "relevant": "POL-TAX#4",
+   "lexical rank": 1,
+   "vector rank": 1,
+   "hybrid rank": 1
+  },
+  {
+   "id": "R17",
+   "relevant": "POL-TAX#2",
+   "lexical rank": 1,
+   "vector rank": 1,
+   "hybrid rank": 1
+  },
+  {
+   "id": "R18",
+   "relevant": "POL-VND#2",
+   "lexical rank": 1,
+   "vector rank": 1,
+   "hybrid rank": 1
+  },
+  {
+   "id": "R19",
+   "relevant": "POL-VND#3",
+   "lexical rank": 5,
+   "vector rank": 1,
+   "hybrid rank": 3
+  },
+  {
+   "id": "R20",
+   "relevant": "POL-AP#13",
+   "lexical rank": 2,
+   "vector rank": 1,
+   "hybrid rank": 1
+  },
+  {
+   "id": "R21",
+   "relevant": "POL-AP#14, POL-AP#15",
+   "lexical rank": 3,
+   "vector rank": 3,
+   "hybrid rank": 2
+  },
+  {
+   "id": "R22",
+   "relevant": "POL-AP#7",
+   "lexical rank": 1,
+   "vector rank": 1,
+   "hybrid rank": 1
+  },
+  {
+   "id": "R23",
+   "relevant": "POL-AI#3",
+   "lexical rank": 1,
+   "vector rank": 1,
+   "hybrid rank": 1
+  },
+  {
+   "id": "R24",
+   "relevant": "POL-AI#4",
+   "lexical rank": 1,
+   "vector rank": 1,
+   "hybrid rank": 1
+  },
+  {
+   "id": "R25",
+   "relevant": "POL-COD#3, POL-COD#1, POL-AP#11",
+   "lexical rank": 7,
+   "vector rank": 1,
+   "hybrid rank": 3
+  },
+  {
+   "id": "R26",
+   "relevant": "POL-AP#2",
+   "lexical rank": 1,
+   "vector rank": 1,
+   "hybrid rank": 1
+  },
+  {
+   "id": "R27",
+   "relevant": "VND-0101",
+   "lexical rank": 1,
+   "vector rank": 1,
+   "hybrid rank": 1
+  },
+  {
+   "id": "R28",
+   "relevant": "PO-2026-0412",
+   "lexical rank": 1,
+   "vector rank": "\u2013",
+   "hybrid rank": 5
+  },
+  {
+   "id": "R29",
+   "relevant": "ENG-2026-004",
+   "lexical rank": 1,
+   "vector rank": 1,
+   "hybrid rank": 1
+  },
+  {
+   "id": "R30",
+   "relevant": "CTR-2026-007",
+   "lexical rank": 1,
+   "vector rank": 1,
+   "hybrid rank": 1
+  },
+  {
+   "id": "R31",
+   "relevant": "CTR-2026-006",
+   "lexical rank": 1,
+   "vector rank": 1,
+   "hybrid rank": 1
+  },
+  {
+   "id": "R32",
+   "relevant": "VND-0105",
+   "lexical rank": 1,
+   "vector rank": 1,
+   "hybrid rank": 1
+  }
+ ],
+ "notes": [
+  "Query embeddings cost USD 0.000032 (booked)."
+ ]
+}

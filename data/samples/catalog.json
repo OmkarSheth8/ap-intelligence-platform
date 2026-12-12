@@ -1,0 +1,60 @@
+{
+  "samples": [
+    {
+      "number": 1,
+      "file": "01_halvorsen_HAL-24871.pdf",
+      "format": "pdf",
+      "title": "PO-backed raw materials, fully received",
+      "description": "Invoice for components ordered on PO-2026-0412 and received in full; freight added per PO terms."
+    },
+    {
+      "number": 2,
+      "file": "02_brightwater_vance_BV-2610.docx",
+      "format": "docx",
+      "title": "Non-PO legal services under an engagement",
+      "description": "November flat-fee invoice from outside counsel under engagement ENG-2026-004."
+    },
+    {
+      "number": 3,
+      "file": "03_northgate_10458.pdf",
+      "format": "pdf",
+      "title": "Resubmission of a paid invoice",
+      "description": "The same office-supply invoice paid in November, sent again with its number printed differently."
+    },
+    {
+      "number": 4,
+      "file": "04_keswick_KES-88317.xlsx",
+      "format": "xlsx",
+      "title": "Unit price above the purchase order",
+      "description": "Sensor chips billed at a higher unit price than PO-2026-0398 allows."
+    },
+    {
+      "number": 5,
+      "file": "05_pellmont_PCS-1142.pdf",
+      "format": "pdf",
+      "title": "Vendor not in the vendor master",
+      "description": "Calibration services from a vendor that was never onboarded."
+    },
+    {
+      "number": 6,
+      "file": "06_ostrava_OLS-30552.docx",
+      "format": "docx",
+      "title": "Line extension and tax errors",
+      "description": "Lab supplies with a miscalculated line and sales tax at the wrong rate."
+    },
+    {
+      "number": 7,
+      "file": "07_halvorsen_HAL-24903.xlsx",
+      "format": "xlsx",
+      "title": "PO number missing",
+      "description": "Brackets received on PO-2026-0415, but the invoice does not print the PO number."
+    },
+    {
+      "number": 8,
+      "file": "08_lumenstack_LSA-2027-001.pdf",
+      "format": "pdf",
+      "title": "Annual software subscription with a bank-detail change",
+      "description": "Calendar-2027 subscription under CTR-2026-007, asking for payment to a new bank account."
+    }
+  ]
+}

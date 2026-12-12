@@ -1,0 +1,78 @@
+# Accounting policy parameters. Each block cites the policy section it implements (data/policies/*.md).
+# Amounts are exact decimal strings (USD). Changing a number here changes what the controls enforce.
+
+schema_version: 1
+currency: "USD"
+home_jurisdiction: "ALF"
+
+po:
+  required_categories: ["inventory", "equipment"]
+  required_at_or_above: "5000.00"
+  ref: "POL-AP 5.1"
+
+non_po:
+  allowed_below: "5000.00"
+  exempt_categories: ["utilities", "insurance"]
+  ref: "POL-AP 6.1"
+
+match:
+  price_tolerance_pct: "0.02"
+  price_tolerance_amount: "50.00"
+  freight_allowance: "150.00"
+  ref: "POL-AP 7.1"
+
+duplicates:
+  # A shared core number is a duplicate only with at least this many agreeing signals (invoice date, total).
+  core_number_min_signals: 1
+  ref: "POL-AP 8.1"
+
+tax:
+  amount_tolerance: "0.02"
+  # Tangible goods are taxable (POL-TAX 2.1); services, software, rent, utilities and freight are not (2.2).
+  taxable_line_categories: ["product", "equipment"]
+  ref: "POL-TAX 3.1"
+
+accounting:
+  capitalization_threshold: "5000.00"
+  capitalization_ref: "POL-AP 11.2"
+  prepaid_threshold: "10000.00"
+  prepaid_ref: "POL-AP 11.3"
+  accounts:
+    ap: "2000"
+    grni: "2050"
+    cash: "1000"
+    ppv: "5100"
+    freight_in: "5200"
+    use_tax_payable: "2210"
+    prepaid_general: "1300"
+    prepaid_software: "1310"
+    fixed_asset_equipment: "1500"
+    fixed_asset_computer: "1510"
+    # Receipts into these accounts clear GRNI; a price variance on them goes to purchase price variance.
+    inventory: ["1200", "1210"]
+    # Expense accounts whose future-period amounts become prepaid software rather than prepaid expenses.
+    software_expense: ["6200"]
+
+review:
+  stale_invoice_days: 180
+  large_invoice_amount: "25000.00"
+  ref: "POL-AP 10.1"
+
+coding:
+  ref: "POL-COD 2"
+  # Suggestions only (POL-COD 1.4): used when no rule can code an invoice (for example an unknown vendor),
+  # and always confirmed by a person. A null department means the invoice's own department decides.
+  keyword_suggestions:
+    - {keywords: ["calibration", "testing service", "test report", "certificate of calibration"], account: "6950", department: "ENG"}
+    - {keywords: ["legal", "counsel", "attorney", "litigation"], account: "6300", department: "LEG"}
+    - {keywords: ["audit", "accounting services", "tax preparation"], account: "6310", department: "FIN"}
+    - {keywords: ["consulting", "staffing", "contractor"], account: "6320", department: null}
+    - {keywords: ["advertising", "marketing", "trade show", "campaign"], account: "6400", department: "SAL"}
+    - {keywords: ["travel", "airfare", "hotel", "lodging"], account: "6500", department: null}
+    - {keywords: ["office supplies", "toner", "copy paper", "pens"], account: "6600", department: null}
+    - {keywords: ["lab supplies", "reagent", "glassware", "nitrile gloves", "pipette"], account: "6650", department: "ENG"}
+    - {keywords: ["repair", "janitorial", "building maintenance", "cleaning"], account: "6700", department: "FAC"}
+    - {keywords: ["software", "subscription", "license", "saas"], account: "6200", department: "ITS"}
+    - {keywords: ["hosting", "cloud", "managed it", "help desk"], account: "6250", department: "ITS"}
+    - {keywords: ["electricity", "water service", "natural gas", "utility"], account: "6150", department: "FAC"}
+    - {keywords: ["freight", "shipping", "trucking"], account: "5200", department: "OPS"}

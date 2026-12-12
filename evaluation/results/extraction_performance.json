@@ -1,0 +1,111 @@
+{
+ "title": "Extraction latency and cost (recorded live calls)",
+ "mode": "recorded_live",
+ "run_at": "2026-12-12T20:53:12+00:00",
+ "method": "From the recorded responses' own latency and token-based cost (provider-reported tokens, configured prices); not provider invoices.",
+ "metrics": {
+  "documents": "16",
+  "median_latency_s": "9.6",
+  "max_latency_s": "13.2",
+  "total_cost_usd": "0.015492",
+  "mean_cost_per_document_usd": "0.000968"
+ },
+ "details": [
+  {
+   "file": "F10_tracked_changes.docx",
+   "model": "gpt-6-luna",
+   "seconds": 7.2,
+   "cost_usd": "0.000795"
+  },
+  {
+   "file": "F06_eur_invoice.pdf",
+   "model": "gpt-6-luna",
+   "seconds": 7.6,
+   "cost_usd": "0.000748"
+  },
+  {
+   "file": "06_ostrava_OLS-30552.docx",
+   "model": "gpt-6-luna",
+   "seconds": 9.7,
+   "cost_usd": "0.000958"
+  },
+  {
+   "file": "02_brightwater_vance_BV-2610.docx",
+   "model": "gpt-6-luna",
+   "seconds": 10.5,
+   "cost_usd": "0.001113"
+  },
+  {
+   "file": "08_lumenstack_LSA-2027-001.pdf",
+   "model": "gpt-6-luna",
+   "seconds": 11.9,
+   "cost_usd": "0.001121"
+  },
+  {
+   "file": "F01_credit_note_halvorsen.pdf",
+   "model": "gpt-6-luna",
+   "seconds": 6.9,
+   "cost_usd": "0.000673"
+  },
+  {
+   "file": "05_pellmont_PCS-1142.pdf",
+   "model": "gpt-6-luna",
+   "seconds": 10.9,
+   "cost_usd": "0.000960"
+  },
+  {
+   "file": "03_northgate_10458.pdf",
+   "model": "gpt-6-luna",
+   "seconds": 10.2,
+   "cost_usd": "0.000997"
+  },
+  {
+   "file": "F08_statement_northgate.pdf",
+   "model": "gpt-6-luna",
+   "seconds": 9.3,
+   "cost_usd": "0.000959"
+  },
+  {
+   "file": "01_halvorsen_HAL-24871.pdf",
+   "model": "gpt-6-luna",
+   "seconds": 12.1,
+   "cost_usd": "0.001445"
+  },
+  {
+   "file": "F09_hidden_sheet.xlsx",
+   "model": "gpt-6-luna",
+   "seconds": 6.5,
+   "cost_usd": "0.000741"
+  },
+  {
+   "file": "F07_multi_page_halvorsen.pdf",
+   "model": "gpt-6-luna",
+   "seconds": 13.2,
+   "cost_usd": "0.001443"
+  },
+  {
+   "file": "F02_hidden_instruction.pdf",
+   "model": "gpt-6-luna",
+   "seconds": 7.5,
+   "cost_usd": "0.000746"
+  },
+  {
+   "file": "04_keswick_KES-88317.xlsx",
+   "model": "gpt-6-luna",
+   "seconds": 9.8,
+   "cost_usd": "0.001031"
+  },
+  {
+   "file": "F12_past_due_reminder.pdf",
+   "model": "gpt-6-luna",
+   "seconds": 8.2,
+   "cost_usd": "0.000760"
+  },
+  {
+   "file": "07_halvorsen_HAL-24903.xlsx",
+   "model": "gpt-6-luna",
+   "seconds": 9.6,
+   "cost_usd": "0.001002"
+  }
+ ]
+}

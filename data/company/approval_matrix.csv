@@ -1,0 +1,6 @@
+level,role,min_amount,max_amount,applies_to,note
+1,ap_manager,0.00,50000.00,po_matched,PO-backed invoice that passed the three-way match within tolerance; the PO was approved when issued.
+1,department_head,0.00,10000.00,non_po,"Non-PO invoice up to $10,000."
+2,controller,10000.01,25000.00,non_po,"Non-PO invoice above $10,000 up to $25,000."
+3,cfo,25000.01,,non_po,"Non-PO invoice above $25,000."
+3,cfo,50000.01,,po_matched,"PO-backed invoice above $50,000."

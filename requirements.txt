@@ -1,0 +1,12 @@
+# Runtime dependencies, pinned. Streamlit Community Cloud installs this file.
+# PyMuPDF is AGPL-3.0 (or Artifex commercial); see THIRD_PARTY_NOTICES.md.
+openai==3.59.0
+PyMuPDF==1.28.2
+pydantic==2.14.4
+openpyxl==3.1.5
+PyYAML==6.0.4
+streamlit==1.67.0
+python-dotenv==1.2.4
+numpy==2.5.5
+pandas==3.1.1
+altair==6.3.0

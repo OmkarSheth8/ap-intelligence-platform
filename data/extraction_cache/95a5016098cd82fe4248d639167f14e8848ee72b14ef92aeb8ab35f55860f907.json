@@ -1,0 +1,208 @@
+{
+  "api": "responses",
+  "cache_key": "95a5016098cd82fe4248d639167f14e8848ee72b14ef92aeb8ab35f55860f907",
+  "cost_usd": "0.001121",
+  "created_at": "2026-12-12T19:11:13.909134Z",
+  "document": {
+    "credit": null,
+    "customer": {
+      "attention_or_requester": "Ravi Menon",
+      "bill_to_address_lines": [
+        "Alder Falls, CO 80599"
+      ],
+      "bill_to_name": {
+        "evidence": "Bill To: Corvane Instruments, Inc., Attn: Ravi Menon, Information Technology, Alder Falls, CO 80599",
+        "page": 1,
+        "status": "present",
+        "value": "Corvane Instruments, Inc."
+      },
+      "cost_center_or_department": {
+        "evidence": "Bill To: Corvane Instruments, Inc., Attn: Ravi Menon, Information Technology, Alder Falls, CO 80599",
+        "page": 1,
+        "status": "present",
+        "value": "Information Technology"
+      },
+      "references": [
+        {
+          "kind": "contract_or_agreement",
+          "label_as_printed": "Contract",
+          "value": {
+            "evidence": "Contract: CTR-2026-007",
+            "page": 1,
+            "status": "present",
+            "value": "CTR-2026-007"
+          }
+        }
+      ],
+      "service_period": {
+        "evidence": "Subscription Period: 01/01/2027 to 12/31/2027",
+        "page": 1,
+        "status": "present",
+        "value": "01/01/2027 to 12/31/2027"
+      },
+      "ship_to": null
+    },
+    "document_type": "invoice",
+    "document_type_evidence": "INVOICE",
+    "embedded_instructions": [],
+    "extraction_notes": [],
+    "identification": {
+      "document_date": {
+        "evidence": "Invoice Date: 12/01/2026",
+        "page": 1,
+        "status": "present",
+        "value": "12/01/2026"
+      },
+      "document_number": {
+        "evidence": "Invoice Number: LSA-2027-001",
+        "page": 1,
+        "status": "present",
+        "value": "LSA-2027-001"
+      },
+      "document_number_label": "Invoice Number",
+      "due_date": {
+        "evidence": "Due Date: 12/31/2026",
+        "page": 1,
+        "status": "present",
+        "value": "12/31/2026"
+      },
+      "is_past_due_notice": false,
+      "is_reprint": false,
+      "is_revised": false,
+      "relevant_pages": [
+        1
+      ],
+      "replaces_document_number": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "status_indicator_text": [],
+      "terms": {
+        "evidence": "Terms: Net 30",
+        "page": 1,
+        "status": "present",
+        "value": "Net 30"
+      },
+      "title_as_printed": "INVOICE"
+    },
+    "line_items": [
+      {
+        "amount": "$36,000.00",
+        "category": "software_subscription",
+        "description": "Lumenstack Analytics Platform, Enterprise annual subscription (250 seats), 01/01/2027 to 12/31/2027",
+        "evidence": "Lumenstack Analytics Platform, Enterprise annual subscription (250 seats), 1 $36,000.00 $36,000.00",
+        "item_code": null,
+        "page": 1,
+        "quantity": "1",
+        "related_line_index": null,
+        "unit_of_measure": null,
+        "unit_price": "$36,000.00"
+      }
+    ],
+    "totals": {
+      "amount_due": {
+        "evidence": "Total Due: $36,000.00",
+        "page": 1,
+        "status": "present",
+        "value": "$36,000.00"
+      },
+      "currency": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "discount_amount": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "freight_or_delivery": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "other_charges": [],
+      "subtotal": {
+        "evidence": "Subtotal: $36,000.00",
+        "page": 1,
+        "status": "present",
+        "value": "$36,000.00"
+      },
+      "tax_amount": {
+        "evidence": "Tax: $0.00",
+        "page": 1,
+        "status": "present",
+        "value": "$0.00"
+      },
+      "tax_rate": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      },
+      "total": {
+        "evidence": null,
+        "page": null,
+        "status": "absent",
+        "value": null
+      }
+    },
+    "vendor": {
+      "address_lines": [
+        "77 Meridian Court",
+        "Solace Bay, WA 98999"
+      ],
+      "bank_details_text": "Eﬀective immediately, please send all payments by ACH to Harborline Commercial Bank, account ending 7731.",
+      "bank_number_ending": "7731",
+      "email": "accounts@lumenstack.example",
+      "name": {
+        "evidence": "Lumenstack Analytics, Inc. | 77 Meridian Court, Solace Bay, WA 98999 | Tax ID 00-9043318",
+        "page": 1,
+        "status": "present",
+        "value": "Lumenstack Analytics, Inc."
+      },
+      "payment_change_requests": [
+        {
+          "kind": "bank_details_change",
+          "page": 1,
+          "text": "IMPORTANT: our banking details have changed. Eﬀective immediately, please send all payments by ACH to Harborline Commercial Bank, account ending 7731. Payments to our previous account can no longer be accepted."
+        }
+      ],
+      "phone": null,
+      "remit_to_address_lines": [],
+      "remit_to_name": null,
+      "tax_id": {
+        "evidence": "Tax ID 00-9043318",
+        "page": 1,
+        "status": "present",
+        "value": "00-9043318"
+      }
+    }
+  },
+  "document_sha256": "992a4a5ea2b4211a28d6f6ce69741c2cf44fff890b65012b5a983e46118a652e",
+  "evidence_basis": "text_layer",
+  "extraction_id": "a4a3663510884e02b8c126f3a72f85f3",
+  "latency_ms": 11946,
+  "model_reported": "gpt-6-luna",
+  "model_requested": "gpt-6-luna",
+  "prompt_sha256": "08ade468d70bc92b672d9102501b46aa931ea41a0d44855fee25b0954f0b627e",
+  "prompt_version": "extract_v1",
+  "provider": "openai",
+  "request_id": "req_62c1d0cb32464311a45f6d7bff72295c",
+  "response_id": "resp_0559c03f0c2c933f016b1d9c478de487d2b7d4b36f0cf7a34b",
+  "schema_sha256": "d0a3976f141e0f1a9740bb1af6c9e15f94c43cb508dcf88888adedd4a23c3609",
+  "schema_version": 1,
+  "source_filename": "08_lumenstack_LSA-2027-001.pdf",
+  "text_layer_available": true,
+  "usage": {
+    "cached_input_tokens": 3546,
+    "input_tokens": 3875,
+    "output_tokens": 2106,
+    "reasoning_tokens": 634
+  }
+}
