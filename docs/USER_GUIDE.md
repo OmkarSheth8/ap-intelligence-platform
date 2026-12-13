@@ -2,42 +2,45 @@
 
 ## Getting around
 
-The sidebar shows the product, the fictional company, **Acting as** (the simulated persona whose permissions
-apply), the AI status (live or offline, with what is left in your session), **Reset demo**, and how long your
-private session is kept. Every page shows the synthetic-data notice and the as-of date (December 15, 2026).
+Five pages, in the sidebar. Below them: **Sample invoices** (download the eight samples), **Reset demo**, **About /
+Source code** (a two-minute guide and the source link), the AI status (live or offline) and the synthetic-data
+notice. Figures are as of December 15, 2026.
 
 | Page | What it is for |
 |---|---|
-| Dashboard | Open AP, amounts due soon, documents by status, your persona's work queue, aging, reconciliations |
-| Invoice Processing | Process the sample invoices (free) or upload your own synthetic PDF, Word or Excel invoices; see each document's stage, controls, extracted data, accounting, preview and audit trail |
-| Exception Management | Documents on posting hold: what failed, why, and how to fix it; corrections with a reason, revalidation, rejection (including as a duplicate) |
-| Approval Center | The approval matrix; approve or reject as the required persona; post approved invoices |
-| Vendor Management | Treasury's verification queue for bank-detail changes; the vendor master with each vendor's invoices and balance |
-| Accounting | Journal entries, general-ledger drill-down, trial balance, simulated payments, reversals, periods |
-| Financial Statements | Balance sheet, income statement, AP aging, liabilities, vendor and department analysis, reconciliations |
-| AI Financial Assistant | Questions about invoices, holds, entries, reports and policies, answered with sources |
-| Audit & Controls | The control catalog, results by document, holds register, audit trail |
-| Evaluation & Performance | Measured evaluation results, recorded extraction performance, this session's AI usage |
-| About & Demo Guide | What the platform is, the guided walkthrough, data and AI disclosures, limitations |
+| Dashboard | Invoices processed, awaiting review, flagged, outstanding payables; recent invoices; expenses by category; payables by age |
+| Process Invoices | Upload PDF, Word or Excel invoices, or try a sample; see the original document beside what was extracted and classified, the validation in plain English, and the decision: Approve & Post, Correct Information, Request Review, Reject Invoice |
+| Invoice Records | Every invoice in the books, with search and filters (awaiting review, exceptions, posted, paid, rejected; vendor; category). Selecting one shows the same view as Process Invoices, its approval history and its vendor, and the actions its status allows: approve and post, record a payment, confirm a bank-detail change, reverse a posting |
+| Accounting & Reports | "Accounting records reconciled" (details in an expander), then journal entries, general ledger and trial balance, AP subledger, balance sheet, income statement and AP aging, each with a CSV download |
+| AI Assistant | Questions about invoices, discrepancies, amounts owed and policy, answered from the records with sources. Read-only |
 
-## Guided demo (about 10 minutes)
+## Who approves
 
-1. **AP Clerk → Invoice Processing.** Process the eight samples. Open a few: each shows its stage, the controls
-   and the evidence behind them.
-2. **AP Clerk → Exception Management.** Open sample 7 (PO number missing). Choose the PO from the list of open POs,
-   give a reason and revalidate: the three-way match passes and it moves to approval. Reject sample 3 as a
-   duplicate of the paid invoice.
-3. **AP Manager, Department Head, CFO → Approval Center.** Switch persona in the sidebar. Each invoice shows its
-   required approver; sample 8 ($36,000 software) needs the CFO. The clerk who corrected sample 7 cannot approve it.
-4. **Controller → Approval Center.** Post the approved invoices: GRNI for received inventory, Prepaid Software for
-   the annual subscription, Legal Fees for outside counsel.
-5. **Treasury → Vendor Management.** Sample 8 changed its bank details, so it is on payment hold although it posted.
-   Record the (simulated) call-back verification to release the hold.
-6. **Treasury → Accounting.** Run a simulated payment. As Controller, reverse an entry: corrections are always new
-   reversing entries.
-7. **Financial Statements.** The statements and aging reflect every posting; the four reconciliations hold.
-8. **AI Financial Assistant.** Ask "Why is DOC-S-0005 on hold?" or "Which invoices are on payment hold?". Then ask
-   it to approve or pay something: it refuses.
+There is no login. Each action is taken by the simulated person whose role may take it, and the page names them:
+the AP Clerk processes, corrects, requests reviews and rejects; the approver comes from the approval matrix by
+amount and purchase type (AP Manager, Department Head, Controller or CFO); posting is done by someone else with
+posting rights; Treasury confirms bank-detail changes and records payments; the Controller reverses postings. The
+workflow checks every role's permission, approval limit and segregation of duties underneath (the person who
+corrected an invoice never approves it) and shows any refusal as it is.
+
+## Two-minute demo
+
+1. **Dashboard → Try Sample Invoices.** A valid invoice is read and validated: document on the left, extracted
+   fields, expense category and GL account on the right, then the checks ("Vendor verified", "No duplicate invoice
+   found").
+2. **Approve & Post.** "Invoice successfully recorded." and the journal entry (Account, Debit, Credit).
+3. **View Accounting Records.** The entry is in the books, and the records still reconcile.
+4. **Process Invoices → Try a problem invoice.** The unit price is above the purchase order: the page shows the
+   expected and invoiced figures, the $450.00 variance and the recommended action, and Approve & Post stays off.
+
+More to try: **All 8 samples**, then sample 7 (PO number missing): **Correct Information** with the PO from the
+list, and it moves to approval; sample 3: **Reject Invoice** as a duplicate; sample 8: approved by the CFO and
+posted, but paid only after **Verify Bank Details** (Invoice Records). Then ask the assistant "Why is DOC-S-0005 on
+hold?", and ask it to approve something: it refuses.
+
+Control IDs, policy references, evidence and the audit trail are under **Technical details** on every invoice.
+Measured evaluation results and test evidence are in the repository ([EVALUATION.md](EVALUATION.md),
+[../TEST_RESULTS.md](../TEST_RESULTS.md)).
 
 ## Uploading your own invoices
 

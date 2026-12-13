@@ -5,7 +5,7 @@
 ```mermaid
 flowchart LR
     subgraph UI["Streamlit app (app/)"]
-        P[11 pages] --> S[state.py<br/>session, persona, AI runtime, limits]
+        P[5 pages] --> S[state.py<br/>session, simulated roles, AI runtime, limits]
     end
     subgraph Core["Domain package (src/apfi/)"]
         SV[services.py<br/>Environment · Session]
@@ -43,7 +43,7 @@ flowchart LR
 
 | Layer | Package | Responsibility |
 |---|---|---|
-| Presentation | `app/`, `streamlit_app.py` | Pages, sidebar persona selector, AI status, reset, error boundary, synthetic-data notice |
+| Presentation | `app/`, `streamlit_app.py` | Five pages; `invoice.py` (one invoice view and its permitted actions, shared by Process Invoices and Invoice Records); `plain.py` (plain-English check titles); the simulated role behind each action; sidebar (samples, reset, about, AI status, synthetic-data notice); error boundary |
 | Application facade | `apfi.services` | `Environment` (shared, read-only: settings, policy, recorded extractions, template) and `Session` (one visitor) |
 | Extraction | `apfi.extract`, `apfi.providers` | Safe intake, document text with positions, the model call, deterministic verification, caches |
 | Decisions | `apfi.workflow`, `apfi.controls`, `apfi.classify` | Facts from printed strings, the 19 controls, duplicate detection, coding, the lifecycle state machine |
@@ -56,7 +56,7 @@ flowchart LR
 ```mermaid
 sequenceDiagram
     actor U as Visitor
-    participant P as Invoice Processing page
+    participant P as Process Invoices page
     participant S as Session
     participant E as extract
     participant G as GuardChain (daily + session caps)

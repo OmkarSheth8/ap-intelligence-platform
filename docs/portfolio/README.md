@@ -1,23 +1,21 @@
 # Portfolio materials
 
 - [CASE_STUDY.md](CASE_STUDY.md): the problem, design, AI boundaries, controls, measured results and limitations.
-- [DEMO_SCRIPT.md](DEMO_SCRIPT.md): a three-minute walkthrough in seven steps.
-- `screenshots/`: every page, captured on 2026-12-12 in a headless browser (1440 px wide) from a fresh session in
-  offline mode, after processing the eight synthetic samples. No API key was configured, and no secret, path or
-  personal data appears in them.
+- [DEMO_SCRIPT.md](DEMO_SCRIPT.md): a two-minute walkthrough.
+- `screenshots/`: the five pages, captured on 2026-12-13 in a headless browser (1440 px wide, and 390 px for the
+  phone views) in one session in offline mode. No API key was configured, and no secret, path or personal data
+  appears in them.
 
-| File | Page |
+| File | Shows |
 |---|---|
-| `00-first-visit.png` | Dashboard on a first visit (empty state with the next step and the guided demo) |
-| `01-dashboard.png` | Dashboard: KPIs, work queue, AP aging, reconciliations |
-| `02-invoice-processing.png` | Invoice Processing after the batch, with "What next" |
-| `03-exception-management.png` | Exception Management: root causes, controls, resolution |
-| `04-approval-center.png` | Approval Center: matrix routing and the decision panel |
-| `05-vendor-management.png` | Vendor Management |
-| `06-accounting.png` | Accounting: journal entries, ledger, trial balance, payments, reversals, periods |
-| `07-financial-statements.png` | Financial Statements: balance sheet (assets = liabilities + equity) |
-| `08-ai-financial-assistant.png` | AI Financial Assistant: an offline answer with its sources |
-| `09-audit-and-controls.png` | Audit & Controls |
-| `10-evaluation-and-performance.png` | Evaluation & Performance: measured results |
-| `11-about-and-demo-guide.png` | About & Demo Guide: the eight-step guided demo |
-| `12-small-screen.png` | Dashboard at 390 px wide |
+| `00-first-visit.png` | Dashboard on a first visit |
+| `01-dashboard.png` | Dashboard after the demo: KPIs, recent invoices, expenses by category, payables by age |
+| `02-process-valid-invoice.png` | Process Invoices: a valid sample, its extraction, classification and checks |
+| `03-approve-and-post.png` | After Approve & Post: "Invoice successfully recorded." and the journal entry |
+| `04-process-problem-invoice.png` | A price above the purchase order: the difference and the recommended action; posting blocked |
+| `05-invoice-records.png` | Invoice Records: the CFO-approved software invoice, posted, payment on hold for a bank-detail change |
+| `06-accounting-and-reports.png` | Accounting & Reports: reconciled, this session's journal entries |
+| `07-balance-sheet.png` | Accounting & Reports: balance sheet |
+| `08-ai-assistant.png` | AI Assistant: an offline answer with its sources |
+| `09-small-screen-dashboard.png` | Dashboard at 390 px wide |
+| `10-small-screen-process.png` | Process Invoices at 390 px wide |

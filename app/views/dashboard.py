@@ -1,82 +1,91 @@
-"""Dashboard: the AP position, this session's pipeline, what the selected persona can act on, reconciliations."""
+"""Dashboard: what is owed, what needs attention, recent invoices and where the money goes."""
 
 from __future__ import annotations
+
+from decimal import Decimal
 
 import altair as alt
 import pandas as pd
 import streamlit as st
 
-from app import nav, state, ui
+from app import nav, plain, samples, state, ui
 from apfi.ui_support import format as fmt
 from apfi.ui_support import queries
 
 
+def _spend(conn, env, s) -> list[dict]:
+    accounts = s.policy.accounting.accounts
+    rows = queries.spend_by_account(conn, start=env.fiscal_year_start, end=env.as_of, ap_account=accounts.ap)
+    totals: dict[str, Decimal] = {}
+    for r in rows:
+        name = plain.category(r["account"], r["name"], grni=accounts.grni)
+        totals[name] = totals.get(name, Decimal("0")) + r["amount"]
+    ranked = sorted(totals.items(), key=lambda kv: -kv[1])
+    top, rest = ranked[:7], ranked[7:]
+    if rest:
+        top.append(("All other categories", sum((v for _, v in rest), Decimal("0"))))
+    return [{"Category": k, "Amount": float(v), "Label": fmt.usd(v)} for k, v in top]
+
+
 def render() -> None:
     env, s = state.environment(), state.session()
-    ui.header("Dashboard", f"{state.company().get('name', '')} · accounts payable position and work queue")
-    ui.notice(env.loaded.settings.app.demo_as_of)
+    ui.header(ui.PRODUCT, "Automatically process invoices, detect financial discrepancies and maintain accurate "
+                          "accounting records.")
+    c1, c2, _ = st.columns([1, 1, 3])
+    if c1.button("Upload Invoices", type="primary", icon=":material/upload_file:", width="stretch", key="dash_upload"):
+        nav.go("process")
+    if c2.button("Try Sample Invoices", icon=":material/play_circle:", width="stretch", key="dash_try"):
+        st.session_state["pending_samples"] = [samples.by_number(samples.VALID)]
+        st.session_state.pop("process_doc", None)
+        nav.go("process")
     with s.reader() as conn:
         figures = queries.dashboard(conn, env.as_of)
-        p = state.persona()
-        queue = queries.work_queue(conn, p["role"], p["permissions"])
-        docs = queries.session_documents(conn)
+        records = queries.invoice_records(conn)
+        spend = _spend(conn, env, s)
     aging = s.ap_aging()
-    recs = s.reconciliations()
-
+    session_docs = [r for r in records if r["origin"] != "history"]
+    awaiting = sum(r["status"] in ("pending_approval", "approved") for r in records)
+    flagged = sum(r["status"] in ("exception", "extraction_failed") for r in records)
     ui.kpis([
-        ("Open accounts payable", fmt.usd(figures["open_ap"]), f"{fmt.plural(figures['open_items'], 'posted invoice')} unpaid", "info"),
-        ("Due within 7 days", fmt.usd(figures["due_7_days"]), fmt.plural(figures["due_7_count"], "invoice"), "warn" if figures["due_7_count"] else ""),
-        ("Exceptions to resolve", fmt.count(figures["exceptions"]), f"{fmt.plural(figures['posting_holds'], 'posting hold')} active", "bad" if figures["exceptions"] else "good"),
-        ("Awaiting approval", fmt.count(figures["pending_approval"]), f"{fmt.plural(figures['payment_holds'], 'payment hold')} active", "warn" if figures["pending_approval"] else ""),
+        ("Invoices Processed", fmt.count(len(records)), f"fiscal year to date · {len(session_docs)} in this session",
+         "info"),
+        ("Awaiting Review", fmt.count(awaiting), "approval or posting", "warn" if awaiting else "good"),
+        ("Flagged Invoices", fmt.count(flagged),
+         f"held from posting · {fmt.plural(figures['payment_holds'], 'payment hold')}", "bad" if flagged else "good"),
+        ("Outstanding Accounts Payable", fmt.usd(figures["open_ap"]),
+         f"{fmt.plural(figures['open_items'], 'unpaid invoice')} · {fmt.usd(figures['due_7_days'])} due in 7 days", ""),
     ])
-
-    if not docs:
-        ui.empty("No documents processed in this session yet. Open **Invoice Processing** and load the eight demo "
-                 "invoices, or follow the walkthrough in **About & Demo Guide**.", icon=":material/rocket_launch:")
-        c1, c2, _ = st.columns([1, 1, 2])
-        if c1.button("Go to Invoice Processing", type="primary", icon=":material/upload_file:"):
-            nav.go("processing")
-        if c2.button("Open the guided demo", icon=":material/menu_book:", key="dash_guide"):
-            nav.go("about")
-
-    left, right = st.columns([3, 2], gap="large")
+    left, right = st.columns([2, 1], gap="large")
+    grni = s.policy.accounting.accounts.grni
     with left:
-        with st.container(border=True, key="card_queue"):
-            st.subheader(f"Your work queue · {ui.role_label(p['role'])}")
-            if not queue:
-                st.caption("Nothing for this persona right now. Switch persona in the sidebar to see other work.")
-            for item in queue[:10]:
-                c1, c2, c3 = st.columns([2, 3, 2])
-                c1.markdown(f"**{item['doc_id']}**")
-                c2.write(ui.md(f"{item['action']}" + (f" · {item['detail']}" if item["detail"] else "")))
-                if c3.button("Open", key=f"q_{item['doc_id']}_{item['page']}", icon=":material/arrow_forward:"):
-                    nav.go(item["page"], doc_id=item["doc_id"])
-        with st.container(border=True, key="card_pipeline"):
-            st.subheader("This session's documents")
-            if docs:
-                frame = pd.DataFrame([{"status": ui.status_text(d["status"]), "documents": 1} for d in docs])
-                counts = frame.groupby("status", as_index=False).sum()
-                st.altair_chart(alt.Chart(counts).mark_bar(cornerRadius=4).encode(
-                    x=alt.X("documents:Q", title="Documents", axis=alt.Axis(tickMinStep=1)),
-                    y=alt.Y("status:N", title=None, sort="-x"),
-                    tooltip=["status", "documents"]).properties(height=max(120, 32 * len(counts))),
-                    width="stretch")
-            else:
-                st.caption("Nothing processed yet.")
+        st.markdown("**Recent invoices**")
+        recent = records[:10]
+        picked = ui.table([{"Invoice": r["invoice_number"] or r["doc_id"], "Vendor": r["vendor"] or "Unidentified",
+                            "Amount": fmt.usd(r["total"]),
+                            "Category": plain.category(r["account"], r["account_name"], grni=grni),
+                            "Status": ui.status_text(r["status"]), "Action": "View"} for r in recent],
+                          key="dash_recent", select=True,
+                          widths={"Invoice": 88, "Vendor": 165, "Amount": 82, "Category": 130, "Status": 125,
+                                  "Action": 50})
+        st.caption("Select a row to open the invoice.")
+        if picked is not None:
+            nav.go("records", doc_id=recent[picked]["doc_id"])
     with right:
-        with st.container(border=True, key="card_aging"):
-            st.subheader("AP aging")
-            frame = pd.DataFrame([{"bucket": k, "amount": float(v)} for k, v in aging.buckets.items()])
-            st.altair_chart(alt.Chart(frame).mark_bar(cornerRadius=4).encode(
-                x=alt.X("bucket:N", sort=list(aging.buckets), title=None),
-                y=alt.Y("amount:Q", title="USD"),
-                tooltip=[alt.Tooltip("bucket:N"), alt.Tooltip("amount:Q", format="$,.2f")]).properties(height=220),
-                width="stretch")
-            st.caption(ui.md(f"Total {fmt.usd(aging.total)} as of {fmt.day(env.as_of)} (posted, unpaid)."))
-        with st.container(border=True, key="card_recs"):
-            st.subheader("Reconciliations")
-            for r in recs:
-                icon = ":material/check_circle:" if r.reconciled else ":material/error:"
-                st.markdown(ui.md(f"{icon} **{r.name}**: {fmt.usd(r.ledger)} vs {fmt.usd(r.subledger)} "
-                                  f"{'· reconciled' if r.reconciled else '· DIFFERENCE'}"))
-            st.caption("Recomputed from the ledger on every page load.")
+        st.markdown("**Expenses by category** · fiscal year to date")
+        if spend:
+            base = alt.Chart(pd.DataFrame(spend)).encode(
+                y=alt.Y("Category:N", sort=None, title=None, axis=alt.Axis(labelLimit=150)),
+                x=alt.X("Amount:Q", title=None, axis=None, scale=alt.Scale(type="sqrt")),
+                tooltip=["Category", alt.Tooltip("Label:N", title="Amount")])
+            st.altair_chart((base.mark_bar(cornerRadius=3, color="#0F766E")
+                             + base.mark_text(align="left", dx=4, color="#334155", fontSize=11).encode(text="Label:N"))
+                            .properties(height=240), width="stretch")
+            st.caption("Posted vendor invoices by account. Bar length on a square-root scale, so small categories "
+                       "stay visible; the figures are exact.")
+        st.markdown(f"**Outstanding payables by age** · as of {fmt.day(env.as_of)}")
+        frame = pd.DataFrame([{"Age": "Not yet due" if k == "current" else k.replace("over ", "> "),
+                               "Amount": float(v), "Label": fmt.usd(v)} for k, v in aging.buckets.items()])
+        st.altair_chart(alt.Chart(frame).mark_bar(cornerRadius=3, color="#102840").encode(
+            x=alt.X("Age:N", sort=None, title="Days past due", axis=alt.Axis(labelAngle=0, labelOverlap=False)),
+            y=alt.Y("Amount:Q", title="USD", axis=alt.Axis(format="$,.2s")),
+            tooltip=["Age", alt.Tooltip("Label:N", title="Amount")]).properties(height=180), width="stretch")

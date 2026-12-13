@@ -57,10 +57,11 @@ other paid infrastructure. It works without an API key (offline mode).
 Automated part: `python tools/smoke_browser.py --url <public URL> --out <folder>` (needs
 `requirements-browser.txt`). With live AI on, its one assistant question counts against the deployment's caps.
 
-Then open the URL and check by hand: the synthetic-data notice and as-of date; the sidebar persona selector and AI status;
-processing the eight samples; correcting sample 7; approving and posting as the right personas; Treasury releasing
-sample 8's payment hold; a simulated payment; the four reconciliations; the assistant answering with sources and
-refusing "approve DOC-S-0001"; Reset demo.
+Then open the URL and check by hand: five pages; the synthetic-data notice and AI status in the sidebar; Try
+Sample Invoices, Approve & Post and the journal entry; a problem invoice blocked with its recommended action; all
+eight samples; correcting sample 7 and approving it; sample 8 paid only after its bank change is confirmed;
+"Accounting records reconciled"; the assistant answering with sources and refusing "approve DOC-S-0001"; Reset
+demo.
 
 ## Running elsewhere
 

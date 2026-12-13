@@ -18,9 +18,10 @@ trusted with anything it cannot prove?**
 
 ## Users (simulated)
 
-Six personas, selected in the sidebar: AP Clerk, AP Manager, Department Head, Controller, CFO, Treasury. Each has
-permissions and an approval limit. Segregation of duties is enforced between personas: a correction cannot be
-approved by its author, and posting and payment need specific roles. There is no real authentication. That is a
+Six simulated roles: AP Clerk, AP Manager, Department Head, Controller, CFO, Treasury. Each has permissions and
+an approval limit. Each action in the app is a simulated sign-off by the role that may take it (the approver
+comes from the approval matrix, and someone else posts), and the workflow enforces the permission, the limit and
+segregation of duties: a correction cannot be approved by its author. There is no real authentication. That is a
 stated limitation, not an oversight.
 
 ## Workflow

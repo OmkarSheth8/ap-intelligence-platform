@@ -5,8 +5,17 @@
 - **A demonstration, not a system of record.** One fictional legal entity, US dollars only, a 44-account chart of
   accounts, a two-row tax table and no bank, ERP or e-mail connections. Approvals, postings and payments are
   simulated.
-- **Simulated users.** Personas are chosen in the sidebar; there is no authentication. Segregation of duties is
-  enforced between personas, not between real people.
+- **Simulated users.** Each action is a simulated sign-off by the role that may take it; there is no
+  authentication, so one visitor plays every role. Segregation of duties is enforced between roles, not between
+  real people.
+- **Not in the app.** Closing and reopening periods, the vendor master list, the control matrix across documents
+  and the measured evaluation results are not pages (the five-page redesign, DEC-054). Period control and every
+  safeguard remain in the backend and its tests; the evaluation evidence is in `evaluation/results/` and
+  [EVALUATION.md](EVALUATION.md).
+- **Phones.** Every page fits a 390 px screen without sideways scrolling, but on Process Invoices the invoice
+  comes after the upload area, so it needs scrolling.
+- **The assistant cannot rank spending by category.** It has no read-only tool for spend by account; asked about
+  categories, it answers from the coding policy. Spend by category is on the Dashboard.
 - **No OCR.** Image-only documents are refused for extraction and routed to a person, rather than read.
 - **Measured on a small set.** Extraction, workflow and assistant results come from 8 designed samples, 11
   fixtures, 32 retrieval questions and 24 assistant questions. They show the system behaves as designed on those

@@ -478,6 +478,23 @@ def reject(conn: sqlite3.Connection, doc_id: str, *, actor: Actor, reason: str, 
         audit(conn, actor, "reject_duplicate" if duplicate else "reject", "invoice", doc_id, {"reason": reason})
 
 
+REVIEWABLE = ("exception", "pending_approval", "approved")
+
+
+def request_review(conn: sqlite3.Connection, doc_id: str, *, actor: Actor, note: str) -> None:
+    """Ask for a second look at an invoice: an audited request with a note. It changes no status, hold or amount;
+    the invoice stays where the controls put it until someone with the authority acts on it."""
+    _require(conn, actor, "request_information")
+    if not note.strip():
+        raise WorkflowError("a review request says what should be looked at")
+    inv = _invoice(conn, doc_id)
+    if inv["status"] not in REVIEWABLE:
+        raise WorkflowError(f"{doc_id} is {inv['status']}; only an invoice awaiting resolution, approval or posting "
+                            "is sent for review")
+    with transaction(conn):
+        audit(conn, actor, "request_review", "invoice", doc_id, {"note": note[:500], "status": inv["status"]})
+
+
 # ----------------------------------------------------------------------------------- posting
 
 

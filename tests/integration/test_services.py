@@ -186,3 +186,70 @@ def test_approval_needs_the_permission_even_where_the_authority_table_allows_the
     monkeypatch.setitem(lifecycle.AUTHORITY, "ap_manager", ("ap_manager", "treasury"))
     with pytest.raises(WorkflowError, match="cannot approve"):
         session.approve(r["01"].doc_id, actor=TREASURY)
+
+
+def test_a_review_request_is_audited_and_changes_no_status_hold_or_amount(session):
+    session.process_samples(actor=CLERK)
+    with session.reader() as conn:
+        before = [tuple(r) for r in conn.execute("SELECT doc_id, status, total_cents FROM invoices ORDER BY doc_id")]
+        holds = [tuple(r) for r in conn.execute("SELECT hold_id, status FROM holds ORDER BY hold_id")]
+    session.request_review("DOC-S-0004", actor=CLERK, note="Please check the PO price with Purchasing")
+    with session.reader() as conn:
+        assert [tuple(r) for r in conn.execute("SELECT doc_id, status, total_cents FROM invoices ORDER BY doc_id")] \
+            == before
+        assert [tuple(r) for r in conn.execute("SELECT hold_id, status FROM holds ORDER BY hold_id")] == holds
+        row = conn.execute("SELECT actor_role, entity_id FROM audit_log WHERE action = 'request_review'").fetchone()
+    assert tuple(row) == ("ap_clerk", "DOC-S-0004")
+
+
+@pytest.mark.parametrize("actor, doc_id, note", [
+    (TREASURY, "DOC-S-0004", "look at this"),      # the role has no request_information permission
+    (CLERK, "DOC-S-0004", "  "),                   # a request says what to look at
+])
+def test_a_review_request_needs_the_permission_and_a_note(session, actor, doc_id, note):
+    session.process_samples(actor=CLERK)
+    with pytest.raises(WorkflowError):
+        session.request_review(doc_id, actor=actor, note=note)
+
+
+def test_a_posted_invoice_is_not_sent_for_review(session):
+    session.process_samples(actor=CLERK)
+    session.approve("DOC-S-0001", actor=MANAGER)
+    session.post("DOC-S-0001", actor=CONTROLLER)
+    with pytest.raises(WorkflowError):
+        session.request_review("DOC-S-0001", actor=CLERK, note="again")
+
+
+def test_invoice_records_list_history_and_session_invoices_with_their_coding(session):
+    from apfi.ui_support import queries
+
+    session.process_samples(actor=CLERK)
+    with session.reader() as conn:
+        records = queries.invoice_records(conn)
+        total = conn.execute("SELECT COUNT(*) FROM invoices").fetchone()[0]
+    assert len(records) == total
+    assert {r["origin"] for r in records[:8]} == {"sample"}   # the session's own invoices come first
+    by_id = {r["doc_id"]: r for r in records}
+    assert by_id["DOC-S-0002"]["account"] == "6300" and by_id["DOC-S-0005"]["payment_hold"]
+    assert by_id["DOC-S-0004"]["failing"] == ["CTL-10"] and by_id["DOC-S-0004"]["posting_hold"]
+
+
+def test_spend_by_account_counts_only_posted_invoice_lines(session):
+    from apfi.ui_support import queries
+
+    env = session.env
+    accounts = session.policy.accounting.accounts
+    with session.reader() as conn:
+        before = {r["account"]: r["amount"] for r in queries.spend_by_account(
+            conn, start=env.fiscal_year_start, end=env.as_of, ap_account=accounts.ap)}
+    session.process_samples(actor=CLERK)
+    session.approve("DOC-S-0002", actor=HEAD)
+    with session.reader() as conn:   # approved, not posted: nothing changes
+        assert {r["account"]: r["amount"] for r in queries.spend_by_account(
+            conn, start=env.fiscal_year_start, end=env.as_of, ap_account=accounts.ap)} == before
+    session.post("DOC-S-0002", actor=CONTROLLER)
+    with session.reader() as conn:
+        after = {r["account"]: r["amount"] for r in queries.spend_by_account(
+            conn, start=env.fiscal_year_start, end=env.as_of, ap_account=accounts.ap)}
+    assert after["6300"] - before.get("6300", Decimal("0")) == Decimal("5000.00")
+    assert accounts.ap not in after

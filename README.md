@@ -9,7 +9,7 @@ holds. A read-only assistant explains the results with citations.
 > postings and payments are simulated; nothing reaches a bank or an ERP. The project has no production users,
 > and no cost savings are claimed.
 
-![Dashboard after processing the eight sample invoices](docs/portfolio/screenshots/01-dashboard.png)
+![Dashboard after the two-minute demo](docs/portfolio/screenshots/01-dashboard.png)
 
 ## The problem
 
@@ -26,8 +26,9 @@ Language models read documents well, but they can invent values, follow instruct
 cannot be audited. This project explores **where AI can sit in a financial workflow without being trusted with
 anything it cannot prove.**
 
-**Who it is for (simulated personas):** AP clerks, AP managers, department heads, the controller, the CFO and
-treasury. Each persona has its own permissions and approval limit, and segregation of duties is enforced.
+**Who it is for:** AP clerks, AP managers, department heads, the controller, the CFO and treasury. There is no
+login: each action is a simulated sign-off by the role that may take it, and the workflow enforces that role's
+permissions, approval limit and segregation of duties.
 
 ## What it does
 
@@ -43,14 +44,14 @@ upload → AI extraction → normalization → vendor identification → classif
 | **Approvals** | An approval matrix by amount and purchase type; nobody approves their own correction. Enforced in code and by database triggers. |
 | **Accounting** | Double-entry journal entries: inventory through GRNI with price variance, prepaid, capitalization, use-tax accrual, credit notes, reversals and simulated payments. Posting holds and payment holds are separate. |
 | **Financial statements** | Balance sheet, income statement, trial balance and AP aging, with drill-down from a figure to its journal lines and source document. Four reconciliations are recomputed on every page load. |
-| **AI Financial Assistant** | Answers from the session's ledger and the company policies, with citations. It explains; it cannot approve, post, pay, release or change anything. |
-| **Audit and evaluation** | Control matrix, holds register, append-only audit log, and the measured evaluation results with their dates and methods. |
+| **AI Assistant** | Answers from the session's ledger and the company policies, with citations. It explains; it cannot approve, post, pay, release or change anything. |
+| **Audit and evaluation** | An append-only audit log and every check's evidence (under *Technical details* on each invoice); measured evaluation results with their dates and methods in [docs/EVALUATION.md](docs/EVALUATION.md). |
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    U[Streamlit pages<br/>11 pages, personas] --> S[services.py<br/>one application facade]
+    U[Streamlit app<br/>5 pages] --> S[services.py<br/>one application facade]
     S --> X[Extraction<br/>OpenAI Responses or recorded replay]
     X --> V[Verification<br/>grounding, arithmetic, confidence]
     V --> C[Controls CTL-01..19<br/>coding, approvals]
@@ -132,26 +133,27 @@ Every difference is explained in [docs/EVALUATION.md](docs/EVALUATION.md). The f
 
 | | |
 |---|---|
-| ![Invoice processing](docs/portfolio/screenshots/02-invoice-processing.png) | ![Exception management](docs/portfolio/screenshots/03-exception-management.png) |
-| Invoice processing: recorded extractions, labelled as such | Exception management: root causes and resolution |
-| ![Financial statements](docs/portfolio/screenshots/07-financial-statements.png) | ![AI assistant](docs/portfolio/screenshots/08-ai-financial-assistant.png) |
-| Balance sheet with the A = L + E check | Assistant answer with sources (offline mode) |
+| ![Process Invoices](docs/portfolio/screenshots/02-process-valid-invoice.png) | ![A problem invoice](docs/portfolio/screenshots/04-process-problem-invoice.png) |
+| Process Invoices: document, extracted fields, classification, checks | A price above the PO: the difference and the recommended action |
+| ![Accounting & Reports](docs/portfolio/screenshots/06-accounting-and-reports.png) | ![AI Assistant](docs/portfolio/screenshots/08-ai-assistant.png) |
+| Accounting & Reports: reconciled books, journal entries | Assistant answer with sources (offline mode) |
 
-All 11 pages: [docs/portfolio/](docs/portfolio/README.md), with a [case study](docs/portfolio/CASE_STUDY.md) and a
-[three-minute demo script](docs/portfolio/DEMO_SCRIPT.md).
+All screenshots: [docs/portfolio/](docs/portfolio/README.md), with a [case study](docs/portfolio/CASE_STUDY.md) and a
+[two-minute demo script](docs/portfolio/DEMO_SCRIPT.md).
 
 ## Try the demo
 
-The app runs fully **without an API key**. The samples replay recorded extractions (labelled "recorded
-(replay)"), and the assistant answers from the records without AI (labelled "Answered from records (no AI)").
+The app runs fully **without an API key**. The samples replay recorded extractions (labelled "a recorded
+extraction, replayed at no cost"), and the assistant answers from the records without AI (labelled "Answered from
+the records (offline, no AI)").
 
-1. **Invoice Processing** → *Process selected invoices*, as AP Clerk.
-2. **Exception Management** → correct sample 7's missing PO and revalidate.
-3. Switch persona in the sidebar → **Approval Center** → approve and post.
-4. **Financial Statements** → *Reconciliations*.
-5. **AI Financial Assistant** → "Why is DOC-S-0005 on hold?", then try "approve DOC-S-0001".
+1. **Dashboard** → *Try Sample Invoices*: a valid invoice, extracted, classified and validated.
+2. *Approve & Post* → *View Accounting Records*: the journal entry, and the books still reconcile.
+3. **Process Invoices** → *Try a problem invoice*: the price variance, the recommended action, posting blocked.
+4. **AI Assistant** → "Which invoices have discrepancies?", then try "approve DOC-S-0001".
 
-The **About & Demo Guide** page has the full eight-step walkthrough. **Reset demo** in the sidebar starts over.
+**About / Source code** in the sidebar has the same guide; **Reset demo** starts over. The
+[user guide](docs/USER_GUIDE.md) has more to try.
 
 Run it locally (Python 3.12):
 
@@ -200,7 +202,7 @@ Full list and roadmap: [docs/LIMITATIONS_AND_ROADMAP.md](docs/LIMITATIONS_AND_RO
 | [Security](docs/SECURITY.md) · [Privacy](docs/PRIVACY.md) | Threat model and safeguards; what is stored, sent and deleted |
 | [Service API and CLI](docs/SERVICE_API.md) · [Configuration](docs/CONFIGURATION.md) | Facade and command line; settings and policy parameters |
 | [Synthetic data](docs/SYNTHETIC_DATA.md) · [Testing](docs/TESTING.md) | How the fictional company was generated; test strategy |
-| [Deployment](docs/DEPLOYMENT.md) · [User guide](docs/USER_GUIDE.md) | Streamlit Community Cloud and spending limits; pages and personas |
+| [Deployment](docs/DEPLOYMENT.md) · [User guide](docs/USER_GUIDE.md) | Streamlit Community Cloud and spending limits; the five pages and who approves |
 | [Decision log](DECISION_LOG.md) · [Test results](TEST_RESULTS.md) | Every design decision with its reason; every test run |
 
 ## License

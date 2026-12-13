@@ -219,6 +219,10 @@ class Session:
         with self.connection() as conn:
             wf.reject(conn, doc_id, actor=actor, reason=reason, duplicate=duplicate)
 
+    def request_review(self, doc_id: str, *, actor: Actor, note: str) -> None:
+        with self.connection() as conn:
+            wf.request_review(conn, doc_id, actor=actor, note=note)
+
     def post(self, doc_id: str, *, actor: Actor) -> str:
         with self.connection() as conn:
             return wf.post(conn, Reference(conn), self.policy, doc_id, actor=actor)

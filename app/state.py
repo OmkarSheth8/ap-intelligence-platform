@@ -4,7 +4,7 @@
   knowledge index, the AI runtime (provider and embedder when a key is configured and live AI is enabled), the
   daily public spending guard and the requests-per-minute limiter. None of these holds visitor data.
 - Per visitor (``st.session_state``): the visitor's own workspace (a private ledger copy and upload folder, named
-  by a random ID that never appears in a URL), the selected persona and the usage counters. A browser refresh
+  by a random ID that never appears in a URL), the usage counters. A browser refresh
   starts a new session; the old workspace is removed by the idle sweep.
 """
 
@@ -29,6 +29,7 @@ from apfi.security.limits import RateLimiter, SessionUsage
 from apfi.security.spend import SpendGuard
 from apfi.services import Environment, Session, operator_opt_in, public_guard
 from apfi.ui_support import queries
+from apfi.workflow.lifecycle import APPROVE_PERMISSIONS, AUTHORITY
 
 log = logging.getLogger("apfi.app")
 _SWEEP_LOCK = threading.Lock()
@@ -152,7 +153,7 @@ def reset_session() -> None:
     s = session()
     s.reset()
     st.session_state["apfi_extraction_cache"] = s.session_cache
-    for key in ("apfi_usage", "apfi_ai_log", "chat", "selected_doc", "last_results"):
+    for key in ("apfi_usage", "apfi_ai_log", "chat", "selected_doc", "current_doc", "last_results"):
         st.session_state.pop(key, None)
 
 
@@ -183,19 +184,48 @@ def personas() -> list[dict]:
         return queries.personas(conn)
 
 
-def persona() -> dict:
-    all_ = personas()
-    role = st.session_state.get("persona_role", "ap_clerk")
-    return next((p for p in all_ if p["role"] == role), all_[0])
+# ------------------------------------------------------------------- the simulated people behind each action
+# There is no login: each action is taken by the simulated person whose role may take it, and the workflow
+# checks that role's permission, approval limit and segregation of duties again underneath (a refusal is shown).
+
+def person(role: str) -> dict:
+    return next(p for p in personas() if p["role"] == role)
 
 
-def actor() -> Actor:
-    p = persona()
+def actor_for(role: str) -> Actor:
+    p = person(role)
     return Actor(p["role"], p["name"])
 
 
-def can(permission: str) -> bool:
-    return permission in persona()["permissions"]
+def clerk() -> Actor:
+    """Uploads, processing, corrections, review requests and rejections are the AP Clerk's work."""
+    return actor_for("ap_clerk")
+
+
+def approver_for(doc: dict) -> dict | None:
+    """The first person, in the order of the approval matrix, with the authority and the limit for this invoice."""
+    required = doc.get("approver")
+    if not required:
+        return None
+    by_role = {p["role"]: p for p in personas()}
+    for role in AUTHORITY.get(required, (required,)):
+        p = by_role.get(role)
+        if p is None or APPROVE_PERMISSIONS.get(role, "approve") not in p["permissions"]:
+            continue
+        if p["limit"] is None or (doc.get("total") is not None and abs(doc["total"]) <= p["limit"]):
+            return p
+    return None
+
+
+def poster_for(approver_role: str | None) -> dict | None:
+    """Someone allowed to post, other than the approver where possible."""
+    allowed = [p for p in personas() if "post" in p["permissions"]]
+    others = [p for p in allowed if p["role"] != approver_role]
+    return (others or allowed or [None])[0]
+
+
+def holder_of(permission: str) -> dict | None:
+    return next((p for p in personas() if permission in p["permissions"]), None)
 
 
 def live_check(kind: str, n: int = 1, *, take_slot: bool = True) -> tuple[bool, str]:

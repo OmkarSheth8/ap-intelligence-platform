@@ -60,6 +60,50 @@ def session_documents(conn: sqlite3.Connection) -> list[dict]:
     return out
 
 
+def invoice_records(conn: sqlite3.Connection) -> list[dict]:
+    """Every invoice in the books, the session's own and the seeded history, newest first, each with the account
+    of its largest coded line (its expense category) and its active holds."""
+    coded = {r["doc_id"]: (r["account"], r["name"]) for r in conn.execute(
+        "SELECT l.doc_id, l.account, a.name FROM invoice_lines l JOIN accounts a USING (account) "
+        "WHERE l.line_no = (SELECT l2.line_no FROM invoice_lines l2 WHERE l2.doc_id = l.doc_id AND l2.account IS NOT "
+        "NULL ORDER BY ABS(l2.amount_cents) DESC, l2.line_no LIMIT 1)")}
+    session = {d["doc_id"]: d for d in session_documents(conn)}
+    holds: dict[str, set[str]] = {}
+    for r in conn.execute("SELECT doc_id, kind FROM holds WHERE status = 'active'"):
+        holds.setdefault(r["doc_id"], set()).add(r["kind"])
+    out = []
+    for r in conn.execute("SELECT i.doc_id, i.origin, i.doc_type, i.status, i.vendor_id, i.invoice_number, "
+                          "i.invoice_date, i.due_date, i.total_cents, i.received_at, "
+                          "COALESCE(v.legal_name, i.vendor_name_printed) AS vendor FROM invoices i "
+                          "LEFT JOIN vendors v USING (vendor_id)"):
+        base = session.get(r["doc_id"]) or {"failing": [], "review": [], "approver": None}
+        account, name = coded.get(r["doc_id"], (None, None))
+        out.append({"doc_id": r["doc_id"], "origin": r["origin"], "doc_type": r["doc_type"], "status": r["status"],
+                    "vendor": r["vendor"], "vendor_id": r["vendor_id"], "invoice_number": r["invoice_number"],
+                    "invoice_date": r["invoice_date"], "due_date": r["due_date"], "total": _cents(r["total_cents"]),
+                    "account": account, "account_name": name, "received_at": r["received_at"],
+                    "posting_hold": "posting" in holds.get(r["doc_id"], ()),
+                    "payment_hold": "payment" in holds.get(r["doc_id"], ()),
+                    "failing": base["failing"], "review": base["review"], "approver": base["approver"]})
+    out.sort(key=lambda d: (d["origin"] != "history", d["received_at"] or "", d["invoice_date"] or "", d["doc_id"]),
+             reverse=True)
+    return out
+
+
+def account_names(conn: sqlite3.Connection) -> dict[str, str]:
+    return {r["account"]: r["name"] for r in conn.execute("SELECT account, name FROM accounts")}
+
+
+def spend_by_account(conn: sqlite3.Connection, *, start: date, end: date, ap_account: str) -> list[dict]:
+    """What posted vendor invoices were charged to, by account, in a date range: the net debit of every line
+    except the payable itself (expense, inventory clearing, prepaid, asset)."""
+    return [{"account": r["account"], "name": r["name"], "amount": _cents(r["net"])} for r in conn.execute(
+        "SELECT l.account, a.name, SUM(l.debit_cents - l.credit_cents) AS net FROM journal_lines l "
+        "JOIN journal_entries e USING (je_id) JOIN accounts a USING (account) WHERE e.status = 'posted' AND "
+        "e.source IN ('ap_invoice', 'ap_credit') AND e.entry_date BETWEEN ? AND ? AND l.account <> ? "
+        "GROUP BY l.account HAVING net > 0 ORDER BY net DESC", (start.isoformat(), end.isoformat(), ap_account))]
+
+
 def document_detail(conn: sqlite3.Connection, doc_id: str) -> dict | None:
     inv = conn.execute("SELECT i.*, v.legal_name FROM invoices i LEFT JOIN vendors v USING (vendor_id) "
                        "WHERE doc_id = ?", (doc_id,)).fetchone()

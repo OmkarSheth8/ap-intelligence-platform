@@ -215,3 +215,18 @@ The snapshot is the development tree at its pre-release QA commit, with the rele
 | Secrets | `python tools/confidentiality_scan.py` | 0 findings |
 | Linux installability | `pip download -r requirements.txt --only-binary=:all: --python-version 3.12 --platform manylinux…` | every requirement has a Linux wheel for CPython 3.12 |
 | CI workflow | `.github/workflows/ci.yml` | not run until the repository is on GitHub |
+
+## 2026-12-13: five-page redesign (local, Windows 11, Python 3.12.4, Streamlit 1.67.0)
+
+Frontend simplification (DEC-054) on branch `redesign/simplified-ui`; checkpoint tag `pre-redesign-a6854a3`.
+
+| Check | Command | Result |
+|---|---|---|
+| Full test suite | `python -m pytest -q` | **660 passed, 0 failed, 0 skipped**. Against the 664 of the release snapshot: `tests/app/test_app_pages.py` 37 → 27 (tests of the eleven old pages and the persona selector replaced by five-page tests and end-to-end flow tests through the page buttons, checked in the ledger); `tests/integration/test_services.py` 15 → 21 (review requests, record views, spend by account); every other file unchanged |
+| Mutation check | `python tools/mutation_check.py` | **41 of 41 safeguards caught**; source files restored |
+| Real browser | `python tools/smoke_browser.py` against the app served locally (key masked) | **18 of 18 checks passed**, no JavaScript errors, no horizontal scrolling at 390 px |
+| Demo path, timed | the same run: Try Sample Invoices → Approve & Post → accounting records → problem invoice blocked | **12.3 s** for a scripted browser (18.2 s and 20.6 s in earlier runs). A machine's time, not a measurement of people: the two-minute and ten-second targets have not been tested with users |
+| Confidentiality, with the maintainer's private denylist | `python tools/confidentiality_scan.py --denylist <private> --require-denylist` | 262 publishable files, 0 findings |
+| Secrets | `python tools/confidentiality_scan.py` | 0 findings |
+
+No AI request was made: the app ran with the key masked, and development AI spend is unchanged at USD 0.070781.
