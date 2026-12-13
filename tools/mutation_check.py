@@ -189,6 +189,9 @@ MUTANTS = [
     m("M46", "an AI-recommended account outside the eligible accounts is discarded",
       [("src/apfi/classify/recommend.py", "    if account not in accounts:\n", "    if account == \"\":\n")],
       "tests/integration/test_new_vendors.py"),
+    m("M47", "switching live AI off in the secrets takes effect without a reboot",
+      [("app/state.py", "    return _ai_runtime(runtime_inputs())\n", "    return _ai_runtime(\"\")\n")],
+      "tests/app/test_runtime_follows_secrets.py"),
 ]
 
 

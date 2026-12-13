@@ -1,7 +1,8 @@
 """Per-process resources and per-visitor state.
 
 - Process-wide (``st.cache_resource``): the environment (settings, policy, recordings, seeded template), the
-  knowledge index, the AI runtime (provider and embedder when a key is configured and live AI is enabled), the
+  knowledge index, the AI runtime (provider and embedder when a key is configured and live AI is enabled; rebuilt
+  when the secrets that decide it change, see ``runtime_inputs``), the
   daily public spending guard and the requests-per-minute limiter. None of these holds visitor data.
 - Per visitor (``st.session_state``): the visitor's own workspace (a private ledger copied from the reference-only
   template, so it starts with no invoices, entries or balances, and an upload folder, named by a random ID that
@@ -12,6 +13,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import logging
 import os
 import threading
@@ -25,7 +27,7 @@ from apfi.assistant.index import KnowledgeIndex, load_index
 from apfi.assistant.service import Assistant
 from apfi.db import workspace as ws
 from apfi.providers.openai_responses import (
-    OpenAIEmbeddings, OpenAIResponsesProvider, credential_status, dotenv_path, make_client,
+    DOTENV_OVERRIDE_VAR, OpenAIEmbeddings, OpenAIResponsesProvider, credential_status, dotenv_path, make_client,
 )
 from apfi.security.limits import RateLimiter, SessionUsage
 from apfi.security.spend import GuardChain, SpendGuard
@@ -78,12 +80,43 @@ class AIRuntime:
         return self.blocked or self.why
 
 
+def runtime_inputs() -> str:
+    """A fingerprint of everything that decides whether live AI runs: the API key (hashed here, never kept), the
+    operator's opt-in, the stated provider-side limit, the development ledger and the local key file.
+
+    Streamlit updates the environment when the app's secrets change, without restarting the process. The runtime is
+    cached per fingerprint, so adding the key, switching live AI off (``APFI_LIVE_AI = "off"``) or replacing the key
+    takes effect at the next interaction instead of at the next reboot. With unchanged inputs the same runtime is
+    kept, so a provider that reported its spending limit stays blocked."""
+    loaded = environment().loaded
+    s = loaded.settings
+    digest = hashlib.sha256()
+    for name in (s.ai.api_key_env_var, s.public.opt_in_env_var, s.public.provider_limit_env_var,
+                 s.development.spend_ledger_env_var, DOTENV_OVERRIDE_VAR):
+        digest.update(f"{name}={os.environ.get(name, '')}\0".encode("utf-8"))
+    try:
+        digest.update(str(dotenv_path(loaded.root).stat().st_mtime_ns).encode("ascii"))
+    except OSError:
+        pass
+    return digest.hexdigest()
+
+
 @st.cache_resource(show_spinner=False)
+def _limiter() -> RateLimiter:
+    """The requests-per-minute limiter of this process (kept when the runtime is rebuilt)."""
+    return RateLimiter(environment().loaded.settings.public.max_ai_requests_per_minute)
+
+
 def ai_runtime() -> AIRuntime:
+    return _ai_runtime(runtime_inputs())
+
+
+@st.cache_resource(show_spinner=False, max_entries=2)
+def _ai_runtime(inputs: str) -> AIRuntime:
     loaded = environment().loaded
     s = loaded.settings
     guard = app_guard(loaded, os.environ)
-    limiter = RateLimiter(s.public.max_ai_requests_per_minute)
+    limiter = _limiter()
     if not s.public.live_ai_enabled:
         return AIRuntime(None, None, None, guard, limiter, "live AI is switched off in the configuration")
     status = credential_status(s.ai.api_key_env_var, dotenv_path(loaded.root))
@@ -102,9 +135,13 @@ def ai_runtime() -> AIRuntime:
                      f"live AI is available within the daily and per-session limits; {opt_note}")
 
 
-@st.cache_resource(show_spinner=False)
 def assistant() -> Assistant:
-    env, rt = environment(), ai_runtime()
+    return _assistant(runtime_inputs())
+
+
+@st.cache_resource(show_spinner=False, max_entries=2)
+def _assistant(inputs: str) -> Assistant:
+    env, rt = environment(), _ai_runtime(inputs)
     return Assistant(env.loaded, knowledge(), as_of=env.as_of, provider=rt.provider, embedder=rt.embedder,
                      guard=rt.guard)
 
