@@ -20,14 +20,17 @@ from apfi.accounting.journal import (
     reverse_entry,
 )
 from apfi.classify.coding import CodingPlan, code_document
+from apfi.classify.recommend import eligible_accounts
 from apfi.controls.catalog import ControlResult
-from apfi.controls.checks import Analysis, DocumentEvidence, analyze, required_approver, run_controls
+from apfi.controls.checks import (
+    UNVERIFIED_VENDOR, Analysis, DocumentEvidence, analyze, required_approver, run_controls,
+)
 from apfi.db.connection import transaction, utc_now
 from apfi.dates import posting_date
 from apfi.models.extraction import ExtractedDocument
 from apfi.money import from_cents, to_cents
 from apfi.policy import Policy
-from apfi.reference.lookups import Reference
+from apfi.reference.lookups import Reference, name_key
 from apfi.workflow.facts import build_facts
 
 CORRECTABLE = ("po_number", "contract_id", "department", "vendor_id", "account")
@@ -419,6 +422,78 @@ def apply_correction(conn: sqlite3.Connection, ref: Reference, policy: Policy, d
     return validate(conn, ref, policy, doc_id, trigger=f"correction of {field}", actor=actor)
 
 
+# ----------------------------------------------------------------------------------- a new vendor
+
+UNVERIFIED = UNVERIFIED_VENDOR
+#: The account on file for such a vendor: none yet (a placeholder, never a payable account).
+NO_ACCOUNT_ON_FILE = "----"
+
+
+def register_vendor(conn: sqlite3.Connection, ref: Reference, policy: Policy, doc_id: str, *, legal_name: str,
+                    account: str, department: str, terms_days: int, reason: str, requested_by: Actor,
+                    approved_by: Actor) -> tuple[str, list[str]]:
+    """Register the unknown vendor of an invoice for this session (POL-VND 2, simplified), then validate again
+    every invoice of the session that printed the same vendor name. Returns the vendor id and those documents.
+
+    Requested by someone who processes invoices and approved by another person with approval authority. The
+    vendor is marked unverified and has no bank account on file, so its invoices can be approved and posted but
+    are not paid until Treasury verifies the bank details with the vendor (CTL-05). Nothing printed on the invoice
+    is taken as verified."""
+    _require(conn, requested_by, "process")
+    _require(conn, approved_by, "approve")
+    if (requested_by.role, requested_by.name) == (approved_by.role, approved_by.name):
+        raise WorkflowError("the person who requests a new vendor cannot also approve it")
+    if not reason.strip():
+        raise WorkflowError("a new vendor needs a reason")
+    inv = _invoice(conn, doc_id)
+    if inv["status"] not in ("exception", "pending_approval") or inv["vendor_id"] is not None:
+        raise WorkflowError(f"{doc_id} has no unidentified vendor to register")
+    a = evaluate(conn, ref, policy, doc_id).analysis
+    if a.vendor_match.status != "not_found":
+        raise WorkflowError("only a vendor that matches nothing in the vendor master is registered; an ambiguous "
+                            "match is confirmed among its candidates instead")
+    name = " ".join(legal_name.split())
+    if not 2 <= len(name) <= 120:
+        raise WorkflowError("the vendor's legal name must be 2 to 120 characters")
+    if name_key(name) != name_key(a.facts.vendor_name):
+        raise WorkflowError("the legal name must be the vendor name printed on the invoice")
+    if ref.resolve_vendor(name).status != "not_found":
+        raise WorkflowError(f"{name!r} already matches a vendor in the master")
+    if account not in eligible_accounts(ref, policy):
+        raise WorkflowError(f"{account} is not an account a vendor can default to (an operating expense, fixed "
+                            "asset, prepaid or freight account)")
+    if department not in ref.departments():
+        raise WorkflowError(f"{department} is not a department")
+    if not 0 <= int(terms_days) <= 120:
+        raise WorkflowError("payment terms must be 0 to 120 days")
+    f = a.facts
+    with transaction(conn):
+        n = conn.execute("SELECT COUNT(*) FROM vendors WHERE vendor_id LIKE 'V-S-%'").fetchone()[0] + 1
+        vendor_id = f"V-S-{n:03d}"
+        conn.execute("INSERT INTO vendors (vendor_id, legal_name, aliases, tax_id, status, category, default_account, "
+                     "default_department, terms_days, terms_text, po_required, remit_lines, bank_last4, email, risk, "
+                     "is_1099, taxable_goods, collects_tax, tax_exempt_purchase, invoice_prefix) "
+                     "VALUES (?, ?, '', ?, 'active', 'Registered in this session', ?, ?, ?, ?, 0, ?, ?, '', ?, 0, 0, "
+                     "0, 0, '')",
+                     (vendor_id, name, (f.vendor_tax_id or "").strip(), account, department, int(terms_days),
+                      f"Net {int(terms_days)}", " | ".join(f.remit_lines), NO_ACCOUNT_ON_FILE, UNVERIFIED))
+        for actor, step in ((requested_by, "requested"), (approved_by, "approved")):
+            conn.execute("INSERT INTO vendor_changes (vendor_id, field, old_value, new_value, reason, actor_role, "
+                         "actor_name, created_at) VALUES (?, 'registered', NULL, ?, ?, ?, ?, ?)",
+                         (vendor_id, f"{step}: {name}", f"{reason} (from {doc_id})"[:500], actor.role, actor.name,
+                          utc_now()))
+        audit(conn, approved_by, "register_vendor", "vendor", vendor_id,
+              {"legal_name": name, "doc_id": doc_id, "account": account, "department": department,
+               "requested_by": requested_by.name, "reason": reason})
+    key = name_key(name)
+    same = [r["doc_id"] for r in conn.execute("SELECT doc_id, vendor_name_printed, status FROM invoices WHERE "
+                                              "vendor_id IS NULL ORDER BY doc_id")
+            if name_key(r["vendor_name_printed"]) == key and r["status"] in VALIDATABLE]
+    for other in same:
+        validate(conn, ref, policy, other, trigger=f"vendor {vendor_id} registered", actor=approved_by)
+    return vendor_id, same
+
+
 # ----------------------------------------------------------------------------------- approval and rejection
 
 
@@ -547,6 +622,10 @@ def release_payment_hold(conn: sqlite3.Connection, doc_id: str, *, actor: Actor,
     if hold is None:
         raise WorkflowError("there is no active bank-detail payment hold on this invoice")
     inv = _invoice(conn, doc_id)
+    on_file = conn.execute("SELECT bank_last4 FROM vendors WHERE vendor_id = ?", (inv["vendor_id"],)).fetchone()
+    if not verified and on_file is not None and on_file[0] == NO_ACCOUNT_ON_FILE:
+        raise WorkflowError("this vendor has no bank account on file: it is paid only after Treasury verifies its "
+                            "bank details with the vendor")
     if verified and (not new_bank_last4 or not new_bank_last4.isdigit() or len(new_bank_last4) != 4):
         raise WorkflowError("a verified change records the new account's last four digits")
     with transaction(conn):
@@ -556,6 +635,12 @@ def release_payment_hold(conn: sqlite3.Connection, doc_id: str, *, actor: Actor,
                          "actor_name, created_at) VALUES (?, 'bank_last4', ?, ?, ?, ?, ?, ?)",
                          (inv["vendor_id"], old, new_bank_last4, reason[:500], actor.role, actor.name, utc_now()))
             conn.execute("UPDATE vendors SET bank_last4 = ? WHERE vendor_id = ?", (new_bank_last4, inv["vendor_id"]))
+            if conn.execute("SELECT risk FROM vendors WHERE vendor_id = ?", (inv["vendor_id"],)).fetchone()[0] \
+                    == UNVERIFIED:      # a vendor registered in the session is verified with its bank details
+                conn.execute("INSERT INTO vendor_changes (vendor_id, field, old_value, new_value, reason, actor_role, "
+                             "actor_name, created_at) VALUES (?, 'risk', ?, 'verified', ?, ?, ?, ?)",
+                             (inv["vendor_id"], UNVERIFIED, reason[:500], actor.role, actor.name, utc_now()))
+                conn.execute("UPDATE vendors SET risk = 'verified' WHERE vendor_id = ?", (inv["vendor_id"],))
         outcome = "verified" if verified else "not verified; payment only to the account on file"
         conn.execute("UPDATE holds SET status = 'released', released_at = ?, released_by_role = ?, released_by_name = ?, "
                      "release_reason = ? WHERE hold_id = ?",

@@ -155,6 +155,12 @@ class ContractRecord:
         return self.not_to_exceed - self.consumed
 
 
+# Only what was submitted *before* the document being checked: when two submissions of one invoice are
+# validated again (a correction, a vendor registered later), the original never becomes the duplicate of its
+# own copy. Submission order is insertion order (history is seeded first, then each document as received).
+_BEFORE = "AND rowid < COALESCE((SELECT rowid FROM invoices WHERE doc_id = ?), 9223372036854775807)"
+
+
 @dataclass(frozen=True)
 class PriorInvoice:
     doc_id: str
@@ -335,7 +341,24 @@ class Reference:
                              from_cents(r["total_cents"]) if r["total_cents"] is not None else None, r["sha256"])
                 for r in self.conn.execute(
                     f"SELECT * FROM invoices WHERE vendor_id = ? AND status NOT IN ({placeholders}) "
-                    f"AND doc_id IS NOT ? ORDER BY doc_id", (vendor_id, *NOT_SUBMITTED_STATUSES, exclude_doc))]
+                    f"AND doc_id IS NOT ? {_BEFORE} ORDER BY doc_id",
+                    (vendor_id, *NOT_SUBMITTED_STATUSES, exclude_doc, exclude_doc))]
+
+    def unidentified_invoices(self, printed_name: str | None, *, exclude_doc: str | None = None) -> list[PriorInvoice]:
+        """Submitted invoices whose vendor is not identified yet and whose printed vendor name is the same."""
+        key = name_key(printed_name)
+        if not key:
+            return []
+        placeholders = ",".join("?" * len(NOT_SUBMITTED_STATUSES))
+        return [PriorInvoice(r["doc_id"], r["origin"], r["doc_type"], r["status"], r["invoice_number"],
+                             r["normalized_number"], r["core_number"],
+                             date.fromisoformat(r["invoice_date"]) if r["invoice_date"] else None,
+                             from_cents(r["total_cents"]) if r["total_cents"] is not None else None, r["sha256"])
+                for r in self.conn.execute(
+                    f"SELECT * FROM invoices WHERE vendor_id IS NULL AND status NOT IN ({placeholders}) "
+                    f"AND doc_id IS NOT ? {_BEFORE} ORDER BY doc_id",
+                    (*NOT_SUBMITTED_STATUSES, exclude_doc, exclude_doc))
+                if name_key(r["vendor_name_printed"]) == key]
 
     def same_file(self, sha256: str | None, *, exclude_doc: str | None = None) -> list[str]:
         if not sha256:
@@ -343,7 +366,7 @@ class Reference:
         placeholders = ",".join("?" * len(NOT_SUBMITTED_STATUSES))
         return [r[0] for r in self.conn.execute(
             f"SELECT doc_id FROM invoices WHERE sha256 = ? AND status NOT IN ({placeholders}) AND doc_id IS NOT ? "
-            f"ORDER BY doc_id", (sha256, *NOT_SUBMITTED_STATUSES, exclude_doc))]
+            f"{_BEFORE} ORDER BY doc_id", (sha256, *NOT_SUBMITTED_STATUSES, exclude_doc, exclude_doc))]
 
     def invoice_by_number(self, vendor_id: str, normalized_number: str) -> list[sqlite3.Row]:
         return self.conn.execute("SELECT * FROM invoices WHERE vendor_id = ? AND normalized_number = ? "

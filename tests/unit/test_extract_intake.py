@@ -6,6 +6,7 @@ import pymupdf
 import pytest
 
 from apfi.extract.intake import IntakeError, IntakeLimits, intake_batch, intake_bytes, intake_file
+from apfi.extract.pdf import active_content
 from apfi.extract.signals import scan_signals
 from helpers.extract import INVOICE_LINES, make_pdf, standard_invoice
 
@@ -129,6 +130,43 @@ def test_a_pdf_with_active_content_is_refused_before_its_text_is_read(edit, what
     assert (doc.status, doc.ok) == ("active_content", False)
     assert what in doc.detail
     assert doc.pages == [] and doc.pdf_bytes is None                        # nothing read, nothing to send
+
+
+def _c2pa(pdf, *, name: str = "Content Credentials", relationship: str = "/C2PA_Manifest",
+          subtype: str = "/application#2Fc2pa") -> None:
+    """Attach a file the way a C2PA generator declares its Content Credentials manifest."""
+    pdf.embfile_add(name, b"\x00jumbf c2pa manifest bytes", filename=name, ufilename=name, desc=name)
+    for xref in range(1, pdf.xref_length()):
+        source = pdf.xref_object(xref, compressed=True).replace(" ", "")
+        if "/Type/Filespec" in source or "/EF<<" in source:
+            pdf.xref_set_key(xref, "AFRelationship", relationship)
+            spec = xref
+        elif "/Type/EmbeddedFile" in source:
+            pdf.xref_set_key(xref, "Subtype", subtype)
+    pdf.xref_set_key(pdf.pdf_catalog(), "AF", f"[{spec} 0 R]")
+
+
+def test_a_content_credentials_manifest_is_removed_unopened_and_the_document_is_read():
+    doc = intake_bytes("generated.pdf", _pdf_bytes(_c2pa), LIMITS)
+    assert doc.status == "ok" and doc.pages and doc.text_layer == "usable"
+    assert doc.content_warnings == []                       # it neither lowers confidence nor holds the document
+    assert doc.processing_notes and "provenance manifest was removed" in doc.processing_notes[0]
+    with pymupdf.open(stream=doc.pdf_bytes, filetype="pdf") as sent:     # what is sent carries no attachment
+        assert sent.embfile_count() == 0 and active_content(sent) == []
+        assert b"jumbf" not in doc.pdf_bytes
+
+
+@pytest.mark.parametrize("edit", [
+    lambda pdf: _c2pa(pdf, relationship="/Data"),                       # named like one, declared as data
+    lambda pdf: _c2pa(pdf, subtype="/application#2Fpdf"),               # a C2PA relationship on another file type
+    lambda pdf: (_c2pa(pdf), pdf.embfile_add("invoice.xml", b"<x/>")),  # a manifest and another attachment
+    lambda pdf: (_c2pa(pdf), pdf.xref_set_key(pdf.pdf_catalog(), "OpenAction",
+                                              "<</S/JavaScript/JS(app.alert(1))>>")),     # a manifest and JavaScript
+])
+def test_anything_beyond_a_lone_provenance_manifest_is_still_refused(edit):
+    doc = intake_bytes("attached.pdf", _pdf_bytes(edit), LIMITS)
+    assert (doc.status, doc.ok) == ("active_content", False)
+    assert doc.pages == [] and doc.pdf_bytes is None
 
 
 def test_printed_words_that_name_active_content_are_not_active_content(tmp_path):

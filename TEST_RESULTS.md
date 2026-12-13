@@ -260,3 +260,21 @@ DEC-056 on branch `redesign/simplified-ui`; checkpoint tag `pre-four-pages-04f91
 | Confidentiality, with the maintainer's private denylist | `python tools/confidentiality_scan.py --denylist <private> --require-denylist` | 262 publishable files, 0 findings |
 
 No AI request was made; development AI spend is unchanged at USD 0.070781.
+
+## 2026-12-13: live extraction of newly uploaded invoices (local, Windows 11, Python 3.12.4, Streamlit 1.67.0)
+
+DEC-057 on branch `redesign/simplified-ui`.
+
+| Check | Command | Result |
+|---|---|---|
+| Full test suite | `python -m pytest -q` | **730 passed, 0 failed, 0 skipped** (673 before: C2PA intake 5, new vendors and recommendation 30, absent references 8, live-AI reasons 10, development guard chaining 1, assistant routing 2, unavailable-AI and document-problem pages 1) |
+| Mutation check | `python tools/mutation_check.py` | **46 of 46 safeguards caught** (5 new: M42–M46); source files restored |
+| Confidentiality, with the maintainer's private denylist | `python tools/confidentiality_scan.py --denylist <private> --require-denylist` | 266 publishable files, 0 findings |
+| **Live**, service level | three previously unseen PDFs (a service invoice, an equipment invoice, a copy of the first), live AI, run cap USD 0.10 chained with the development budget | all three `extracted` (`fresh_ai`) with the printed vendor, number, dates, lines and totals; USD 0.003475 |
+| **Live**, real browser | the same three PDFs uploaded through Upload Invoices on the local server (live AI on, key read by path) | read by AI; the arithmetic mismatch on the equipment invoice (subtotal 1,450.00, total 1,650.00) and its unknown PO reported as such; the copy flagged as a possible duplicate; the AI recommended 6310 Audit & Accounting Fees / FIN for the new vendor; after registration the first invoice was approved and posted (JE 6310 Dr 3,000.00 / 2000 Cr 3,000.00), held for payment until Treasury verified the bank details, then paid; the copy was rejected as a duplicate; Dashboard, Invoice Records and Accounting & Reports showed the entries, balanced and reconciled; the assistant named the remaining exception and its failing checks |
+
+The first live browser run exposed two defects, fixed before the final run: the model returned an account as
+"6310 Audit" (now read by its leading code, which must still be one of the listed accounts), and a question about
+invoices needing attention was answered about the open invoice only. Development AI spend for this work: USD
+0.026211 (all live runs together, including the ones that exposed those defects); lifetime development spend
+USD 0.096992 of 3.00.

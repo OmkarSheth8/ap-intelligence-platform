@@ -152,6 +152,17 @@ def _value(pv: PrintedValue | None) -> str | None:
     return pv.value.strip()
 
 
+#: A reference field printed as absent ("Purchase order: Not applicable") is no reference at all, not a reference
+#: whose value is those words. Compared without case, spacing or punctuation.
+_ABSENT = {"na", "none", "notapplicable", "notavailable", "notprovided", "notrequired", "nil", "null", "nopo",
+           "tbd", "pending", "unknown"}
+
+
+def printed_as_absent(text: str) -> bool:
+    key = "".join(ch for ch in text.lower() if ch.isalnum())
+    return not key or key in _ABSENT
+
+
 def _unique(values: list[str]) -> list[str]:
     """The same reference printed twice (or reported in two places) counts once, compared without spacing."""
     seen, out = set(), []
@@ -200,13 +211,13 @@ def build_facts(doc: ExtractedDocument) -> InvoiceFacts:
     refs = {kind: [] for kind in ReferenceKind}
     for ref in customer.references:
         text = _value(ref.value)
-        if text:
+        if text and not printed_as_absent(text):
             refs[ref.kind].append(text)
     original_refs = list(refs[ReferenceKind.ORIGINAL_INVOICE])
     if doc.credit:
         original_refs += [v for v in (_value(pv) for pv in doc.credit.original_invoice_numbers) if v]
         po_ref = _value(doc.credit.original_po_reference)
-        if po_ref:
+        if po_ref and not printed_as_absent(po_ref):
             refs[ReferenceKind.PURCHASE_ORDER].append(po_ref)
 
     lines = []

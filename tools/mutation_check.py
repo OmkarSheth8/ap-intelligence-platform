@@ -174,6 +174,21 @@ MUTANTS = [
     m("M41", "a record named by its exact identifier is retrieved first",
       [("src/apfi/assistant/index.py", "        named = self._named(query, eligible)\n", "        named = []\n")],
       "tests/unit/test_assistant_retrieval.py"),
+    m("M42", "a vendor registered in the session is never reported as verified",
+      [("src/apfi/controls/checks.py", "    if v.risk == UNVERIFIED_VENDOR:\n        return result(\"CTL-04\"",
+        "    if False:\n        return result(\"CTL-04\"")], "tests/integration/test_new_vendors.py"),
+    m("M43", "a vendor with no bank account on file is paid only after Treasury verifies its bank details",
+      [("src/apfi/workflow/lifecycle.py", "    if not verified and on_file is not None and on_file[0] == NO_ACCOUNT_ON_FILE:",
+        "    if False:")], "tests/integration/test_new_vendors.py"),
+    m("M44", "a new vendor is approved by someone with approval authority",
+      [("src/apfi/workflow/lifecycle.py", "    _require(conn, approved_by, \"approve\")\n", "")],
+      "tests/integration/test_new_vendors.py"),
+    m("M45", "only an earlier submission makes a document a duplicate",
+      [("src/apfi/reference/lookups.py", "_BEFORE = \"AND rowid < COALESCE(", "_BEFORE = \"AND rowid <> COALESCE(")],
+      "tests/integration/test_new_vendors.py"),
+    m("M46", "an AI-recommended account outside the eligible accounts is discarded",
+      [("src/apfi/classify/recommend.py", "    if account not in accounts:\n", "    if account == \"\":\n")],
+      "tests/integration/test_new_vendors.py"),
 ]
 
 

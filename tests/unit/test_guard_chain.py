@@ -46,3 +46,17 @@ def test_an_unknown_cost_settles_at_the_worst_case_in_every_guard(tmp_path):
 def test_an_empty_chain_is_refused():
     with pytest.raises(ValueError):
         GuardChain()
+
+
+def test_a_local_run_naming_the_development_ledger_also_counts_against_the_lifetime_budget(settings, tmp_path):
+    from apfi.services import app_guard
+    public = app_guard(settings, {}, base=tmp_path / "public")
+    assert isinstance(public, SpendGuard) and public.period_kind == "daily"
+    dev = tmp_path / "dev_spend.db"
+    chained = app_guard(settings, {settings.settings.development.spend_ledger_env_var: str(dev)},
+                        base=tmp_path / "public")
+    assert isinstance(chained, GuardChain)
+    lifetime = SpendGuard(dev, settings.settings.development.lifetime_budget_usd)
+    reservation = chained.reserve(Decimal("0.01"), "test")
+    chained.settle(reservation, Decimal("0.004"))
+    assert lifetime.status().settled == Decimal("0.004")

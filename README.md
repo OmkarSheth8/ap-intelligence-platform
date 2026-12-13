@@ -134,8 +134,8 @@ policy-reconciled readings are shown separately.**
 | Adversarial fixtures (injection, hidden text, encrypted, macro, image-only, foreign currency, …) | 11/11 expected behaviour; none reached approval | offline replay |
 | Retrieval, 26-question holdout set (MRR@10) | hybrid 0.891, vector 0.869, lexical 0.745 | live query embeddings |
 | Assistant, 24 questions incl. 8 refusals (prompt assistant_v2) | behaviour 24/24, required facts 14/14, expected source cited 14/14 | live, USD 0.0037 |
-| Automated tests | 673 passing, network-free | mocks and replay |
-| Mutation check (deliberate breaks of accounting, security and AI safeguards) | 41/41 caught | |
+| Automated tests | 730 passing, network-free | mocks and replay |
+| Mutation check (deliberate breaks of accounting, security and AI safeguards) | 46/46 caught | |
 | Total AI spend for development and evaluation | USD 0.07 | |
 
 Every difference is explained in [docs/EVALUATION.md](docs/EVALUATION.md). The full test log is in

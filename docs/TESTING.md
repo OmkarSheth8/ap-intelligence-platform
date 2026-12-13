@@ -1,8 +1,8 @@
 # Testing
 
 ```bash
-python -m pytest                          # 673 tests, a few minutes, network-free
-python tools/mutation_check.py            # 41 safeguards, each disabled in turn, must be caught
+python -m pytest                          # 730 tests, a few minutes, network-free
+python tools/mutation_check.py            # 46 safeguards, each disabled in turn, must be caught
 python tools/verify_public_safety.py      # public caps under concurrency, restart, lost storage, exhaustion; sends nothing
 python tools/confidentiality_scan.py      # publishable files (add --history for every commit)
 python tools/evaluate.py                  # measured evaluation (see EVALUATION.md)

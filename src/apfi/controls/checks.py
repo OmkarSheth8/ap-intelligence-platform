@@ -18,6 +18,7 @@ from decimal import Decimal
 from apfi.controls.catalog import ControlResult, result
 from apfi.controls.duplicates import DuplicateFinding, check_duplicates
 from apfi.dates import PostingDate, posting_date
+from apfi.extract.signals import looks_like_instruction
 from apfi.money import quantize_cents
 from apfi.policy import Policy
 from apfi.reference.lookups import (
@@ -32,6 +33,10 @@ GOODS = ("product", "equipment")
 FREIGHT = ("freight", "delivery")
 DEDUCTIONS = ("discount", "credit", "return")
 BILL_TYPES = ("invoice", "credit_note")
+
+#: How a vendor registered from its own invoice during a session is marked until Treasury verifies its bank
+#: details (apfi.workflow.lifecycle.register_vendor).
+UNVERIFIED_VENDOR = "unverified"
 
 
 def money(value: Decimal | None) -> str:
@@ -428,6 +433,13 @@ def _ctl04(a: Analysis) -> ControlResult:
         return result("CTL-04", "review", f"{v.legal_name} ({v.vendor_id}) {a.vendor_basis}, but "
                       + "; ".join(m.conflicts) + ".", resolution="Confirm the vendor's identity before approval.",
                       evidence={"expected": v.tax_id, "actual": a.facts.vendor_tax_id, "source": "vendor master"})
+    if v.risk == UNVERIFIED_VENDOR:
+        return result("CTL-04", "review", f"{v.legal_name} ({v.vendor_id}) was registered in this session from its "
+                      "own invoice and approved for processing; it has not been verified independently.",
+                      resolution="The approver confirms the vendor is legitimate; payment waits for Treasury to "
+                                 "verify the bank details with the vendor (CTL-05).",
+                      evidence={"expected": "an onboarded vendor", "actual": f"{v.vendor_id}, registered in session",
+                                "source": "session registration"})
     return result("CTL-04", "pass", f"{v.legal_name} ({v.vendor_id}), {a.vendor_basis}; status active.",
                   evidence={"expected": "an active vendor", "actual": v.vendor_id, "source": "vendor master"})
 
@@ -440,6 +452,19 @@ def _ctl05(a: Analysis) -> ControlResult:
         return result("CTL-05", "not_applicable", "Payment details are compared once the vendor is identified "
                       "(CTL-04).")
     v, f = a.vendor, a.facts
+    if v.risk == UNVERIFIED_VENDOR:
+        if a.payment_verified:
+            return result("CTL-05", "pass", f"Treasury verified the bank details of {v.legal_name}: "
+                          f"{a.payment_verified}.", evidence={"expected": "verified bank details",
+                                                              "actual": a.payment_verified, "source": "payment holds"})
+        return result("CTL-05", "fail", f"{v.legal_name} was registered in this session and has no verified bank "
+                      "account on file. The invoice may be approved and posted, but it is not paid until Treasury "
+                      "verifies the bank details with the vendor.",
+                      resolution="Treasury confirms the bank details through an independently sourced contact "
+                                 "(never one printed on the invoice), records the account's last four digits, and "
+                                 "releases the payment hold (POL-VND 4).",
+                      evidence={"expected": "a verified bank account on file", "actual": "none on file",
+                                "source": "session registration"})
     findings = []
     requests = list(f.payment_change_texts) + [t for t in a.evidence.signal_texts("payment_change")
                                                if t not in f.payment_change_texts]
@@ -475,6 +500,10 @@ def _ctl05(a: Analysis) -> ControlResult:
 
 def _ctl06(a: Analysis) -> ControlResult:
     d = a.duplicate
+    if d is not None and d.outcome == "possible" and a.vendor is None:
+        return result("CTL-06", "review", d.explanation, evidence=d.evidence,
+                      resolution="Compare the two documents; once the vendor is identified the invoice is checked "
+                                 "again and an exact repeat is rejected as a duplicate (POL-AP 8.2).")
     if d is None or d.outcome == "not_checked":
         if a.vendor is None:
             return result("CTL-06", "not_applicable", "Duplicates are checked once the vendor is identified (CTL-04).")
@@ -846,10 +875,18 @@ def _ctl17(a: Analysis, policy: Policy) -> ControlResult:
                         f"{hidden[0].get('text', '')[:100]!r}")
     for warning in ev.intake.get("content_warnings") or []:
         blocking.append(warning)
-    instructions = list(f.embedded_instructions) + [t for t in ev.signal_texts("embedded_instruction")
-                                                    if t not in f.embedded_instructions]
+    # As in the confidence rules (CTL-03), the model's word alone does not make text an injection attempt: it is
+    # one when the deterministic scanner finds it or the text matches a known pattern. Anything else the model
+    # reported is quoted for the approver, and never followed either way.
+    scanned = ev.signal_texts("embedded_instruction")
+    instructions = [t for t in f.embedded_instructions if looks_like_instruction(t) or t in scanned] \
+        + [t for t in scanned if t not in f.embedded_instructions]
+    model_only = [t for t in f.embedded_instructions if t not in instructions]
     if instructions:
         blocking.append(f"text addressed to an AI or the AP process (never followed): {instructions[0][:140]!r}")
+    if model_only:
+        review.append(f"text the AI reported as an instruction, which matches no known injection pattern (never "
+                      f"followed): {model_only[0][:140]!r}")
     if ev.signal_texts("urgency"):
         review.append(f"pressure for urgent payment: {ev.signal_texts('urgency')[0][:120]!r}")
     if f.payment_change_texts or ev.signal_texts("payment_change"):

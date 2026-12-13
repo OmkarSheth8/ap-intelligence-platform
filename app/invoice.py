@@ -8,16 +8,18 @@ of duties and holds again underneath, and a refusal is shown as it is. Nothing h
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 
 import streamlit as st
 
 from app import nav, plain, state, ui
 from apfi.accounting.journal import Actor
+from apfi.classify.recommend import eligible_accounts
 from apfi.reference.lookups import Reference
 from apfi.ui_support import format as fmt
 from apfi.ui_support import queries
-from apfi.workflow.lifecycle import CORRECTABLE, REVIEWABLE, WorkflowError
+from apfi.workflow.lifecycle import CORRECTABLE, NO_ACCOUNT_ON_FILE, REVIEWABLE, WorkflowError
 
 SOURCES = {"recorded": "Read by AI: a recorded extraction, replayed at no cost",
            "fresh_ai": "Read by AI just now (live)", "session_cache": "Read earlier in this session"}
@@ -144,7 +146,8 @@ def extracted(detail: dict) -> None:
     source = (detail["extraction"] or {}).get("source")
     if source:
         st.caption(SOURCES.get(source, source) + ". Values are checked against the document's own text and "
-                   "arithmetic; accounting codes come from fixed rules, never from the AI.")
+                   "arithmetic; accounting codes come from fixed rules or a person's confirmed choice, never "
+                   "directly from the AI.")
 
 
 # ------------------------------------------------------------------------------------------- validation
@@ -369,7 +372,13 @@ def _reject(doc: dict) -> None:
 def _verify_bank(doc: dict) -> None:
     doc_id = doc["doc_id"]
     treasury = state.holder_of("release_payment_hold")
-    st.caption(ui.md(f"A request to pay a new bank account. {_who(treasury)} confirms it with the vendor through "
+    with state.session().reader() as conn:
+        vendor = queries.vendor_detail(conn, doc["vendor_id"])["vendor"] if doc["vendor_id"] else {}
+    new_vendor = vendor.get("bank_last4") == NO_ACCOUNT_ON_FILE
+    st.caption(ui.md(f"A vendor registered in this session, with no bank account on file. {_who(treasury)} confirms "
+                     "its bank details with the vendor through an independently sourced contact (never one printed "
+                     "on the invoice); until then the invoice is not paid." if new_vendor else
+                     f"A request to pay a new bank account. {_who(treasury)} confirms it with the vendor through "
                      "the contact details already on file; until then the invoice is not paid."))
     reason = st.text_input("How it was checked", key=f"ver_reason_{doc_id}",
                            placeholder="e.g. confirmed by phone at the number on file")
@@ -381,9 +390,94 @@ def _verify_bank(doc: dict) -> None:
                                                               new_bank_last4=last4 or None),
                 "Bank details confirmed; payment released", ":material/verified_user:"):
             st.rerun()
-    if c2.button("Not confirmed: pay the account on file", key=f"ver_no_{doc_id}"):
+    if not new_vendor and c2.button("Not confirmed: pay the account on file", key=f"ver_no_{doc_id}"):
         if _act(lambda: state.session().release_payment_hold(doc_id, actor=actor, verified=False, reason=reason),
                 "Released to the account on file", ":material/gpp_bad:"):
+            st.rerun()
+
+
+def _new_vendor(doc: dict, detail: dict) -> bool:
+    """An invoice whose printed vendor matches nothing in the vendor records, and can be registered now."""
+    return (doc["status"] in ("exception", "pending_approval") and not doc["vendor_id"]
+            and "CTL-04" in doc["failing"] and bool(detail["invoice"]["vendor_name_printed"]))
+
+
+def _default_terms(inv: dict) -> int:
+    if inv["invoice_date"] and inv["due_date"]:
+        days = (date.fromisoformat(inv["due_date"]) - date.fromisoformat(inv["invoice_date"])).days
+        if 0 <= days <= 120:
+            return days
+    return 30
+
+
+def _recommend(doc_id: str, key: str, accounts: list[str], departments: list[str]) -> None:
+    rt = state.ai_runtime()
+    live, why = state.live_check("ai_explanations")
+    with st.spinner("Recommending an account…" if live else "Looking for a suggestion…"):
+        rec = state.session().recommend_account(doc_id, provider=rt.provider, guard=rt.guard, live=live)
+    if live:
+        state.usage().record("ai_explanations")
+    state.log_ai("account recommendation", rec)
+    st.session_state[key] = (rec, why)
+    if rec.account in accounts:                     # pre-fill the choices; the person still decides
+        st.session_state[f"reg_account_{doc_id}"] = rec.account
+    if rec.department in departments:
+        st.session_state[f"reg_dept_{doc_id}"] = rec.department
+
+
+def _register(doc: dict, detail: dict) -> None:
+    doc_id, inv = doc["doc_id"], detail["invoice"]
+    printed = inv["vendor_name_printed"]
+    s = state.session()
+    with s.reader() as conn:
+        ref = Reference(conn)
+        names = eligible_accounts(ref, s.policy)
+        departments = sorted(ref.departments())
+    accounts = list(names)
+    key = f"reg_rec_{doc_id}"
+    live_ai = state.ai_runtime().live
+    if st.button("Recommend GL account with AI" if live_ai else "Suggest a GL account (no AI)",
+                 key=f"reg_ai_{doc_id}", icon=":material/smart_toy:" if live_ai else ":material/article:",
+                 type="tertiary"):
+        _recommend(doc_id, key, accounts, departments)
+    if key in st.session_state:
+        rec, why = st.session_state[key]
+        if rec.source == "ai":
+            st.caption(ui.md(f":material/bolt: **AI recommendation** ({rec.confidence} confidence): {rec.account} "
+                             f"{rec.account_name}" + (f", department {rec.department}" if rec.department else "")
+                             + f". {rec.rationale} A recommendation only: check it against the invoice."))
+        elif rec.source == "keyword":
+            st.caption(ui.md(f":material/article: **Keyword suggestion** (no AI): {rec.account} {rec.account_name}. "
+                             f"{rec.rationale}" + ("" if why == "live" else f" Live AI: {state.plain_reason(why)}")))
+        else:
+            st.caption(ui.md(f":material/info: {rec.rationale}"
+                             + ("" if why == "live" else f" Live AI: {state.plain_reason(why)}")))
+        for note in rec.notes:
+            st.caption(ui.md(f"• {note}."))
+    name = st.text_input("Legal name (as printed on the invoice)", value=printed, key=f"reg_name_{doc_id}")
+    account = st.selectbox("Default GL account", accounts, index=None, key=f"reg_account_{doc_id}",
+                           format_func=lambda a: f"{a} {names[a]}", placeholder="Choose an account")
+    c1, c2 = st.columns(2)
+    department = c1.selectbox("Department", departments, index=None, key=f"reg_dept_{doc_id}",
+                              placeholder="Choose a department")
+    terms = c2.number_input("Payment terms (days)", min_value=0, max_value=120, step=1,
+                            value=_default_terms(inv), key=f"reg_terms_{doc_id}")
+    reason = st.text_input("Reason", key=f"reg_reason_{doc_id}",
+                           placeholder="e.g. new advisory firm engaged by Finance")
+    approver = next((p for p in state.personas() if p["role"] == "controller"), None) or state.holder_of("approve")
+    clerk = state.clerk()
+    st.caption(ui.md(f"Requested by {ui.role_label(clerk.role)} ({clerk.name}), approved by {_who(approver)}: a "
+                     "simulated sign-off. The vendor is registered for this session only and marked **not "
+                     "independently verified**, with no bank account on file: its invoices can be approved and "
+                     "posted, but are not paid until Treasury verifies the bank details with the vendor."))
+    if st.button("Register vendor", type="primary", key=f"reg_go_{doc_id}", icon=":material/person_add:",
+                 disabled=not (account and department)):
+        actor = Actor(approver["role"], approver["name"]) if approver else clerk
+        if _act(lambda: s.register_vendor(doc_id, legal_name=name, account=account, department=department,
+                                          terms_days=int(terms), reason=reason, requested_by=clerk,
+                                          approved_by=actor),
+                "Vendor registered; its invoices were validated again", ":material/person_add:"):
+            st.session_state.pop(key, None)
             st.rerun()
 
 
@@ -407,6 +501,14 @@ def _pay(doc: dict) -> None:
         st.rerun()
 
 
+def _hold_note(doc: dict) -> str:
+    """Why an invoice that may be approved is not paid yet, by the control that holds its payment."""
+    if "CTL-04" in doc["failing"]:
+        return "It is not paid until its vendor is identified and verified."
+    return ("It can be approved and posted, but it will not be paid until the bank details are confirmed with the "
+            "vendor.")
+
+
 def decisions(doc: dict, detail: dict) -> None:
     """Review and post: only the actions the invoice's status and checks permit."""
     status, doc_id = doc["status"], doc["doc_id"]
@@ -419,6 +521,13 @@ def decisions(doc: dict, detail: dict) -> None:
                                for c in blocking)
             st.error(ui.md(f"**Cannot be posted yet:** {titles}. See the recommended action below."),
                      icon=":material/block:")
+        if _new_vendor(doc, detail):
+            with st.container(border=True):
+                st.markdown(ui.md(f":material/storefront: **New vendor:** {detail['invoice']['vendor_name_printed']} "
+                                  "is not in the vendor records. This is missing reference information, not an "
+                                  "error on the invoice. Review it and register the vendor for this session."))
+                with st.popover("Review and Register Vendor", icon=":material/person_add:"):
+                    _register(doc, detail)
         approver = state.approver_for(doc) if status == "pending_approval" else None
         poster = state.poster_for(approver["role"] if approver else None)
         can_post = not blocking and ((status == "pending_approval" and approver is not None) or status == "approved")
@@ -443,8 +552,7 @@ def decisions(doc: dict, detail: dict) -> None:
                 "each person's authority, approval limit and segregation of duties."
                 if approver else "No one in the approval matrix has the authority for this amount."))
         if doc["payment_hold"] and status in REVIEWABLE:
-            st.caption(":material/money_off: It can be approved and posted, but it will not be paid until the new "
-                       "bank details are confirmed.")
+            st.caption(":material/money_off: " + _hold_note(doc))
     elif status in ("posted", "paid", "applied"):
         posted = entry(detail, "posted")
         st.success("Invoice successfully recorded." + (" Paid (simulated)." if status != "posted" else ""),
@@ -467,7 +575,8 @@ def decisions(doc: dict, detail: dict) -> None:
             with cols[2].popover("Reverse Posting", icon=":material/undo:", width="stretch"):
                 _reverse(doc)
             if doc["payment_hold"]:
-                st.caption(":material/money_off: Payment is on hold until the new bank details are confirmed.")
+                st.caption(":material/money_off: Payment is on hold until the bank details are confirmed with the "
+                           "vendor.")
     else:
         reason = next((a["detail"].get("reason") for a in detail["audit"] if a["action"].startswith(("reject",
                                                                                                       "reverse"))), "")

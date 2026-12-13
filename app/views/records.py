@@ -7,7 +7,7 @@ import html
 import streamlit as st
 
 from app import batches, invoice, state, ui
-from app.views.upload import UNREAD, category, status_of
+from app.views.upload import category, problem, status_of
 from apfi.ui_support import format as fmt
 from apfi.ui_support import queries
 
@@ -28,12 +28,12 @@ def _batch(batch: dict, docs: dict[str, dict]) -> None:
     for item in items:
         doc, f = item["doc"], item["file"]
         label, flagged = status_of(item)
+        failure = problem(f) if doc is None or doc["status"] == "extraction_failed" else None
         rows.append({"Invoice": (doc["invoice_number"] if doc else None) or f["filename"],
                      "Vendor": (doc["vendor"] if doc else None) or "—",
                      "Amount": fmt.usd(doc["total"]) if doc and doc["total"] is not None else "Not read",
                      "Category": category(doc["doc_id"]) if doc else "—",
-                     "Validation": ("Flagged" if flagged else "Passed") if doc else
-                                   "Not read: " + UNREAD.get(f["extraction"], f["extraction"]),
+                     "Validation": failure[1] if failure else "Flagged" if flagged else "Passed",
                      "Status": label, "Posting": _posting(doc)})
     ui.table(rows)
     if missing:

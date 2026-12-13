@@ -22,6 +22,12 @@ accounting treatment, and any discrepancy in plain English with what to do about
 status allows are below: **Approve & Post**, **Correct Information**, **Request Review**, **Reject Invoice**, and
 after posting, recording a payment, confirming a bank-detail change, or reversing the posting.
 
+When the vendor is not in the vendor records, **Review and Register Vendor** opens a short form: the legal name as
+printed, a default GL account (the AI can recommend one, which you can change), the department, payment terms and a
+reason. The AP Clerk requests it and the Controller approves it. The vendor is registered for your session only and
+marked not independently verified: its invoices can be approved and posted, but they are not paid until Treasury
+confirms its bank details with the vendor.
+
 There is no login. Each action is taken by the simulated person whose role may take it, and the page names them.
 The workflow checks every role's permission, approval limit and segregation of duties (the person who corrected an
 invoice never approves it), and shows any refusal as it is.
@@ -39,8 +45,10 @@ invoice that is processed but not posted changes no balance.
 ## Which files can be read
 
 Live AI extraction is off in the public demo. Only documents with a recorded extraction can be read: the eight
-demonstration invoices in the repository's `data/samples/` folder. Any other file is listed as not read, with the
-reason, and nothing is registered for it.
+demonstration invoices in the repository's `data/samples/` folder. Any other file is listed as not processed, with
+"Live invoice extraction is currently unavailable." and the reason, and nothing is registered for it. A file that
+cannot be read for its own sake (encrypted, scanned without text, active content) is reported as a document
+problem instead. When the application runs with live AI enabled, any supported invoice is read by the AI.
 
 Use synthetic or non-confidential documents only. Accepted: PDF with a text layer, Word (.docx) and Excel (.xlsx)
 without macros, up to 5 MB and 10 pages each, 10 files per batch and 30 per session.

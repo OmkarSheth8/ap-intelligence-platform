@@ -84,7 +84,7 @@ Instructions found inside documents are captured as signals, flagged for review 
 | Measure | Result |
 |---|---|
 | Automated tests (network-free; the AI is mocked or replayed) | 664 passing |
-| Mutation check: deliberate breaks of accounting, security and AI safeguards | 41/41 caught |
+| Mutation check: deliberate breaks of accounting, security and AI safeguards | 46/46 caught |
 | Extraction, printed fields of 8 samples (recorded live model output) | 122/123 fields; the one difference is a verbatim "CC-300 Legal" for "CC-300", with no downstream effect |
 | Workflow, controls and accounting, 8 samples | 68/75 checks as originally defined. The 7 differences were investigated: 1 implementation defect fixed, 4 expectations that conflict with the written policy, 2 ambiguities kept and documented. The policy-reconciled view is 73/75, reported separately. |
 | Adversarial fixtures (injection, hidden text, encrypted, macro, image-only, foreign currency, …) | 11/11 expected behaviour; none reached approval |

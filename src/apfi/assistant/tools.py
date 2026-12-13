@@ -211,7 +211,10 @@ def list_documents(conn: sqlite3.Connection, *, status: str | None = None, hold:
                      f"i.doc_id))")
         args.append(control)
     rows = conn.execute(f"SELECT i.doc_id, i.status, i.invoice_number, i.total_cents, i.due_date, "
-                        f"COALESCE(v.legal_name, i.vendor_name_printed) AS vendor FROM invoices i LEFT JOIN vendors v "
+                        f"COALESCE(v.legal_name, i.vendor_name_printed) AS vendor, "
+                        f"(SELECT GROUP_CONCAT(c.control_id || ' ' || c.name, '; ') FROM control_results c "
+                        f"WHERE c.doc_id = i.doc_id AND c.outcome = 'fail' AND c.run_id = (SELECT MAX(run_id) FROM "
+                        f"validation_runs WHERE doc_id = i.doc_id)) AS failing FROM invoices i LEFT JOIN vendors v "
                         f"USING (vendor_id) WHERE {' AND '.join(where)} ORDER BY i.doc_id LIMIT ?",
                         (*args, limit)).fetchall()
     described = ", ".join(x for x in (f"status {status}" if status in LIST_STATUSES else "",
@@ -222,7 +225,8 @@ def list_documents(conn: sqlite3.Connection, *, status: str | None = None, hold:
     else:
         text = f"Documents in this session ({described}), {len(rows)} shown:\n" + "\n".join(
             f"  {r['doc_id']}: {mask(r['vendor'], 60) or 'unidentified vendor'}, invoice {r['invoice_number'] or '—'}, "
-            f"{usd(_amt(r['total_cents']))}, {r['status']}, due {day(r['due_date'])}" for r in rows)
+            f"{usd(_amt(r['total_cents']))}, {r['status']}, due {day(r['due_date'])}"
+            + (f"; failing checks: {r['failing']}" if r["failing"] else "") for r in rows)
     return [Record("list", "Document list", text, "Document register (this session)",
                    {abs(_amt(r["total_cents"])) for r in rows if r["total_cents"] is not None},
                    {"rows": [dict(r) for r in rows], "filter": described})]

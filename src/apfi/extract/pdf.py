@@ -8,6 +8,12 @@ pdfplumber + pypdfium2) replaces one module, not the pipeline. The interface is 
 
 Documents are opened read-only from bytes. Nothing in a PDF is ever executed. A PDF carrying active content
 (JavaScript, launch actions, embedded files, rich media, XFA forms) is refused before its text is read.
+
+One embedded file is not refused: a C2PA "Content Credentials" manifest, the provenance record that many
+document and image generators now attach on their own. It is recognized only by its declared relationship
+(``/AFRelationship /C2PA_Manifest``) and type (``application/c2pa``), never opened, and removed before the text is
+read; the cleaned copy is what gets read and sent for extraction, and the cleaned copy must then pass every check.
+A PDF with any other embedded file is still refused.
 """
 
 from __future__ import annotations
@@ -45,6 +51,8 @@ class PdfContent:
     page_count: int | None = None
     pages: list[PageText] = field(default_factory=list)
     hidden: list[HiddenText] = field(default_factory=list)
+    cleaned: bytes | None = field(default=None, repr=False)     # set when a provenance manifest was removed
+    notes: list[str] = field(default_factory=list)
 
 
 def _is_white(color: int | None) -> bool:
@@ -137,12 +145,68 @@ def active_content(pdf: pymupdf.Document) -> list[str]:
     return found
 
 
+def _squash(source: str) -> str:
+    return re.sub(r"\s+", "", source)
+
+
+def provenance_only(pdf: pymupdf.Document) -> bool:
+    """Whether every embedded file is a C2PA Content Credentials manifest, judged from the dictionaries alone
+    (the embedded stream is never read). Any other file specification or embedded stream answers False."""
+    try:
+        if pdf.embfile_count() == 0:
+            return False
+    except Exception:  # noqa: BLE001
+        return False
+    specs = streams = 0
+    for xref in range(1, min(pdf.xref_length(), MAX_OBJECTS)):
+        try:
+            source = _squash(pdf.xref_object(xref, compressed=True))
+        except Exception:  # noqa: BLE001
+            continue
+        if "/Type/Filespec" in source or "/EF<<" in source:
+            specs += 1
+            if "/AFRelationship/C2PA_Manifest" not in source:
+                return False
+        if "/Type/EmbeddedFile" in source:
+            streams += 1
+            if "/Subtype/application#2Fc2pa" not in source:
+                return False
+    return specs >= 1 and streams >= 1
+
+
+def strip_provenance(data: bytes) -> bytes | None:
+    """The PDF without its C2PA manifest (names tree, associated-files entry and the unreferenced objects), or
+    None when it is not exactly that case."""
+    with pymupdf.open(stream=data, filetype="pdf") as pdf:
+        if not provenance_only(pdf):
+            return None
+        for name in pdf.embfile_names():
+            pdf.embfile_del(name)
+        catalog = pdf.pdf_catalog()
+        if pdf.xref_get_key(catalog, "AF")[0] != "null":
+            pdf.xref_set_key(catalog, "AF", "null")
+        return pdf.tobytes(garbage=4, deflate=True)
+
+
 def read_pdf(data: bytes, *, max_pages: int) -> PdfContent:
     try:
         pdf = pymupdf.open(stream=data, filetype="pdf")
     except Exception as exc:  # noqa: BLE001 - any parser failure means unreadable
         return PdfContent("corrupt", f"cannot be opened: {type(exc).__name__}")
     with pdf:
+        if not (pdf.needs_pass or pdf.is_encrypted) and active_content(pdf) == ["an embedded file"] \
+                and provenance_only(pdf):
+            try:
+                cleaned = strip_provenance(data)
+            except Exception:  # noqa: BLE001 - not cleanable: refused below as an embedded file
+                cleaned = None
+            if cleaned is not None:
+                content = read_pdf(cleaned, max_pages=max_pages)       # the cleaned copy passes every check again
+                if content.status == "ok":
+                    content.cleaned = cleaned
+                    content.notes.append("a Content Credentials (C2PA) provenance manifest was removed unopened "
+                                         "before the document was read")
+                return content
         if pdf.needs_pass or pdf.is_encrypted:
             return PdfContent("encrypted", "password protected or encrypted")
         content = PdfContent("ok", page_count=pdf.page_count)

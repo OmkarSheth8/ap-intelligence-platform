@@ -20,6 +20,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from apfi.accounting.journal import Actor
+from apfi.classify.recommend import recommend_account
 from apfi.db.connection import connect, connect_readonly
 from apfi.db.workspace import Workspace, default_base, template_for
 from apfi.extract.engine import DocumentOutcome, ExtractionSetup, extract_files, load_setup
@@ -27,7 +28,7 @@ from apfi.extract.store import LayeredCache, RecordedExtractions, SessionExtract
 from apfi.policy import LoadedPolicy, load_policy
 from apfi.reference.lookups import Reference
 from apfi.reporting import statements as st
-from apfi.security.spend import SpendGuard
+from apfi.security.spend import GuardChain, SpendGuard
 from apfi.settings import LoadedSettings, load_settings
 from apfi.workflow import lifecycle as wf
 
@@ -214,6 +215,24 @@ class Session:
             return wf.apply_correction(conn, Reference(conn), self.policy, doc_id, field=field, value=value,
                                        reason=reason, evidence=evidence, actor=actor, department=department)
 
+    def register_vendor(self, doc_id: str, *, legal_name: str, account: str, department: str, terms_days: int,
+                        reason: str, requested_by: Actor, approved_by: Actor) -> tuple[str, list[str]]:
+        """Register an invoice's unknown vendor for this session (unverified until Treasury verifies its bank
+        details) and validate again every invoice that printed its name."""
+        with self.connection() as conn:
+            return wf.register_vendor(conn, Reference(conn), self.policy, doc_id, legal_name=legal_name,
+                                      account=account, department=department, terms_days=terms_days, reason=reason,
+                                      requested_by=requested_by, approved_by=approved_by)
+
+    def recommend_account(self, doc_id: str, *, provider=None, guard=None, live: bool = False):
+        """An account and department to pre-fill for an invoice whose vendor has no default coding (AI when
+        ``live``, otherwise keyword suggestions). A recommendation only; nothing is recorded or applied."""
+        with self.reader() as conn:
+            ref = Reference(conn)
+            facts = wf.evaluate(conn, ref, self.policy, doc_id).analysis.facts
+            return recommend_account(loaded=self.env.loaded, ref=ref, policy=self.policy, facts=facts,
+                                     provider=provider, guard=guard, live=live)
+
     def approve(self, doc_id: str, *, actor: Actor, comment: str = "") -> None:
         with self.connection() as conn:
             wf.approve(conn, Reference(conn), self.policy, doc_id, actor=actor, comment=comment)
@@ -314,6 +333,18 @@ def operator_opt_in(public, environ) -> tuple[bool, str]:
         return False, (f"no provider-side hard limit is stated ({public.provider_limit_env_var} must be an amount "
                        f"above 0 and at most {public.max_provider_limit_usd})")
     return True, f"provider-side hard limit stated by the operator: USD {limit}"
+
+
+def app_guard(loaded: LoadedSettings, environ, base: Path | None = None) -> SpendGuard | GuardChain:
+    """The spending guard of the application's live AI: the public daily cap, and, when the development spend
+    ledger is named in the environment (a developer's local run), the lifetime development budget as well, in the
+    same ledger the development tools use, so local testing can never spend past it."""
+    guard = public_guard(loaded, base)
+    dev_ledger = str(environ.get(loaded.settings.development.spend_ledger_env_var, "")).strip()
+    if not dev_ledger:
+        return guard
+    return GuardChain(guard, SpendGuard(Path(dev_ledger), loaded.settings.development.lifetime_budget_usd,
+                                        period="lifetime", label="development lifetime spend"))
 
 
 def public_guard(loaded: LoadedSettings, base: Path | None = None) -> SpendGuard:

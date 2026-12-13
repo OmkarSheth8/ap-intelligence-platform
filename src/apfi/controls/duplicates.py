@@ -46,6 +46,21 @@ def check_duplicates(ref: Reference, facts: InvoiceFacts, *, vendor_id: str | No
                                 f"This exact file was already submitted as {', '.join(same_file)}.",
                                 {"expected": "a file not submitted before", "actual": f"same SHA-256 as "
                                  f"{', '.join(same_file)}", "source": "document fingerprint"})
+    if not vendor_id and facts.normalized_number:
+        # The vendor is not in the master yet: the same number under the same printed vendor name is still a
+        # likely duplicate. Only "possible", since neither vendor identity is verified; it becomes a confirmed
+        # finding once the vendor is identified and the invoice is validated again.
+        same = [p for p in ref.unidentified_invoices(facts.vendor_name, exclude_doc=doc_id)
+                if p.doc_type == facts.doc_type and p.normalized_number == facts.normalized_number]
+        if same:
+            listed = "; ".join(_describe(p) for p in same)
+            return DuplicateFinding("possible", "1 same number, vendor not yet identified",
+                                    tuple(p.doc_id for p in same),
+                                    f"Invoice {facts.invoice_number} from {facts.vendor_name} was already submitted: "
+                                    f"{listed}. The vendor is not identified yet, so this is a likely duplicate to "
+                                    "confirm.",
+                                    {"expected": "no earlier submission of this invoice", "actual": listed,
+                                     "source": "invoice register (printed vendor name)"})
     if not (vendor_id and facts.normalized_number):
         return DuplicateFinding("not_checked", "", (), "The vendor or the invoice number is not established, so "
                                 "the invoice cannot be compared with what was already submitted; it is checked "

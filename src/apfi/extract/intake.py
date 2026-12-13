@@ -61,6 +61,9 @@ class IntakeDocument:
     page_labels: list[str] = field(default_factory=list)       # worksheet names, one per page
     grids: list = field(default_factory=list, repr=False)      # each page's rows of cells, for the preview
     grid_rows: list = field(default_factory=list, repr=False)  # Excel's row numbers for those rows
+    # What intake did to the file before reading it (for example a provenance manifest removed unopened).
+    # Informational: unlike content_warnings, these neither lower confidence nor hold the document.
+    processing_notes: list[str] = field(default_factory=list)
 
     @property
     def ok(self) -> bool:
@@ -80,6 +83,7 @@ class IntakeDocument:
             "chars_per_page": [p.char_count for p in self.pages],
             "hidden_text": [{"page": h.page, "text": h.text, "reason": h.reason} for h in self.hidden_text],
             "content_warnings": list(self.content_warnings), "page_labels": list(self.page_labels),
+            "processing_notes": list(self.processing_notes),
         }
 
 
@@ -148,8 +152,9 @@ def intake_bytes(filename: str, data: bytes, limits: IntakeLimits) -> IntakeDocu
         doc.status, doc.detail = content.status, content.detail
         return doc
     doc.pages, doc.hidden_text = content.pages, content.hidden
+    doc.processing_notes += content.notes
     _readability(doc, limits)
-    doc.pdf_bytes = data
+    doc.pdf_bytes = content.cleaned or data              # what is read is what is sent: never the manifest
     return doc
 
 

@@ -166,6 +166,20 @@ def test_open_payables_questions_reach_the_ap_summary(environment, index, proces
     assert any(r.kind == "summary" for r in ans.records), [r.kind for r in ans.records]
 
 
+@pytest.mark.parametrize("question", ["Which of my invoices need attention, and why?",
+                                      "Which invoices need review?"])
+def test_a_question_about_all_flagged_invoices_lists_them_rather_than_the_open_one(environment, index,
+                                                                                   processed_session, docs, question):
+    with processed_session.reader() as conn:
+        ans = _assistant(environment, index).ask(question, conn, context={"doc_id": docs["01"]})
+        exceptions = {r[0] for r in conn.execute("SELECT doc_id FROM invoices WHERE status = 'exception'")}
+    listed = [r for r in ans.records if r.kind == "list"]
+    assert exceptions and listed, [r.kind for r in ans.records]
+    assert all(d in listed[0].text for d in exceptions)
+    assert "failing checks: CTL-" in listed[0].text                     # the reason, not only the status
+    assert not any(r.citation == f"Invoice record {docs['01']}" for r in ans.records)
+
+
 def test_a_controls_policy_passage_verifies_the_amounts_it_states(environment, index, processed_session, docs):
     """A policy figure quoted in an answer (the $150.00 freight limit of POL-AP 7) is not an unverified amount."""
     with processed_session.reader() as conn:

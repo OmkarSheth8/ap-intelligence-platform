@@ -319,7 +319,7 @@ def test_each_processing_run_is_its_own_batch_with_a_working_view() -> None:
     assert len(at.dataframe[0].value) == 3
 
 
-def test_a_file_that_cannot_be_read_is_reported_and_left_out_of_the_total() -> None:
+def test_a_file_left_unprocessed_because_live_ai_is_unavailable_says_so_and_is_left_out_of_the_total() -> None:
     from openpyxl import Workbook
 
     book = Workbook()
@@ -334,8 +334,24 @@ def test_a_file_that_cannot_be_read_is_reported_and_left_out_of_the_total() -> N
     unread = [f for f in batch["files"] if f["filename"] == "new_invoice.xlsx"][0]
     assert unread["doc_id"] is None                          # no live AI: nothing was invented for it
     text = _text(at)
-    assert "live AI extraction is not available" in text
+    # The owner's wording, then the cause (here: no key in tests); a valid file is never called unreadable.
+    assert "Live invoice extraction is currently unavailable." in text and "No API key is configured" in text
+    assert "Not processed" in text and "File not readable" not in text and "Document problem" not in text
     assert "$5,000.00" in text and "not included" in text
+
+
+def test_a_document_problem_is_reported_as_such_never_as_an_ai_outage() -> None:
+    import pymupdf
+
+    pdf = pymupdf.open()
+    pdf.new_page().insert_text((50, 60), "INVOICE 1 Total 100.00")
+    pdf.xref_set_key(pdf.pdf_catalog(), "OpenAction", "<</S/JavaScript/JS(app.alert(1))>>")
+    at = _page("upload", uploads=[[("scripted.pdf", pdf.tobytes())]])
+    at.run()
+    _ok(at)
+    text = _text(at)
+    assert "File not readable" in text and "Document problem: the file contains active content" in text
+    assert "Live invoice extraction is currently unavailable" not in text
 
 
 def test_an_invoice_with_a_problem_is_never_posted_and_says_what_to_do() -> None:

@@ -30,10 +30,14 @@ other paid infrastructure. It works without an API key (offline mode).
      root-level secrets as environment variables; the key is never displayed (the sidebar shows only whether live
      AI is on). For a local run, copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` (gitignored).
    - The application then enforces a daily cap across all visitors (`public.daily_budget_usd`, USD 1.00),
-     per-session limits (5 live extractions, 10 assistant questions, 20 explanations, 10 uploads), a minimum
+     per-session limits (5 live extractions, 10 assistant questions, 20 explanations, 30 uploads), a minimum
      interval between AI requests and a per-minute limit. Every paid call reserves its worst-case cost first.
      When a cap is reached, or the provider answers with a billing-limit error (after which the process sends no
      further requests), the app continues offline: recorded samples, lexical retrieval and answers from records.
+   - **A developer's local run** may also set `APFI_DEV_SPEND_LEDGER` to the path of a lifetime spending ledger;
+     every live call (extraction, account recommendation, assistant) is then reserved against both the daily cap
+     and `development.lifetime_budget_usd` (DEC-057). The key may be read from a `.env` file named by
+     `APFI_DOTENV_PATH` instead of the environment.
 5. To switch live AI off at any time, set `APFI_LIVE_AI = "off"` or remove the key (or set
    `public.live_ai_enabled: false`). Rotating or revoking the key in the OpenAI dashboard also stops it at once.
 

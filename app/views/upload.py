@@ -1,4 +1,4 @@
-"""Upload Invoices: the upload box; after processing, the batch's results and each invoice's details on the same page."""
+"""Upload Invoices: the upload box; after processing, the batch's results and each invoice's details below it."""
 
 from __future__ import annotations
 
@@ -14,10 +14,37 @@ from apfi.security.spend import GuardChain
 from apfi.ui_support import format as fmt
 from apfi.ui_support import queries
 
-UNREAD = {"not_cached": "live AI extraction is not available, and no recorded extraction exists for this file",
-          "not_authorized": "live AI extraction is not available, and no recorded extraction exists for this file",
-          "ai_unavailable": "live AI extraction is not available right now",
-          "budget_refused": "the AI usage limit for this demo has been reached"}
+UNAVAILABLE = "Live invoice extraction is currently unavailable."
+NOT_SENT = ("not_cached", "not_authorized", "ai_unavailable", "budget_refused")   # never sent: AI unavailable
+WHY = "unavailable: "                                    # the reason, kept in the batch with each file not sent
+INTAKE = {"unsupported": "it is not a supported file (PDF, Word or Excel)",
+          "corrupt": "the file is damaged and cannot be opened",
+          "encrypted": "the file is password protected or encrypted",
+          "too_large": "the file is larger than the size limit",
+          "too_many_pages": "the document has more pages than the limit",
+          "empty": "the file is empty",
+          "duplicate_id": "another file in this batch has the same name",
+          "active_content": "the file contains active content (scripts, attachments, forms or media)"}
+
+
+def problem(f: dict) -> tuple[str, str] | None:
+    """(short status, plain explanation) for a file that was not extracted, by cause: AI unavailable, a problem
+    with the document itself, or an AI service failure. None when the file was extracted."""
+    outcome, notes = f["extraction"], f.get("notes") or []
+    if outcome in NOT_SENT:
+        why = next((n[len(WHY):] for n in notes if n.startswith(WHY)), "")
+        return "Not processed", f"{UNAVAILABLE} {why}".strip()
+    if outcome == "intake_failed":
+        code = next((n.split(" ", 2)[1] for n in notes if n.startswith("intake: ")), "")
+        return "File not readable", (f"Document problem: {INTAKE.get(code, 'the file could not be read')}. "
+                                     "It was not sent to the AI.")
+    if outcome == "no_text_layer":
+        return "File not readable", ("Document problem: the file has no readable text (a scanned or image-only "
+                                     "document); this tool does not read images. It was not sent to the AI.")
+    if outcome == "extraction_failed":
+        return "Extraction failed", ("AI service error: the extraction request failed or returned an unusable "
+                                     "answer. Nothing was invented; process the file again later.")
+    return None
 
 
 # ------------------------------------------------------------------------------------------- processing
@@ -30,11 +57,16 @@ def process(payload: list[tuple[str, bytes]]) -> dict:
     plan = [plan_document(env.setup, intake_bytes(n, d, intake_limits(env.loaded)), cache, mode="cache_first")
             for n, d in payload]
     paid = sum(p.needs_api for p in plan)
-    live, _ = state.live_check("live_extractions", paid) if paid else (False, "not needed")
+    live, why = state.live_check("live_extractions", paid) if paid else (False, "not needed")
     with st.spinner(f"Processing {fmt.plural(len(payload), 'invoice')}…"):
         results = s.process_files(payload, actor=state.clerk(), origin="upload", mode="cache_first",
                                   allow_api=live, provider=rt.extraction if live else None,
                                   guard=GuardChain(rt.guard) if live else None)
+    for r in results:
+        if r.extraction in NOT_SENT:
+            r.notes.append(WHY + (state.plain_reason(why) if not live else
+                                  "The AI spending limit was reached during this batch."
+                                  if r.extraction == "budget_refused" else ""))
     state.usage().record("uploads", len(payload), ai=False)
     fresh = sum(r.source == "fresh_ai" for r in results)
     if fresh:
@@ -58,13 +90,14 @@ def _upload() -> None:
                 for n, d in payload]
         refused = [p for p in plan if p.intake_status != "ok"]
         for p in refused:
-            st.caption(ui.md(f":material/block: {p.filename} cannot be processed: {p.intake_status}"))
+            st.caption(ui.md(f":material/block: {p.filename} cannot be processed: "
+                             f"{INTAKE.get(p.intake_status, p.intake_status)}."))
         paid = sum(p.needs_api for p in plan)
         if paid:
             live, why = state.live_check("live_extractions", paid, take_slot=False)
             if not live:
-                st.warning(ui.md(f"Live AI extraction is not available in this demo ({why}). "
-                                 f"{fmt.plural(paid, 'file')} without a recorded extraction will not be read."),
+                st.warning(ui.md(f"{UNAVAILABLE} {state.plain_reason(why)} "
+                                 f"{fmt.plural(paid, 'file')} without a recorded extraction will not be processed."),
                            icon=":material/cloud_off:")
         problem = state.usage().check("uploads", len(payload), ai=False)
         if problem:
@@ -82,8 +115,9 @@ def _upload() -> None:
 def status_of(item: dict) -> tuple[str, bool]:
     """(plain status, flagged) of one file of a batch."""
     doc, f = item["doc"], item["file"]
-    if doc is None:
-        return "Not read", True
+    failed = problem(f)
+    if doc is None or (failed and doc["status"] == "extraction_failed"):
+        return (failed or ("Not processed", ""))[0], True
     flagged = bool(doc["failing"] or doc["review"] or doc["posting_hold"] or doc["payment_hold"]) \
         or doc["status"] in ("exception", "extraction_failed")
     label = ui.status_text(doc["status"])
@@ -136,7 +170,7 @@ def results(batch: dict) -> None:
             _cell(row[2], "—")
             _cell(row[3], "—", num=True)
             _cell(row[4], "—")
-            _cell(row[5], "Not read: " + UNREAD.get(f["extraction"], "; ".join(f["notes"]) or f["extraction"]))
+            _cell(row[5], label)
             continue
         _cell(row[0], doc["invoice_number"] or doc["filename"] or doc["doc_id"])
         _cell(row[1], doc["vendor"] or "Not identified")
@@ -147,6 +181,10 @@ def results(batch: dict) -> None:
         if row[6].button("View Details", key=f"view_{batch['number']}_{n}", type="tertiary",
                          icon=":material/visibility:"):
             st.session_state["detail_doc"] = doc["doc_id"]
+    for item in items:
+        failed = problem(item["file"])
+        if failed and (item["doc"] is None or item["doc"]["status"] == "extraction_failed"):
+            st.caption(ui.md(f":material/error: **{item['file']['filename']}**: {failed[1]}"))
     if missing:
         st.caption(f"{fmt.plural(missing, 'file')} had no amount that could be read reliably and "
                    f"{'is' if missing == 1 else 'are'} not included in the total.")

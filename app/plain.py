@@ -54,10 +54,18 @@ NOT_FOUND = {"CTL-04": "Vendor not found in the reference data",
              "CTL-09": "Purchase order not found in the reference data"}
 
 
+# Problems whose recorded evidence names a more precise cause (control, evidence source) than the generic title.
+BY_SOURCE = {("CTL-04", "session registration"): "Vendor registered in this session (not independently verified)",
+             ("CTL-05", "session registration"): "Bank details not yet verified for a new vendor",
+             ("CTL-06", "invoice register (printed vendor name)"): "Possible duplicate (vendor not yet identified)"}
+
+
 def check_title(control_id: str, name: str, ok: bool, *, evidence: dict | None = None) -> str:
     good, bad = CHECKS.get(control_id, (name, name))
     if not ok and control_id in NOT_FOUND and _not_found(control_id, evidence or {}):
         return NOT_FOUND[control_id]
+    if not ok and (control_id, (evidence or {}).get("source")) in BY_SOURCE:
+        return BY_SOURCE[(control_id, evidence["source"])]
     return good if ok else bad
 
 

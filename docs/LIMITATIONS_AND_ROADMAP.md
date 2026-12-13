@@ -13,8 +13,15 @@
   in the backend and its tests; the evaluation evidence is in `evaluation/results/` and
   [EVALUATION.md](EVALUATION.md).
 - **Only recorded documents can be read while live AI is off.** The public demo has no live AI, so only the eight
-  files in `data/samples/` (recorded extractions) are read. Any other upload is listed as not read, with the
-  reason, and nothing is registered for it.
+  files in `data/samples/` (recorded extractions) are read. Any other upload is listed as not processed, with
+  "Live invoice extraction is currently unavailable." and the cause, and nothing is registered for it. A local run
+  with live AI enabled reads new documents (DEC-057).
+- **A vendor registered in a session is not verified.** It exists for that session only, is never shown as
+  verified, and its invoices are not paid until Treasury records verified bank details. There is no vendor
+  onboarding beyond this (tax ID, sanctions or address checks).
+- **The account recommendation is a suggestion.** The AI's choice is limited to the listed accounts and
+  departments, and a person confirms it; it is not measured on an evaluation set.
+- **Only a C2PA manifest is removed from a PDF.** Any other embedded file still makes the PDF unreadable.
 - **A session starts empty (DEC-055).** Duplicate detection therefore covers the invoices of the session only, and
   purchase-order and contract consumption starts at zero. Receipts carry no accrual, so a received purchase-order
   invoice debits the PO line's account (inventory) directly instead of clearing goods received not invoiced. There

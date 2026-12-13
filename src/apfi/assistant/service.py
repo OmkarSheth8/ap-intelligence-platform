@@ -83,8 +83,9 @@ _WORDS = {
     "duplicates": re.compile(r"(?i)\bduplicates?\b"),
     "overview": re.compile(r"(?i)\bhow\s+many\b|\bprocessed\b|\btotal\s+(invoice\s+)?amount|\bsummar|"
                            r"\b(my|our)\s+(invoice\s+)?records\b|\bowe\b"),
-    "flagged": re.compile(r"(?i)\bflag|\bproblem|\bwrong\b|\bissue"),
+    "flagged": re.compile(r"(?i)\bflag|\bproblem|\bwrong\b|\bissue|\battention\b|\bneeds?\s+(review|action)\b"),
     "this": re.compile(r"(?i)\b(this|that|it)\b"),
+    "many": re.compile(r"(?i)\binvoices\b"),           # a question about several invoices, not the one open
 }
 
 
@@ -92,7 +93,8 @@ def route(conn: sqlite3.Connection, question: str, *, context: dict | None, as_o
     """The ledger records a question needs (knowledge passages are added by the assistant)."""
     context = context or {}
     docs = tools.find_documents(conn, question)
-    general = bool(_WORDS["overview"].search(question)) and not _WORDS["this"].search(question)
+    general = bool(_WORDS["overview"].search(question) or _WORDS["many"].search(question)) \
+        and not _WORDS["this"].search(question)
     if context.get("doc_id") and context["doc_id"] not in docs and not docs and not general:
         docs = [context["doc_id"]]
     records: list[Record] = []

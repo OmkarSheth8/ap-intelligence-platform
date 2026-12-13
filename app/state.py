@@ -28,8 +28,8 @@ from apfi.providers.openai_responses import (
     OpenAIEmbeddings, OpenAIResponsesProvider, credential_status, dotenv_path, make_client,
 )
 from apfi.security.limits import RateLimiter, SessionUsage
-from apfi.security.spend import SpendGuard
-from apfi.services import Environment, Session, operator_opt_in, public_guard
+from apfi.security.spend import GuardChain, SpendGuard
+from apfi.services import Environment, Session, app_guard, operator_opt_in
 from apfi.ui_support import queries
 from apfi.workflow.lifecycle import APPROVE_PERMISSIONS, AUTHORITY
 
@@ -60,7 +60,7 @@ class AIRuntime:
     provider: OpenAIResponsesProvider | None        # the reasoning model (assistant, explanations)
     extraction: OpenAIResponsesProvider | None      # the extraction model (uploads)
     embedder: OpenAIEmbeddings | None
-    guard: SpendGuard
+    guard: SpendGuard | GuardChain
     limiter: RateLimiter
     why: str                         # why live AI is on or off at start (never contains the key)
 
@@ -82,7 +82,7 @@ class AIRuntime:
 def ai_runtime() -> AIRuntime:
     loaded = environment().loaded
     s = loaded.settings
-    guard = public_guard(loaded)
+    guard = app_guard(loaded, os.environ)
     limiter = RateLimiter(s.public.max_ai_requests_per_minute)
     if not s.public.live_ai_enabled:
         return AIRuntime(None, None, None, guard, limiter, "live AI is switched off in the configuration")
@@ -237,6 +237,28 @@ def holder_of(permission: str) -> dict | None:
     return next((p for p in personas() if permission in p["permissions"]), None)
 
 
+def plain_reason(why: str) -> str:
+    """Why live AI is unavailable, in plain words, by cause (never a secret or a variable's value)."""
+    text = (why or "").lower()
+    if "no api key" in text:
+        return "No API key is configured for this server (missing credentials)."
+    if "switched off in the configuration" in text:
+        return "Live AI is switched off in this server's configuration."
+    if "not switched on" in text or "hard limit" in text:
+        return "Live AI has not been enabled by this server's operator."
+    if "spending guard is not available" in text:
+        return "The spending safeguard is not available, so no AI request is sent."
+    if "spending limit" in text or "budget" in text or "credit" in text or "billing" in text:
+        return "The AI spending limit has been reached."
+    if "per session" in text or "limit" in text:
+        return "This session's limit on AI requests has been reached."
+    if "wait" in text:
+        return "Please wait a few seconds between AI requests."
+    if "busy" in text:
+        return "The AI service is busy; try again in a minute."
+    return "The AI service is not available right now."
+
+
 def live_check(kind: str, n: int = 1, *, take_slot: bool = True) -> tuple[bool, str]:
     """May this visitor make ``n`` live AI requests of this kind now? (Never raises; the answer says why not.)
     ``take_slot`` uses one of the process's per-minute request slots; a preview (nothing sent) passes False."""
@@ -248,7 +270,7 @@ def live_check(kind: str, n: int = 1, *, take_slot: bool = True) -> tuple[bool, 
         return False, problem
     status = rt.guard.status()
     if status.problem or status.remaining <= 0:
-        return False, "today's AI budget for the public demo is used up"
+        return False, "the AI spending limit has been reached"
     if take_slot and not rt.limiter.acquire():
         return False, "the demo is busy; try again in a minute"
     return True, "live"

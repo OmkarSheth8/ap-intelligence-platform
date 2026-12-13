@@ -109,3 +109,14 @@ def test_payment_change_requests_and_flags_are_carried():
     out["identification"]["is_revised"] = True
     f = facts_of(out)
     assert f.payment_change_requested and f.bank_last4 == "7731" and f.flags == ["revised"]
+
+
+@pytest.mark.parametrize("printed", ["Not applicable", "N/A", "n.a.", "None", "NOT APPLICABLE", "-", "TBD"])
+def test_a_reference_printed_as_absent_is_no_reference(printed):
+    output = invoice_output()
+    output["customer"]["references"][0]["value"] = pv(printed, 1, f"PO Number: {printed}")
+    assert facts_of(output).po_numbers == []
+
+
+def test_a_real_reference_is_kept():
+    assert facts_of(invoice_output()).po_numbers == ["PO-2026-9001"]
