@@ -48,10 +48,16 @@ def settle(page: Page, timeout_s: float = 60) -> None:
     raise TimeoutError("the app did not finish running")
 
 
+def page_path(url: str) -> str:
+    """The app's page path, without the ``~/+/`` prefix Streamlit Community Cloud serves the app under."""
+    path = urlparse(url).path.strip("/")
+    return path[len("~/+"):].strip("/") if path.startswith("~/+") else path
+
+
 def open_page(page: Page, sidebar, name: str, path: str) -> str:
     """Click a sidebar link and wait until that page has rendered; returns the page text."""
     sidebar.get_by_role("link", name=name).click()
-    page.wait_for_url(lambda url: urlparse(url).path.strip("/") in ({path, ""} if path == "dashboard" else {path}),
+    page.wait_for_url(lambda url: page_path(url) in ({path, ""} if path == "dashboard" else {path}),
                       timeout=30_000, wait_until="commit")
     page.get_by_role("heading", name=HEADINGS[path]).first.wait_for(timeout=60_000)
     settle(page, 90)

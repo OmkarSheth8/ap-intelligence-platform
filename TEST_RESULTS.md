@@ -278,3 +278,20 @@ The first live browser run exposed two defects, fixed before the final run: the 
 invoices needing attention was answered about the open invoice only. Development AI spend for this work: USD
 0.026211 (all live runs together, including the ones that exposed those defects); lifetime development spend
 USD 0.096992 of 3.00.
+
+## 2026-12-13: public release of the four-page app (local Windows 11, GitHub Actions, Streamlit Community Cloud)
+
+DEC-054 to DEC-057 merged into `main` by fast-forward (84f91a8, pull request #1). Rollback checkpoint: tag `v1.0.0`
+and branch `rollback/v1.0.0` at a6854a3, the previous `main`.
+
+| Check | Command | Result |
+|---|---|---|
+| Full test suite, clean clone of the branch | `python -m pytest -q` | **730 passed, 0 failed, 0 skipped** |
+| Mutation check, clean clone | `python tools/mutation_check.py` | **46 of 46 safeguards caught**; source files restored |
+| Confidentiality, with the maintainer's private denylist | `python tools/confidentiality_scan.py [--history] --denylist <private> --require-denylist` | 266 publishable files and 402 history blobs, 0 findings |
+| Secrets | `python tools/confidentiality_scan.py [--history]` | 0 findings |
+| Dependency audit | `pip-audit -r requirements.txt` | no known vulnerabilities |
+| GitHub Actions | `.github/workflows/ci.yml` on the branch, the pull request and `main` (Linux, Python 3.12.16) | success: 730 passed, both scans 0 findings, pip-audit clean, 46 of 46 |
+| **Live**, local real browser | four never-seen invoices with fictional vendors (two PDFs, a DOCX and an XLSX), uploaded through Upload Invoices; live AI with the development budget chained | all four read by AI. The clean IT-services invoice passed 15 of 15 checks and was approved and posted (6250 Dr / 2000 Cr 2,640.00; subledger reconciled). The vendor missing from the master was blocked from posting. The request to send payments to a new bank account could be posted but was held for payment until Treasury verifies it. The DOCX whose total is labelled only "Amount due" was LOW confidence and blocked from posting, by design. USD 0.003842 |
+| Public deployment, real browser | `python tools/smoke_browser.py --url https://ap-intelligence.streamlit.app/~/+/` | **26 of 26 checks passed** (new sessions, a second visitor and a reload each empty; upload to posted 7.1 s; no JavaScript errors; phone layout). The first run stopped at the third check: the tool compared the whole URL path and did not allow for Community Cloud's `~/+/` prefix. The tool now strips it |
+| Public deployment, new uploads | the same four invoices uploaded at https://ap-intelligence.streamlit.app | not processed. The deployment has no API key configured, and each file was reported as "Live invoice extraction is currently unavailable. No API key is configured for this server (missing credentials)." Nothing was replayed or invented for them |
