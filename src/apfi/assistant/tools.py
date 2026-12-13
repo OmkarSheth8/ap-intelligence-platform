@@ -214,7 +214,9 @@ def list_documents(conn: sqlite3.Connection, *, status: str | None = None, hold:
                         f"COALESCE(v.legal_name, i.vendor_name_printed) AS vendor, "
                         f"(SELECT GROUP_CONCAT(c.control_id || ' ' || c.name, '; ') FROM control_results c "
                         f"WHERE c.doc_id = i.doc_id AND c.outcome = 'fail' AND c.run_id = (SELECT MAX(run_id) FROM "
-                        f"validation_runs WHERE doc_id = i.doc_id)) AS failing FROM invoices i LEFT JOIN vendors v "
+                        f"validation_runs WHERE doc_id = i.doc_id)) AS failing, (SELECT GROUP_CONCAT(h.kind || ' (' || "
+                        f"h.control_id || ')', ', ') FROM holds h WHERE h.doc_id = i.doc_id AND h.status = 'active') "
+                        f"AS holds FROM invoices i LEFT JOIN vendors v "
                         f"USING (vendor_id) WHERE {' AND '.join(where)} ORDER BY i.doc_id LIMIT ?",
                         (*args, limit)).fetchall()
     described = ", ".join(x for x in (f"status {status}" if status in LIST_STATUSES else "",
@@ -226,8 +228,11 @@ def list_documents(conn: sqlite3.Connection, *, status: str | None = None, hold:
         text = f"Documents in this session ({described}), {len(rows)} shown:\n" + "\n".join(
             f"  {r['doc_id']}: {mask(r['vendor'], 60) or 'unidentified vendor'}, invoice {r['invoice_number'] or '—'}, "
             f"{usd(_amt(r['total_cents']))}, {r['status']}, due {day(r['due_date'])}"
-            + (f"; failing checks: {r['failing']}" if r["failing"] else "") for r in rows)
-    return [Record("list", "Document list", text, "Document register (this session)",
+            + (f"; failing checks: {r['failing']}" if r["failing"] else "")
+            + (f"; active holds: {r['holds']}" if r["holds"] else "") for r in rows)
+    # each list cites its own filter: records are deduplicated by citation, so two lists (or a list and the
+    # session overview) must never share one
+    return [Record("list", "Document list", text, f"Document register (this session, {described})",
                    {abs(_amt(r["total_cents"])) for r in rows if r["total_cents"] is not None},
                    {"rows": [dict(r) for r in rows], "filter": described})]
 

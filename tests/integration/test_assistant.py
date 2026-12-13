@@ -194,3 +194,28 @@ def test_a_list_by_control_names_the_control(processed_session):
         record = tools.list_documents(conn, control="CTL-06")[0]
     assert "failing CTL-06 Duplicate" in record.text
 
+
+
+@pytest.mark.parametrize("question", ["Which of my invoices need attention, and why?",
+                                      "Which invoices are on hold?"])
+def test_an_attention_question_names_posting_held_and_payment_held_invoices(environment, index, processed_session,
+                                                                            docs, question):
+    """An invoice that may be approved but is held for payment (sample 8, a bank-detail change) needs attention too."""
+    with processed_session.reader() as conn:
+        ans = _assistant(environment, index).ask(question, conn)
+        held = {kind: {r[0] for r in conn.execute("SELECT DISTINCT doc_id FROM holds WHERE status = 'active' AND "
+                                                  "kind = ?", (kind,))} for kind in ("posting", "payment")}
+    text = "\n".join(r.text for r in ans.records if r.kind == "list")
+    assert held["posting"] and docs["08"] in held["payment"], held
+    assert all(d in text for d in held["posting"] | held["payment"]), text
+    assert "active holds: payment (CTL-05)" in text and "active holds: posting (" in text
+    assert "on payment hold" in text                                     # the list says what it is
+
+
+def test_the_session_overview_never_hides_a_document_list(environment, index, processed_session):
+    """Records are deduplicated by citation: the overview and a list must both reach the model."""
+    with processed_session.reader() as conn:
+        ans = _assistant(environment, index).ask("How many invoices have I processed, and which have problems?",
+                                                 conn)
+    kinds = [r.kind for r in ans.records]
+    assert "overview" in kinds and "list" in kinds, kinds

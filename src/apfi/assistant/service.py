@@ -126,6 +126,8 @@ def route(conn: sqlite3.Connection, question: str, *, context: dict | None, as_o
             records.extend(tools.list_documents(conn, control="CTL-06"))
         elif _WORDS["exceptions"].search(question) or _WORDS["flagged"].search(question):
             records.extend(tools.list_documents(conn, status="exception"))
+            # an invoice may be approvable or posted and still held for payment (a bank-detail change)
+            records.extend(tools.list_documents(conn, hold="payment"))
         if _WORDS["journal"].search(question) and not any(r.kind == "summary" for r in records):
             records.extend(tools.recent_journal(conn))
     return records
