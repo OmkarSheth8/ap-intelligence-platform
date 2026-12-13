@@ -48,7 +48,7 @@ h1 {padding-top: 0 !important; padding-bottom: 0.1rem !important;}
 .ap-kpi.good {border-left: 4px solid #15803D;} .ap-kpi.info {border-left: 4px solid #0F766E;}
 @media (max-width: 900px) {.ap-kpis {grid-template-columns: repeat(2, minmax(0, 1fr));}}
 @media (max-width: 560px) {.ap-kpis {grid-template-columns: minmax(0, 1fr);} .ap-kpi-value {font-size: 1.45rem;}
-  .block-container {padding-left: 1rem; padding-right: 1rem; padding-top: 1.2rem;}}
+  .block-container {padding-left: 1rem; padding-right: 1rem; padding-top: 4.2rem;}}
 .ap-steps {display: flex; flex-wrap: wrap; gap: 6px; margin: 0.1rem 0 0.5rem 0;}
 .ap-step {font-size: 0.78rem; padding: 3px 10px; border-radius: 999px; background: #E2E8F0; color: #334155;}
 .ap-step.done {background: #DCFCE7; color: #166534;} .ap-step.now {background: #0F766E; color: #FFFFFF;}
@@ -63,6 +63,28 @@ h1 {padding-top: 0 !important; padding-bottom: 0.1rem !important;}
 .ap-passed {display: flex; flex-wrap: wrap; gap: 6px; margin: 0.2rem 0 0.4rem 0;}
 .ap-pass {font-size: 0.82rem; padding: 3px 10px; border-radius: 999px; background: #DCFCE7; color: #166534;}
 /* Landing: the heading, the upload box and the disclaimer, centred */
+.ap-kpi.text .ap-kpi-value {font-size: 1.3rem; line-height: 2.2rem;}
+.ap-panel {background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 14px 16px; height: 100%;}
+.ap-panel-title {font-size: 0.95rem; font-weight: 700; color: #0F172A; margin-bottom: 0.6rem;}
+.ap-panel-note {font-size: 0.76rem; color: #64748B; margin-top: 0.6rem;}
+.ap-panel-empty {font-size: 0.86rem; color: #475569; background: #F8FAFC; border: 1px dashed #CBD5E1;
+  border-radius: 8px; padding: 18px 14px; text-align: center;}
+.ap-mini, .ap-grid {width: 100%; border-collapse: collapse; font-size: 0.84rem; color: #1E293B;}
+.ap-mini td {padding: 5px 0; border-bottom: 1px solid #F1F5F9;}
+.ap-mini .num, .ap-grid .num {text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap;}
+.ap-mini tr.ap-total td {font-weight: 700; border-top: 1px solid #CBD5E1; border-bottom: none; padding-top: 7px;}
+.ap-grid th {font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #64748B;
+  text-align: left; padding: 6px 8px; border-bottom: 1px solid #E2E8F0; background: #F8FAFC; white-space: nowrap;}
+.ap-grid td {padding: 6px 8px; border-bottom: 1px solid #F1F5F9; white-space: nowrap;}
+.ap-grid tr.ap-first td {border-top: 1px solid #E2E8F0;}
+.ap-scroll {overflow-x: auto;}
+.ap-recon {margin-top: 0.7rem; font-size: 0.86rem; font-weight: 600; border-radius: 6px; padding: 6px 10px;}
+.ap-recon.good {background: #F0FDF4; color: #15803D;} .ap-recon.bad {background: #FEF2F2; color: #B91C1C;}
+.ap-recon.neutral {background: #F1F5F9; color: #475569;}
+.ap-bar-row {margin-bottom: 0.45rem;}
+.ap-bar-head {display: flex; justify-content: space-between; font-size: 0.82rem; color: #1E293B;}
+.ap-bar-track {height: 6px; background: #EEF2F7; border-radius: 3px; margin-top: 3px;}
+.ap-bar-fill {height: 6px; background: #2563EB; border-radius: 3px;}
 .ap-hero {text-align: center; margin: 2.2rem 0 1.4rem 0;}
 .ap-hero h1 {font-size: 2.3rem; font-weight: 700; color: #0F172A; margin: 0; padding: 0;}
 .ap-hero p {font-size: 1.05rem; color: #475569; margin: 0.4rem 0 0 0;}

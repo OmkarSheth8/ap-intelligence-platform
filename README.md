@@ -9,10 +9,13 @@ holds. A read-only assistant explains the results with citations.
 > postings and payments are simulated; nothing reaches a bank or an ERP. The project has no production users,
 > and no cost savings are claimed.
 
-![The upload page: AI Accounts Payable](docs/portfolio/screenshots/01-dashboard-empty.png)
+![The Dashboard after two invoices were posted](docs/portfolio/screenshots/02-dashboard-populated.png)
 
-**Three pages and one floating assistant.** *Dashboard* is the upload box; the results of each processing run
-appear below it, with every invoice's details. *Invoice Records* lists this session's processing runs.
+**Four pages and one floating assistant.** *Dashboard* is a financial overview of the session: accounts payable,
+trial balance status, invoices processed and the posted total, recent journal entries, the subledger
+reconciliation, and summaries of the balance sheet, income statement and AP aging. *Upload Invoices* is the upload
+box; the results of each processing run appear below it, with every invoice's details. *Invoice Records* lists this
+session's processing runs.
 *Accounting & Reports* holds the journal entries, accounts payable, general ledger, balance sheet, income
 statement, cash flow statement and AP aging that the posted invoices produced. Every session starts empty: no
 invoices, no entries, no balances.
@@ -57,7 +60,7 @@ upload → AI extraction → normalization → vendor identification → classif
 
 ```mermaid
 flowchart LR
-    U[Streamlit app<br/>3 pages + floating assistant] --> S[services.py<br/>one application facade]
+    U[Streamlit app<br/>4 pages + floating assistant] --> S[services.py<br/>one application facade]
     S --> X[Extraction<br/>OpenAI Responses or recorded replay]
     X --> V[Verification<br/>grounding, arithmetic, confidence]
     V --> C[Controls CTL-01..19<br/>coding, approvals]
@@ -131,7 +134,7 @@ policy-reconciled readings are shown separately.**
 | Adversarial fixtures (injection, hidden text, encrypted, macro, image-only, foreign currency, …) | 11/11 expected behaviour; none reached approval | offline replay |
 | Retrieval, 26-question holdout set (MRR@10) | hybrid 0.891, vector 0.869, lexical 0.745 | live query embeddings |
 | Assistant, 24 questions incl. 8 refusals (prompt assistant_v2) | behaviour 24/24, required facts 14/14, expected source cited 14/14 | live, USD 0.0037 |
-| Automated tests | 669 passing, network-free | mocks and replay |
+| Automated tests | 673 passing, network-free | mocks and replay |
 | Mutation check (deliberate breaks of accounting, security and AI safeguards) | 41/41 caught | |
 | Total AI spend for development and evaluation | USD 0.07 | |
 
@@ -142,9 +145,9 @@ Every difference is explained in [docs/EVALUATION.md](docs/EVALUATION.md). The f
 
 | | |
 |---|---|
-| ![Results on the Dashboard](docs/portfolio/screenshots/02-dashboard-results.png) | ![A problem invoice](docs/portfolio/screenshots/04-problem-invoice.png) |
+| ![Results on Upload Invoices](docs/portfolio/screenshots/03-upload-results.png) | ![A problem invoice](docs/portfolio/screenshots/04-problem-invoice.png) |
 | A processed batch: summary and one row per invoice | A price above the PO: the difference and the recommended action |
-| ![Invoice Records](docs/portfolio/screenshots/06-records-batch-view.png) | ![AP Assistant](docs/portfolio/screenshots/09-assistant-open.png) |
+| ![Invoice Records](docs/portfolio/screenshots/06-records-batch-view.png) | ![AP Assistant](docs/portfolio/screenshots/08-assistant-open.png) |
 | Invoice Records: one row per processing run, opened inline | The floating AP Assistant (offline mode) |
 
 All screenshots: [docs/portfolio/](docs/portfolio/README.md), with a [case study](docs/portfolio/CASE_STUDY.md) and a
@@ -156,10 +159,12 @@ The app runs fully **without an API key**. Without live AI it can read only file
 the demo invoices in `data/samples/` (labelled "a recorded extraction, replayed at no cost"). Any other file is
 listed as not read, and nothing is invented for it. The assistant then answers from the records without AI.
 
-1. **Dashboard**: drop one or more files from `data/samples/` into the upload box → *Process Invoices*.
+1. **Upload Invoices** (or the button on the Dashboard): drop one or more files from `data/samples/` into the
+   upload box → *Process Invoices*.
 2. *View Details* on a valid invoice → *Approve & Post* → *View Accounting Records*.
 3. *View Details* on a flagged invoice: the discrepancy in plain English, the recommended action, posting blocked.
-4. **Invoice Records**: one row per processing run → *View*.
+4. **Dashboard**: the posted invoices in accounts payable, the journal entries and the summaries; **Invoice
+   Records**: one row per processing run → *View*.
 5. The round chat button (bottom right): "How much do I owe vendors?", then try "approve DOC-S-0001".
 
 Open the app in a new tab to start over with an empty session. The [user guide](docs/USER_GUIDE.md) has more.
@@ -211,7 +216,7 @@ Full list and roadmap: [docs/LIMITATIONS_AND_ROADMAP.md](docs/LIMITATIONS_AND_RO
 | [Security](docs/SECURITY.md) · [Privacy](docs/PRIVACY.md) | Threat model and safeguards; what is stored, sent and deleted |
 | [Service API and CLI](docs/SERVICE_API.md) · [Configuration](docs/CONFIGURATION.md) | Facade and command line; settings and policy parameters |
 | [Synthetic data](docs/SYNTHETIC_DATA.md) · [Testing](docs/TESTING.md) | How the fictional company was generated; test strategy |
-| [Deployment](docs/DEPLOYMENT.md) · [User guide](docs/USER_GUIDE.md) | Streamlit Community Cloud and spending limits; the three pages and who approves |
+| [Deployment](docs/DEPLOYMENT.md) · [User guide](docs/USER_GUIDE.md) | Streamlit Community Cloud and spending limits; the four pages and who approves |
 | [Decision log](DECISION_LOG.md) · [Test results](TEST_RESULTS.md) | Every design decision with its reason; every test run |
 
 ## License

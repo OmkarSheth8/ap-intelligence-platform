@@ -7,7 +7,7 @@ import html
 import streamlit as st
 
 from app import batches, invoice, state, ui
-from app.views.dashboard import UNREAD, category, status_of
+from app.views.upload import UNREAD, category, status_of
 from apfi.ui_support import format as fmt
 from apfi.ui_support import queries
 

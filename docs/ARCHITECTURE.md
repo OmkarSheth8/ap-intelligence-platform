@@ -5,7 +5,7 @@
 ```mermaid
 flowchart LR
     subgraph UI["Streamlit app (app/)"]
-        P[3 pages + floating assistant] --> S[state.py<br/>session, simulated roles, AI runtime, limits]
+        P[4 pages + floating assistant] --> S[state.py<br/>session, simulated roles, AI runtime, limits]
     end
     subgraph Core["Domain package (src/apfi/)"]
         SV[services.py<br/>Environment · Session]
@@ -47,7 +47,7 @@ flowchart LR
 
 | Layer | Package | Responsibility |
 |---|---|---|
-| Presentation | `app/`, `streamlit_app.py` | Three pages (Dashboard, Invoice Records, Accounting & Reports); `invoice.py` (one invoice view and its permitted actions); `plain.py` (plain-English check titles); `batches.py` (the session's batch history, kept in the browser session); `chat.py` (the floating AP Assistant); the simulated role behind each action; error boundary |
+| Presentation | `app/`, `streamlit_app.py` | Four pages (Dashboard: the session's financial overview from the same report functions; Upload Invoices; Invoice Records; Accounting & Reports); `invoice.py` (one invoice view and its permitted actions); `plain.py` (plain-English check titles); `batches.py` (the session's batch history, kept in the browser session); `chat.py` (the floating AP Assistant); the simulated role behind each action; error boundary |
 | Application facade | `apfi.services` | `Environment` (shared, read-only: settings, policy, recorded extractions, template) and `Session` (one visitor) |
 | Extraction | `apfi.extract`, `apfi.providers` | Safe intake, document text with positions, the model call, deterministic verification, caches |
 | Decisions | `apfi.workflow`, `apfi.controls`, `apfi.classify` | Facts from printed strings, the 19 controls, duplicate detection, coding, the lifecycle state machine |
@@ -60,7 +60,7 @@ flowchart LR
 ```mermaid
 sequenceDiagram
     actor U as Visitor
-    participant P as Dashboard
+    participant P as Upload Invoices page
     participant S as Session
     participant E as extract
     participant G as GuardChain (daily + session caps)

@@ -246,3 +246,17 @@ DEC-055 on branch `redesign/simplified-ui`; checkpoint tag `pre-minimal-85bfc6f`
 
 No AI request was made: the app ran with the key masked, only recorded extractions were replayed, and development
 AI spend is unchanged at USD 0.070781. Live AI extraction of new documents was not tested.
+
+## 2026-12-13: four pages, Dashboard overview (local, Windows 11, Python 3.12.4, Streamlit 1.67.0)
+
+DEC-056 on branch `redesign/simplified-ui`; checkpoint tag `pre-four-pages-04f9103`.
+
+| Check | Command | Result |
+|---|---|---|
+| Full test suite | `python -m pytest -q` | **673 passed, 0 failed, 0 skipped**. Against 669: `tests/app/test_app_pages.py` 26 → 30 (four pages; the Dashboard empty with every amount $0.00, counting processed invoices without moving a balance, following a posting and agreeing with the report functions; the parametrized page tests now include Upload Invoices); its Upload Invoices button is checked in the routed-entry test |
+| Mutation check | `python tools/mutation_check.py` | **41 of 41 safeguards caught**; source files restored |
+| Real browser | `python tools/smoke_browser.py` against the app served locally (key masked) | **26 of 26 checks passed**, no JavaScript errors, no horizontal scrolling at 390 px. A first run had 25 of 26: the reload check waited for the Invoice Records empty text while the script was on the Dashboard; it now checks that the Dashboard is back to $0.00 after the reload |
+| Upload to posted, timed | the same run | **6.1 s** for a scripted browser; not a measurement of people |
+| Confidentiality, with the maintainer's private denylist | `python tools/confidentiality_scan.py --denylist <private> --require-denylist` | 262 publishable files, 0 findings |
+
+No AI request was made; development AI spend is unchanged at USD 0.070781.

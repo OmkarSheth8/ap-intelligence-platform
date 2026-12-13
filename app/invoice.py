@@ -1,5 +1,5 @@
 """One invoice, end to end: the original document, what was extracted and how it was classified, the validation
-in plain English, and the decisions its status and the controls permit. The Dashboard shows it in full under
+in plain English, and the decisions its status and the controls permit. Upload Invoices shows it in full under
 View Details; Invoice Records shows the compact ``summary`` of each invoice in a batch.
 
 Every action goes through ``apfi.services.Session``; the workflow checks permission, approval limit, segregation

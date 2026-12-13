@@ -57,7 +57,7 @@ other paid infrastructure. It works without an API key (offline mode).
 Automated part: `python tools/smoke_browser.py --url <public URL> --out <folder>` (needs
 `requirements-browser.txt`). With live AI on, its one assistant question counts against the deployment's caps.
 
-Then open the URL and check by hand: three pages, each empty in a new tab; upload sample 1, Approve & Post and
+Then open the URL and check by hand: four pages, each empty in a new tab (the Dashboard all zeros); upload sample 1, Approve & Post and
 the journal entry; a problem invoice blocked with its recommended action; all eight samples; correcting sample 7
 and approving it; sample 8 paid only after its bank change is confirmed; two batches in Invoice Records; the
 reports reconciled; the floating assistant on every page, answering from the session and refusing "approve the

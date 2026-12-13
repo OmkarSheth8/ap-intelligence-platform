@@ -2,7 +2,7 @@
 
 Pages are rendered directly (``render()``) because ``st.navigation`` callable pages cannot be selected through
 ``AppTest.switch_page``; the routed entry point is tested separately for its default page. AppTest cannot drop
-files into ``st.file_uploader``, so a test "uploads" by calling ``dashboard.process`` (what the Process Invoices
+files into ``st.file_uploader``, so a test "uploads" by calling ``upload.process`` (what the Process Invoices
 button calls) with the bytes of the demo invoice files, whose extractions are recorded: no AI call is made, and
 nothing here is live AI evaluation. Every action is taken through the page's own buttons and checked in the
 session's ledger, never in the page text alone.
@@ -11,6 +11,7 @@ session's ledger, never in the page text alone.
 from __future__ import annotations
 
 import io
+import re
 import tempfile
 from decimal import Decimal
 from pathlib import Path
@@ -18,13 +19,15 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from app.views.dashboard import EMPTY_JOURNAL
 from apfi.accounting.journal import Actor
 from apfi.services import Environment, Session
+from apfi.ui_support import format as fmt
 from apfi.settings import project_root
 from apfi.workflow.lifecycle import WorkflowError
 
 ROOT = project_root()
-PAGES = ("dashboard", "records", "reports")
+PAGES = ("dashboard", "upload", "records", "reports")
 SAMPLES = sorted(p.name for p in (ROOT / "data" / "samples").iterdir() if p.suffix in (".pdf", ".docx", ".xlsx"))
 
 SCRIPT = """
@@ -32,12 +35,12 @@ import sys
 sys.path[:0] = [{src!r}, {root!r}]
 import streamlit as st
 from app import chat, state, ui
-from app.views import dashboard, {view}
+from app.views import upload, {view}
 ui.setup_page()
 state.session()
 for n, files in enumerate({uploads!r}):
     if st.session_state.get("_uploaded", 0) <= n:
-        dashboard.process(files)
+        upload.process(files)
         st.session_state["_uploaded"] = n + 1
 chat.render()
 {view}.render()
@@ -103,10 +106,11 @@ def _open(at: AppTest, doc_id: str) -> AppTest:
 # ------------------------------------------------------------------------------------------- pages
 
 
-def test_the_application_has_exactly_three_pages() -> None:
+def test_the_application_has_exactly_four_pages() -> None:
     from app import main
 
-    assert [title for _, title, _, _ in main.PAGES] == ["Dashboard", "Invoice Records", "Accounting & Reports"]
+    assert [title for _, title, _, _ in main.PAGES] == ["Dashboard", "Upload Invoices", "Invoice Records",
+                                                        "Accounting & Reports"]
 
 
 @pytest.mark.parametrize("view", PAGES)
@@ -121,6 +125,9 @@ def test_a_new_session_starts_empty_on_every_page(view: str) -> None:
     assert not at.session_state["batches"] if "batches" in at.session_state else True
     text = _text(at)
     if view == "dashboard":
+        assert "No transactions yet" in text and EMPTY_JOURNAL in text
+        assert set(re.findall(r"-?\$[\d,]+\.\d\d", text)) == {"$0.00"}    # every amount on the page is zero
+    if view == "upload":
         assert "AI Accounts Payable" in text and "Intelligent invoice processing and automated accounting." in text
         assert "This is a portfolio demonstration project." in text
         assert "Results" not in text and not at.metric          # no figures before anything is processed
@@ -133,15 +140,19 @@ def test_a_new_session_starts_empty_on_every_page(view: str) -> None:
         assert "Process and post invoices to generate accounting records." in text
 
 
-def test_the_routed_entry_point_opens_on_the_upload_page() -> None:
+def test_the_routed_entry_point_opens_on_the_dashboard() -> None:
     at = AppTest.from_file(str(ROOT / "streamlit_app.py"), default_timeout=180)
     at.run()
     _ok(at)
     text = _text(at)
-    assert "Upload your invoices" in text or "AI Accounts Payable" in text
+    assert "Financial overview" in text and "AI Accounts Payable" not in text
     assert any(b.key == "chat_fab" for b in at.button)          # the floating assistant is there
-    assert not any(b.label in ("Try Sample Invoices", "Upload Invoices") for b in at.button)   # no sample buttons
+    assert not any(b.label in ("Try Sample Invoices", "All 8 samples") for b in at.button)   # no sample buttons
+    assert [b.key for b in at.button if b.label == "Upload Invoices"] == ["dash_upload"]
     assert not at.selectbox                                       # no persona selector
+    at.button(key="dash_upload").click().run()                   # the button opens the Upload Invoices page
+    _ok(at)
+    assert "AI Accounts Payable" in _text(at) and "Financial overview" not in _text(at)
 
 
 def test_two_visitors_never_share_a_ledger_or_a_history() -> None:
@@ -158,10 +169,10 @@ def test_two_visitors_never_share_a_ledger_or_a_history() -> None:
 
 def test_a_new_browser_session_starts_empty_after_work_in_another() -> None:
     """Closing a tab and opening the app again is a new Streamlit session: it gets a new workspace and history."""
-    before = _page("dashboard", uploads=[_files(1)])
+    before = _page("upload", uploads=[_files(1)])
     before.run()
     old = _session(before)
-    after = _page("dashboard")
+    after = _page("upload")
     after.run()
     new = _session(after)
     assert new.session_id != old.session_id
@@ -192,7 +203,7 @@ def test_a_swept_workspace_leaves_no_history_of_its_books_behind() -> None:
 
 
 def test_one_uploaded_invoice_is_processed_and_shown_on_the_dashboard() -> None:
-    at = _page("dashboard", uploads=[_files(1)])
+    at = _page("upload", uploads=[_files(1)])
     at.run()
     _ok(at)
     batch = at.session_state["batches"][0]
@@ -208,7 +219,7 @@ def test_one_uploaded_invoice_is_processed_and_shown_on_the_dashboard() -> None:
 
 
 def test_approve_and_post_records_a_balanced_entry_and_the_reports_follow() -> None:
-    at = _page("dashboard", uploads=[_files(1)])
+    at = _page("upload", uploads=[_files(1)])
     at.run()
     _open(at, "DOC-S-0001")
     at.button(key="approve_post_DOC-S-0001").click().run()
@@ -234,6 +245,60 @@ def test_approve_and_post_records_a_balanced_entry_and_the_reports_follow() -> N
     reports.run()
     _ok(reports)
     assert "Process and post invoices" not in _text(reports)
+
+
+def _dashboard(sid: str) -> tuple[AppTest, str]:
+    at = _page("dashboard", apfi_session_id=sid)
+    at.run()
+    _ok(at)
+    return at, _text(at) + "\n".join(h.proto.body for h in at.get("html"))     # the panels' HTML as drawn
+
+
+def _kpi(text: str, label: str) -> str:
+    """The value printed in the KPI card with this label."""
+    found = re.search(r'ap-kpi-label">' + re.escape(label) + r'</div><div class="ap-kpi-value">([^<]*)</div>', text)
+    assert found, label
+    return found.group(1)
+
+
+def test_the_dashboard_counts_processed_invoices_but_no_balance_moves_before_posting() -> None:
+    at = _page("upload", uploads=[_files(1, 4)])                 # one valid invoice, one with a PO price problem
+    at.run()
+    _, text = _dashboard(at.session_state["apfi_session_id"])
+    assert _kpi(text, "Invoices Processed") == "2"
+    assert _kpi(text, "Accounts Payable") == "$0.00" and _kpi(text, "Total Posted Amount") == "$0.00"
+    assert _kpi(text, "Trial Balance Status") == "No transactions yet"
+    assert EMPTY_JOURNAL in text
+    assert set(re.findall(r"-?\$[\d,]+\.\d\d", text)) == {"$0.00"}    # extracted amounts are not balances
+
+
+def test_the_dashboard_follows_posting_and_agrees_with_the_reports() -> None:
+    at = _page("upload", uploads=[_files(1, 4)])
+    at.run()
+    _open(at, "DOC-S-0001")
+    at.button(key="approve_post_DOC-S-0001").click().run()
+    assert _status(at, "DOC-S-0001") == "posted" and _status(at, "DOC-S-0002") == "exception"
+    sid = at.session_state["apfi_session_id"]
+    _, text = _dashboard(sid)
+    s = _session(at)
+    ap = next(r for r in s.reconciliations() if r.name == "Accounts payable")
+    bs, inc, aging = s.balance_sheet(), s.income_statement(), s.ap_aging()
+    # Only the posted invoice counts: the flagged $4,250.00 invoice moves nothing.
+    assert _kpi(text, "Accounts Payable") == "$7,655.00" == fmt.usd(ap.ledger) == fmt.usd(aging.total)
+    assert _kpi(text, "Total Posted Amount") == "$7,655.00"
+    assert _kpi(text, "Trial Balance Status") == "Balanced" and s.trial_balance().balanced
+    assert _kpi(text, "Invoices Processed") == "2"
+    with s.reader() as conn:
+        je_id = conn.execute("SELECT je_id FROM journal_entries WHERE doc_id = 'DOC-S-0001' AND status = 'posted'"
+                             ).fetchone()[0]
+    assert je_id in text and "HAL-24871" in text and "KES-88317" not in text
+    assert "Reconciled" in text and ap.reconciled
+    for label, value in (("Total Liabilities &amp; Equity", bs.liabilities.total + bs.total_equity),
+                         ("Cost of Goods Sold", inc.cost_of_sales.total),
+                         ("Operating Expenses", inc.operating_expenses.total), ("Total outstanding", aging.total)):
+        assert f"<td>{label}</td><td class=\"num\">{fmt.usd(value)}</td>" in text, label
+    assert fmt.usd(inc.net_income) in text and s.cash_flow().net_change == 0     # unpaid: no cash moved
+    assert aging.buckets["current"] == Decimal("7655.00")
 
 
 def test_each_processing_run_is_its_own_batch_with_a_working_view() -> None:
@@ -262,7 +327,7 @@ def test_a_file_that_cannot_be_read_is_reported_and_left_out_of_the_total() -> N
     book.active.append(["Total", "100.00"])
     data = io.BytesIO()
     book.save(data)
-    at = _page("dashboard", uploads=[_files(2) + [("new_invoice.xlsx", data.getvalue())]])
+    at = _page("upload", uploads=[_files(2) + [("new_invoice.xlsx", data.getvalue())]])
     at.run()
     _ok(at)
     batch = at.session_state["batches"][0]
@@ -274,7 +339,7 @@ def test_a_file_that_cannot_be_read_is_reported_and_left_out_of_the_total() -> N
 
 
 def test_an_invoice_with_a_problem_is_never_posted_and_says_what_to_do() -> None:
-    at = _page("dashboard", uploads=[_files(4)])
+    at = _page("upload", uploads=[_files(4)])
     at.run()
     _open(at, "DOC-S-0001")
     _ok(at)
@@ -289,7 +354,7 @@ def test_an_invoice_with_a_problem_is_never_posted_and_says_what_to_do() -> None
 
 
 def test_an_unknown_vendor_is_missing_reference_data_not_a_verified_vendor() -> None:
-    at = _page("dashboard", uploads=[_files(5)])
+    at = _page("upload", uploads=[_files(5)])
     at.run()
     _open(at, "DOC-S-0001")
     _ok(at)
@@ -300,7 +365,7 @@ def test_an_unknown_vendor_is_missing_reference_data_not_a_verified_vendor() -> 
 
 
 def test_a_corrected_invoice_is_approved_by_someone_else_and_posted() -> None:
-    at = _page("dashboard", uploads=[_files(7)])
+    at = _page("upload", uploads=[_files(7)])
     at.run()
     _open(at, "DOC-S-0001")
     assert at.button(key="approve_post_DOC-S-0001").disabled
@@ -325,7 +390,7 @@ def test_a_corrected_invoice_is_approved_by_someone_else_and_posted() -> None:
 
 
 def test_a_review_request_is_recorded_and_changes_nothing() -> None:
-    at = _page("dashboard", uploads=[_files(5)])
+    at = _page("upload", uploads=[_files(5)])
     at.run()
     _open(at, "DOC-S-0001")
     at.button(key="review_go_DOC-S-0001").click().run()
@@ -339,7 +404,7 @@ def test_a_review_request_is_recorded_and_changes_nothing() -> None:
 
 
 def test_the_same_invoice_uploaded_again_is_caught_as_a_duplicate_and_rejected() -> None:
-    at = _page("dashboard", uploads=[_files(2), _files(2)])
+    at = _page("upload", uploads=[_files(2), _files(2)])
     at.run()
     _ok(at)
     assert _status(at, "DOC-S-0002") == "exception"
@@ -352,7 +417,7 @@ def test_the_same_invoice_uploaded_again_is_caught_as_a_duplicate_and_rejected()
 
 
 def test_the_cfo_invoice_posts_but_is_paid_only_after_the_bank_change_is_confirmed() -> None:
-    at = _page("dashboard", uploads=[_files(8)])
+    at = _page("upload", uploads=[_files(8)])
     at.run()
     _open(at, "DOC-S-0001")
     at.button(key="approve_post_DOC-S-0001").click().run()
@@ -392,14 +457,15 @@ def test_the_chat_opens_on_every_page_without_leaving_it(view: str) -> None:
     assert any(b.key == "chat_close" for b in at.button) and at.text_input(key="chat_text")
     text = _text(at)
     assert "AP Assistant" in text and "Hi! I can help you understand your invoices" in text
-    heading = {"dashboard": "AI Accounts Payable", "records": "Invoice Records", "reports": "Accounting & Reports"}
+    heading = {"dashboard": "Financial overview", "upload": "AI Accounts Payable", "records": "Invoice Records",
+               "reports": "Accounting & Reports"}
     assert heading[view] in before and heading[view] in text      # still on the same page
     at.button(key="chat_close").click().run()
     assert at.session_state["chat_open"] is False
 
 
 def test_the_chat_says_when_nothing_was_processed_and_keeps_its_history() -> None:
-    at = _page("dashboard", chat_open=True)
+    at = _page("upload", chat_open=True)
     at.run()
     at.text_input(key="chat_text").set_value("How much do I owe vendors?")
     at.button(key="FormSubmitter:chat_form-Send").click().run()
@@ -413,7 +479,7 @@ def test_the_chat_says_when_nothing_was_processed_and_keeps_its_history() -> Non
 
 
 def test_the_chat_answers_from_this_session_and_refuses_actions() -> None:
-    at = _page("dashboard", uploads=[_files(1, 4, 5)], chat_open=True)
+    at = _page("upload", uploads=[_files(1, 4, 5)], chat_open=True)
     at.run()
     at.text_input(key="chat_text").set_value("How many invoices have I processed?")
     at.button(key="FormSubmitter:chat_form-Send").click().run()
@@ -449,14 +515,14 @@ ui.guarded(broken)()
 
 
 def test_the_source_link_is_offered_only_when_configured() -> None:
-    at = _page("dashboard")
+    at = _page("upload")
     at.run()
     url = Environment.load(ROOT).loaded.settings.app.source_url
     assert ("Source code" in _text(at)) == bool(url)   # AGPL-3.0 section 13: offered whenever configured
 
 
 def test_offline_explanations_are_not_labelled_as_ai() -> None:
-    at = _page("dashboard", uploads=[_files(4)])
+    at = _page("upload", uploads=[_files(4)])
     at.run()
     _open(at, "DOC-S-0001")
     _ok(at)

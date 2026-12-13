@@ -3,15 +3,16 @@
 AP Intelligence is an on-demand tool: upload invoices, review what was read, post the ones that pass, and read the
 accounting records they produce. Everything you do lives in your browser session only.
 
-## The three pages
+## The four pages
 
 | Page | What it is for |
 |---|---|
-| Dashboard | Upload one or more invoices (PDF, Word or Excel), then **Process Invoices**. The results appear below: invoices processed, total extracted amount, valid and flagged, and one row per invoice with **View Details** |
+| Dashboard | The session's financial overview, also before anything is uploaded (then every figure is zero): accounts payable, trial balance status, invoices processed and the total posted; the latest journal entries; the accounts payable subledger against the general ledger; and summaries of the balance sheet, income statement and AP aging. The **Upload Invoices** button opens the upload page |
+| Upload Invoices | Upload one or more invoices (PDF, Word or Excel), then **Process Invoices**. The results appear below: invoices processed, total extracted amount, valid and flagged, and one row per invoice with **View Details** |
 | Invoice Records | One row per processed batch: date and time, number of invoices, total amount, **View**. View opens the batch in place: each invoice's vendor, number, amount, category, validation, status, posting, discrepancies and journal entry |
 | Accounting & Reports | Journal entries, accounts payable, general ledger, balance sheet, income statement, cash flow statement and AP aging, generated only from the invoices you posted in this session |
 
-The round button at the bottom right opens the **AP Assistant** on every page. It answers questions about the
+The round button at the bottom right opens the **AP Assistant** on all four pages. It answers questions about the
 invoices, discrepancies and records of your session. It is read-only: it never approves, posts or pays.
 
 ## Reviewing an invoice

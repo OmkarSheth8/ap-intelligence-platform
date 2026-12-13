@@ -2,9 +2,9 @@
 
     python tools/smoke_browser.py --url http://localhost:8501 [--out DIR] [--browser msedge|chromium] [--headed]
 
-Checks the three pages empty, then uploads the repository's demo invoice files (test fixtures whose extractions
+Checks the four pages empty (the Dashboard showing zeros), then uploads the repository's demo invoice files (test fixtures whose extractions
 are recorded, so no AI call is made unless the server itself has live AI on) in two batches, opens an invoice,
-approves and posts it, and checks the batch history, the reports and the floating assistant on every page. Then
+approves and posts it, and checks the Dashboard figures, the batch history, the reports and the floating assistant on every page. Then
 the session lifecycle as a browser sees it: a reload, a new tab and a second visitor each get an empty workspace,
 while page changes keep the data. Finally a phone-sized layout. The upload-to-posted path is timed; that is a
 scripted browser's time, not a measurement of people. Screenshots go to ``--out``.
@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -23,8 +24,11 @@ from urllib.parse import urlparse
 
 from playwright.sync_api import Page, sync_playwright
 
-PAGES = {"Dashboard": "dashboard", "Invoice Records": "records", "Accounting & Reports": "reports"}
-HEADINGS = {"dashboard": "AI Accounts Payable", "records": "Invoice Records", "reports": "Accounting & Reports"}
+PAGES = {"Dashboard": "dashboard", "Upload Invoices": "upload", "Invoice Records": "records",
+         "Accounting & Reports": "reports"}
+HEADINGS = {"dashboard": "Dashboard", "upload": "AI Accounts Payable", "records": "Invoice Records",
+            "reports": "Accounting & Reports"}
+AMOUNT = re.compile(r"-?\$[\d,]+\.\d\d")
 ERROR_TEXT = "Something went wrong on this page"
 SAMPLES = Path(__file__).resolve().parents[1] / "data" / "samples"
 EMPTY_RECORDS = "No invoices have been processed yet."
@@ -66,9 +70,8 @@ def wait_text(page: Page, text: str, timeout_ms: int = 120_000) -> bool:
 
 def start(page: Page, url: str) -> None:
     page.goto(url, wait_until="domcontentloaded", timeout=60_000)
-    page.get_by_role("heading", name="AI Accounts Payable").wait_for(timeout=90_000)
-    settle(page)
-    page.locator('[data-testid="stFileUploaderDropzone"]').first.wait_for(timeout=60_000)
+    page.get_by_role("heading", name="Dashboard").first.wait_for(timeout=90_000)
+    page.get_by_text("Accounts Payable Aging").first.wait_for(timeout=60_000)
     settle(page)
 
 
@@ -125,13 +128,19 @@ def main() -> int:
         sidebar = page.locator('[data-testid="stSidebar"]')
         links = sidebar.locator('[data-testid="stSidebarNavLink"]')
         names = [links.nth(i).inner_text().strip().split("\n")[-1] for i in range(links.count())]
-        check("the sidebar has exactly three pages", names == list(PAGES), ", ".join(names))
+        check("the sidebar has exactly four pages", names == list(PAGES), ", ".join(names))
         body = page.locator("body").inner_text()
-        check("the landing page is the upload page, with nothing preloaded",
-              "Automatically extract, categorize and validate invoices" in body
-              and "This is a portfolio demonstration project." in body and "Invoices processed" not in body
-              and "$" not in body)
+        check("the landing page is the Dashboard, every figure zero",
+              "Financial overview" in body and "No transactions yet" in body
+              and set(AMOUNT.findall(body)) == {"$0.00"}, text=body)
         page.screenshot(path=str(out / "1-dashboard-empty.png"))
+        page.get_by_role("button", name="Upload Invoices").click()
+        page.get_by_role("heading", name="AI Accounts Payable").wait_for(timeout=60_000)
+        settle(page)
+        body = page.locator("body").inner_text()
+        check("the Dashboard button opens the upload page, with nothing preloaded",
+              "upload" in urlparse(page.url).path and "Automatically extract, categorize and validate invoices" in body
+              and "This is a portfolio demonstration project." in body and "$" not in body, text=body)
         text = open_page(page, sidebar, "Invoice Records", "records")
         check("invoice records start empty", EMPTY_RECORDS in text)
         text = open_page(page, sidebar, "Accounting & Reports", "reports")
@@ -154,12 +163,12 @@ def main() -> int:
             fab(page).click()
             settle(page)
 
-        # One invoice, then a batch of three: results on the dashboard, approve and post, timed.
-        open_page(page, sidebar, "Dashboard", "dashboard")
+        # One invoice, then a batch of three: results on the upload page, approve and post, timed.
+        open_page(page, sidebar, "Upload Invoices", "upload")
         started = time.time()
         ok = upload(page, [samples[0]])
         body = page.locator("body").inner_text()
-        check("a single upload is processed and shown on the dashboard", ok and "$7,655.00" in body)
+        check("a single upload is processed and shown on the upload page", ok and "$7,655.00" in body)
         page.get_by_role("button", name="View Details").first.click()
         # The checks are drawn last in the details panel: wait for them, not for its first lines.
         ok = wait_text(page, "Approval by AP Manager") and wait_text(page, "Vendor verified")
@@ -175,7 +184,11 @@ def main() -> int:
         ok = wait_text(page, "Debits equal credits", 60_000)
         body = page.locator("body").inner_text()
         check("the accounting records update and reconcile", ok and EMPTY_REPORTS not in body, text=body)
-        open_page(page, sidebar, "Dashboard", "dashboard")
+        text = open_page(page, sidebar, "Dashboard", "dashboard")
+        check("the Dashboard shows the posted invoice: payable, balanced, its journal entry",
+              "Balanced" in text and "HAL-24871" in text and "JE-S-" in text and "Reconciled" in text
+              and text.count("$7,655.00") >= 3, text=text)
+        open_page(page, sidebar, "Upload Invoices", "upload")
         ok = upload(page, [samples[1], samples[3], samples[4]])
         body = page.locator("body").inner_text()
         check("a batch of three is processed; the problems are flagged in plain English",
@@ -192,6 +205,9 @@ def main() -> int:
         settle(page)
         text = page.locator("body").inner_text()
         check("view opens a batch inline", "KES-88317" in text and "BV-2610" in text, text=text)
+        text = open_page(page, sidebar, "Dashboard", "dashboard")
+        check("flagged and unposted invoices change no Dashboard balance", "KES-88317" not in text
+              and "$7,655.00" in text and "$4,250.00" not in text, text=text)
         page.screenshot(path=str(out / "3-records.png"), full_page=True)
         check("no page shows the error boundary", ERROR_TEXT not in text)
 
@@ -205,9 +221,10 @@ def main() -> int:
         start(other, args.url)
         text = open_page(other, other.locator('[data-testid="stSidebar"]'), "Accounting & Reports", "reports")
         check("a second visitor starts empty", EMPTY_REPORTS in text)
-        page.reload(wait_until="domcontentloaded")          # on the Invoice Records page
-        ok = wait_text(page, EMPTY_RECORDS, 90_000)
-        check("a reload starts an empty session", ok, text=page.locator("body").inner_text())
+        page.reload(wait_until="domcontentloaded")          # on the Dashboard, which showed the posted invoice
+        ok = wait_text(page, "No transactions yet", 90_000)
+        body = page.locator("body").inner_text()
+        check("a reload starts an empty session", ok and set(AMOUNT.findall(body)) == {"$0.00"}, text=body)
         check("no JavaScript errors", not console_errors, "; ".join(console_errors[:3]))
 
         # A phone-sized screen.
@@ -220,6 +237,9 @@ def main() -> int:
         chat_ok = phone.locator(".st-key-chat_panel").first.is_visible()
         phone.screenshot(path=str(out / "5-mobile-chat.png"))
         fab(phone).click()
+        settle(phone)
+        phone.get_by_role("button", name="Upload Invoices").click()
+        phone.get_by_role("heading", name="AI Accounts Payable").wait_for(timeout=60_000)
         settle(phone)
         upload(phone, [samples[0]])
         wide_results = phone.evaluate("document.documentElement.scrollWidth - window.innerWidth")

@@ -1,14 +1,15 @@
-"""Routing: the application name and exactly three pages in the sidebar, and the floating AP Assistant."""
+"""Routing: the application name and exactly four pages in the sidebar, and the floating AP Assistant."""
 
 from __future__ import annotations
 
 import streamlit as st
 
 from app import chat, nav, state, ui
-from app.views import dashboard, records, reports
+from app.views import dashboard, records, reports, upload
 
 PAGES = [
     (dashboard.render, "Dashboard", ":material/space_dashboard:", "dashboard"),
+    (upload.render, "Upload Invoices", ":material/upload_file:", "upload"),
     (records.render, "Invoice Records", ":material/receipt_long:", "records"),
     (reports.render, "Accounting & Reports", ":material/account_balance:", "reports"),
 ]
