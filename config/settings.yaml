@@ -10,7 +10,7 @@ app:
   product_name: "AP Intelligence Platform"
   demo_as_of: "2026-12-15"          # fixed so aging and due dates do not drift; shown on every report
   company_file: "data/company/company.json"
-  source_url: "https://github.com/OmkarSheth8/ap-intelligence-platform"                    # the public repository URL, set at release; shown in the sidebar and About page (AGPL-3.0 s13)
+  source_url: "https://github.com/OmkarSheth8/ap-intelligence-platform"                    # the public repository URL, set at release; shown under the Dashboard disclaimer (AGPL-3.0 s13)
 
 paths:
   data_dir: "data"
@@ -95,7 +95,7 @@ public:
     live_extractions: 5
     assistant_questions: 10
     ai_explanations: 20
-    uploads: 10
+    uploads: 30                      # files per session (each batch is still at most extraction.limits.max_documents)
   workspace_ttl_minutes: 120
   min_seconds_between_ai_requests: 3
   max_ai_requests_per_minute: 30     # across every visitor of one server process

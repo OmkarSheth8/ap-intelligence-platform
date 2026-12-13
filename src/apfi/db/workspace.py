@@ -31,26 +31,27 @@ def default_base() -> Path:
     return Path(tempfile.gettempdir()) / "apfi-sessions"
 
 
-def template_fingerprint(data_dir: Path) -> str:
-    digest = hashlib.sha256()
+def template_fingerprint(data_dir: Path, *, history: bool = False) -> str:
+    digest = hashlib.sha256(b"history" if history else b"reference")
     for part in (data_fingerprint(Path(data_dir)), schema_sql(), Path(seed.__file__).read_text(encoding="utf-8")):
         digest.update(hashlib.sha256(part.encode("utf-8")).digest())
     return digest.hexdigest()
 
 
-def template_for(data_dir: Path, cache_dir: Path | None = None) -> Path:
-    """The seeded template for this exact company data, schema and seeding code (built once, then reused).
+def template_for(data_dir: Path, cache_dir: Path | None = None, *, history: bool = False) -> Path:
+    """The template for this exact company data, schema, seeding code and kind (built once, then reused):
+    reference data only by default, or with the synthetic history (a test fixture) when ``history`` is set.
 
-    The cache key covers all three: a template built by an earlier schema or loader is never reused."""
+    The cache key covers all four: a template built by an earlier schema or loader is never reused."""
     cache_dir = Path(cache_dir) if cache_dir else Path(tempfile.gettempdir()) / "apfi-templates"
-    fingerprint = template_fingerprint(Path(data_dir))
-    path = cache_dir / f"ledger-{fingerprint[:24]}.db"
+    fingerprint = template_fingerprint(Path(data_dir), history=history)
+    path = cache_dir / f"ledger-{'history' if history else 'reference'}-{fingerprint[:24]}.db"
     with _TEMPLATE_LOCK:
         if not path.exists():
             cache_dir.mkdir(parents=True, exist_ok=True)
             partial = cache_dir / f".building-{uuid.uuid4().hex}.db"
             try:
-                build_template(Path(data_dir), partial)
+                build_template(Path(data_dir), partial, history=history)
                 os.replace(partial, path)
             finally:
                 partial.unlink(missing_ok=True)

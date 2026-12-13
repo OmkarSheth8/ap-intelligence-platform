@@ -230,3 +230,19 @@ Frontend simplification (DEC-054) on branch `redesign/simplified-ui`; checkpoint
 | Secrets | `python tools/confidentiality_scan.py` | 0 findings |
 
 No AI request was made: the app ran with the key masked, and development AI spend is unchanged at USD 0.070781.
+
+## 2026-12-13: minimal three-page tool (local, Windows 11, Python 3.12.4, Streamlit 1.67.0)
+
+DEC-055 on branch `redesign/simplified-ui`; checkpoint tag `pre-minimal-85bfc6f`.
+
+| Check | Command | Result |
+|---|---|---|
+| Full test suite | `python -m pytest -q` | **669 passed, 0 failed, 0 skipped** in 186 s. Against the 660 of the five-page redesign: `tests/app/test_app_pages.py` 27 → 26 (rewritten for three pages, the floating assistant, batch history, empty sessions and the swept-workspace case); `tests/integration/test_reference_session.py` new, 9; `tests/app/test_ui_text.py` 6 → 7 (the stylesheet survives the page sanitizer). The engine tests that rely on the synthetic history run on the history fixture with their assertions unchanged |
+| Mutation check | `python tools/mutation_check.py` | **41 of 41 safeguards caught**; source files restored |
+| Real browser | `python tools/smoke_browser.py` against the app served locally (key masked) | **22 of 22 checks passed**: three pages each empty at first, the assistant on every page, upload → details → Approve & Post → reconciled reports, a blocked problem invoice, two batches in the history, a new tab, a second visitor and a reload each empty, no JavaScript errors, no horizontal scrolling at 390 px. The first run had 21 of 22: the script read the details panel before its checks were drawn; it now waits for them, with the same assertion |
+| Upload to posted, timed | the same run | **6.8 s** for a scripted browser; not a measurement of people |
+| Confidentiality, with the maintainer's private denylist | `python tools/confidentiality_scan.py --denylist <private> --require-denylist` | 262 publishable files, 0 findings |
+| Secrets | `python tools/confidentiality_scan.py` | 0 findings |
+
+No AI request was made: the app ran with the key masked, only recorded extractions were replayed, and development
+AI spend is unchanged at USD 0.070781. Live AI extraction of new documents was not tested.

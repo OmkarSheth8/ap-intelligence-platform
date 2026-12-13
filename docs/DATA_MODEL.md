@@ -35,10 +35,10 @@ erDiagram
 | Group | Tables | Notes |
 |---|---|---|
 | Master data | `accounts` (44), `departments` (9), `vendors` (20), `purchase_orders` (61), `po_lines` (116), `goods_receipts` (116), `contracts` (8), `tax_jurisdictions` (2), `periods` (12), `personas` (6), `approval_matrix` (5) | Seeded from `data/company/`; never deleted; personas and the matrix never change |
-| Documents | `invoices`, `invoice_lines`, `invoice_status_transitions` | Statuses follow the transition table; history invoices (203) are seeded |
+| Documents | `invoices`, `invoice_lines`, `invoice_status_transitions` | Statuses follow the transition table; history invoices (203) are seeded in the history fixture only (DEC-055) |
 | AI and verification | `extractions`, `llm_calls` | The raw extraction record and its verification; every live call with tokens, latency and cost |
 | Controls and workflow | `validation_runs`, `control_results`, `holds`, `corrections`, `approvals`, `coding_suggestions`, `vendor_changes`, `period_events` | Append-only history; a correction or revalidation is a new run, never an edit |
-| Ledger | `journal_entries`, `journal_lines`, `payments`, `payment_allocations` | 563 seeded entries (opening balances, monthly summaries, detailed AP history) and 193 payments |
+| Ledger | `journal_entries`, `journal_lines`, `payments`, `payment_allocations` | The history fixture seeds 563 entries (opening balances, monthly summaries, detailed AP history) and 193 payments; the application's sessions start with none (DEC-055) |
 | Audit | `audit_log`, `meta` | Every action with actor role, simulated name, entity and detail |
 
 Every list above is enforced, not just conventional: see the invariants in [ACCOUNTING.md](ACCOUNTING.md).

@@ -228,6 +228,56 @@ def list_documents(conn: sqlite3.Connection, *, status: str | None = None, hold:
                    {"rows": [dict(r) for r in rows], "filter": described})]
 
 
+PLAIN_STATUS = {"exception": "needs attention", "extraction_failed": "not readable", "pending_approval":
+                "ready to approve", "approved": "approved, not yet posted", "posted": "posted, unpaid", "paid": "paid",
+                "applied": "credit applied", "rejected": "rejected", "duplicate": "rejected as duplicate",
+                "reversed": "reversed", "received": "received", "extracted": "extracted"}
+
+
+def session_overview(conn: sqlite3.Connection) -> list[Record]:
+    """What this session has processed: documents, the extracted total (amounts that could not be read are
+    counted, never guessed), how many were flagged, what is posted and what is still owed."""
+    rows = conn.execute(
+        "SELECT i.doc_id, i.status, i.total_cents, EXISTS (SELECT 1 FROM control_results c WHERE c.doc_id = i.doc_id "
+        "AND c.outcome IN ('fail', 'review') AND c.run_id = (SELECT MAX(run_id) FROM validation_runs "
+        "WHERE doc_id = i.doc_id)) AS flagged FROM invoices i WHERE i.origin <> 'history' ORDER BY i.doc_id"
+    ).fetchall()
+    if not rows:
+        return [Record("overview", "Session overview", "No invoices have been processed in this session yet, so "
+                       "there are no invoice records, journal entries or balances to report.",
+                       "Document register (this session)", set(), {"documents": 0})]
+    known = [r["total_cents"] for r in rows if r["total_cents"] is not None]
+    total = _amt(sum(known))
+    unread = len(rows) - len(known)
+    flagged = sum(1 for r in rows if r["flagged"] or r["status"] in ("exception", "extraction_failed"))
+    posted = [r for r in rows if r["status"] in ("posted", "paid", "applied")]
+    posted_total = _amt(sum(r["total_cents"] or 0 for r in posted))
+    owed = sum((i.amount for i in st.open_items(conn)), Decimal("0"))
+    by_status: dict[str, int] = {}
+    for r in rows:
+        by_status[r["status"]] = by_status.get(r["status"], 0) + 1
+    text = [f"This session has processed {len(rows)} document(s); the extracted invoice amounts total {usd(total)}"
+            + (f" ({unread} document(s) without a readable amount are not included)" if unread else "") + ".",
+            f"{flagged} flagged with a problem to resolve or review; {len(rows) - flagged} passed every check.",
+            "By status: " + "; ".join(f"{PLAIN_STATUS.get(k, k)} {n}" for k, n in sorted(by_status.items())) + ".",
+            f"Posted to the ledger: {len(posted)} invoice(s), {usd(posted_total)}. Owed to vendors (posted and "
+            f"unpaid): {usd(owed)}."]
+    return [Record("overview", "Session overview", "\n".join(text), "Document register (this session)",
+                   {abs(x) for x in (total, posted_total, owed) if x is not None},
+                   {"documents": len(rows), "total": total, "flagged": flagged, "owed": owed})]
+
+
+def recent_journal(conn: sqlite3.Connection, *, limit: int = 2) -> list[Record]:
+    """The latest posted invoice entries of this session (for "explain this journal entry" without a document)."""
+    docs = [r[0] for r in conn.execute(
+        "SELECT doc_id FROM journal_entries WHERE status = 'posted' AND doc_id IS NOT NULL "
+        "ORDER BY posted_at DESC, je_id DESC LIMIT ?", (max(1, min(int(limit), 5)),))]
+    out: list[Record] = []
+    for doc in dict.fromkeys(docs):
+        out.extend(journal(conn, doc))
+    return out
+
+
 def ap_summary(conn: sqlite3.Connection, as_of: date) -> list[Record]:
     aging = st.ap_aging(conn, as_of)
     pipeline = st.pipeline(conn)

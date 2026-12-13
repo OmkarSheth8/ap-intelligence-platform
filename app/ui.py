@@ -19,13 +19,22 @@ from apfi.ui_support.queries import ROLE_LABELS
 
 log = logging.getLogger("apfi.app")
 
+APP_NAME = "AP Intelligence"
 PRODUCT = "AI Accounts Payable"
-SYNTHETIC_NOTICE = ("Synthetic data for a fictional company. Approvals and payments are simulated; nothing reaches "
-                    "a bank or an ERP. Upload only synthetic or non-confidential documents.")
+TAGLINE = "Intelligent invoice processing and automated accounting."
+DISCLAIMER = ("This is a portfolio demonstration project. Not intended for enterprise use or processing "
+              "confidential financial documents.")
+
+CLOUD = (
+    "PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCcgZmlsbD0nbm9uZScgc3Ry"
+    "b2tlPScjMjU2M0VCJyBzdHJva2Utd2lkdGg9JzEuNicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3Jv"
+    "dW5kJz48cGF0aCBkPSdNNyAxOGE0LjUgNC41IDAgMCAxLS42LTguOTZBNiA2IDAgMCAxIDE4IDguNWE0IDQgMCAwIDEgLjUgNy45"
+    "NycvPjxwYXRoIGQ9J00xMiAxMnY4Jy8+PHBhdGggZD0nTTguNSAxNS41IDEyIDEybDMuNSAzLjUnLz48L3N2Zz4="
+)  # a cloud-upload icon (SVG); encoded, because the page sanitizer drops a style block holding markup
 
 CSS = """
 <style>
-.block-container {max-width: 1480px; padding-top: 2.2rem; padding-bottom: 2rem; padding-left: 2rem; padding-right: 2rem;}
+.block-container {max-width: 1320px; padding-top: 2.2rem; padding-bottom: 6rem; padding-left: 2rem; padding-right: 2rem;}
 h1 {padding-top: 0 !important; padding-bottom: 0.1rem !important;}
 [data-testid="stMetricLabel"] p {white-space: normal;}
 .ap-subtitle {color: #475569; font-size: 0.98rem; margin: -0.35rem 0 0.7rem 0;}
@@ -53,8 +62,56 @@ h1 {padding-top: 0 !important; padding-bottom: 0.1rem !important;}
 @media (max-width: 560px) {.ap-fields {grid-template-columns: minmax(0, 1fr);}}
 .ap-passed {display: flex; flex-wrap: wrap; gap: 6px; margin: 0.2rem 0 0.4rem 0;}
 .ap-pass {font-size: 0.82rem; padding: 3px 10px; border-radius: 999px; background: #DCFCE7; color: #166534;}
-.ap-brand .ap-name {font-size: 1.15rem; font-weight: 700; color: #FFFFFF; line-height: 1.2;}
-.ap-brand .ap-sub {font-size: 0.8rem; color: #99F6E4; font-weight: 600; letter-spacing: 0.03em;}
+/* Landing: the heading, the upload box and the disclaimer, centred */
+.ap-hero {text-align: center; margin: 2.2rem 0 1.4rem 0;}
+.ap-hero h1 {font-size: 2.3rem; font-weight: 700; color: #0F172A; margin: 0; padding: 0;}
+.ap-hero p {font-size: 1.05rem; color: #475569; margin: 0.4rem 0 0 0;}
+.ap-under {text-align: center; color: #334155; font-size: 0.97rem; margin: 0.9rem 0 0.3rem 0;}
+.ap-disclaimer {text-align: center; color: #64748B; font-size: 0.8rem; margin: 0.2rem 0 1.2rem 0;}
+.st-key-upload_box [data-testid="stFileUploaderDropzone"] {min-height: 280px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 12px; padding: 30px 20px; border: 2px dashed #93C5FD;
+  border-radius: 14px; background: #F8FAFF; text-align: center;}
+.st-key-upload_box [data-testid="stFileUploaderDropzone"]::before {content: ""; order: 0; width: 60px; height: 60px;
+  background: url("data:image/svg+xml;base64,{CLOUD}") center / contain no-repeat;}
+.st-key-upload_box [data-testid="stFileUploaderDropzoneInstructions"] {order: 1;}
+.st-key-upload_box [data-testid="stFileUploaderDropzoneInstructions"] span {font-size: 0;}
+.st-key-upload_box [data-testid="stFileUploaderDropzoneInstructions"] span::before {content: "Upload your invoices";
+  display: block; font-size: 1.3rem; font-weight: 600; color: #0F172A;}
+.st-key-upload_box [data-testid="stFileUploaderDropzoneInstructions"] span::after {
+  content: "Drag and drop your files here"; display: block; font-size: 0.97rem; color: #475569; margin-top: 4px;}
+.st-key-upload_box [data-testid="stFileUploaderDropzone"] > span {order: 2;}
+.st-key-upload_box [data-testid="stFileUploaderDropzone"] > span > button {background: #2563EB; color: #FFFFFF;
+  border: none; padding: 0.6rem 1.6rem; font-weight: 600;}
+.st-key-upload_box [data-testid="stFileUploaderDropzone"] > span > button > div {display: none;}
+.st-key-upload_box [data-testid="stFileUploaderDropzone"] > span > button::after {content: "Browse Files"; font-size: 0.97rem;}
+.st-key-upload_box [data-testid="stFileUploaderDropzone"] > span > button:hover {background: #1D4ED8; color: #FFFFFF;}
+.st-key-upload_box [data-testid="stFileUploaderDropzone"]::after {content: "Supported formats: PDF, Word and Excel";
+  order: 3; font-size: 0.85rem; color: #64748B;}
+/* Rows of a results table with a button in the last column */
+.ap-th {font-size: 0.78rem; font-weight: 600; color: #64748B; text-transform: uppercase; letter-spacing: 0.03em;}
+.ap-cell {font-size: 0.93rem; color: #0F172A; overflow-wrap: anywhere; padding-top: 0.35rem;}
+.ap-cell.num {font-variant-numeric: tabular-nums;}
+.ap-rule {border-top: 1px solid #EEF2F6; margin: 0.15rem 0;}
+@media (max-width: 640px) {.ap-th {display: none;} .ap-hero h1 {font-size: 1.8rem;}}
+/* The floating assistant */
+.st-key-chat_fab {position: fixed; right: 24px; bottom: 24px; z-index: 1001; width: auto !important;}
+.st-key-chat_fab button {width: 58px; height: 58px; min-height: 58px; border-radius: 50%; padding: 0;
+  background: #2563EB; color: #FFFFFF; border: none; box-shadow: 0 8px 22px rgba(37, 99, 235, 0.35);}
+.st-key-chat_fab button:hover {background: #1D4ED8; color: #FFFFFF;}
+.st-key-chat_fab button span[data-testid="stIconMaterial"] {font-size: 1.7rem;}
+.st-key-chat_panel {position: fixed; right: 24px; bottom: 94px; width: min(380px, calc(100vw - 32px));
+  z-index: 1000; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; padding: 12px 14px 10px 14px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18); gap: 0.5rem;}
+.st-key-chat_panel [data-testid="stHorizontalBlock"] {flex-wrap: nowrap; gap: 0.5rem;}
+.st-key-chat_panel [data-testid="stColumn"] {min-width: 0 !important;}
+.ap-log {max-height: min(340px, calc(100vh - 300px)); overflow-y: auto; display: flex; flex-direction: column-reverse;
+  padding-right: 4px;}
+.ap-chat-head {font-weight: 600; font-size: 1rem; color: #0F172A; padding-top: 0.3rem;}
+.ap-msg {font-size: 0.9rem; line-height: 1.4; padding: 8px 11px; border-radius: 12px; margin: 0 0 8px 0;
+  max-width: 88%; overflow-wrap: anywhere;}
+.ap-msg.bot {background: #F1F5F9; color: #0F172A; margin-right: auto;}
+.ap-msg.me {background: #2563EB; color: #FFFFFF; margin-left: auto;}
+@media (max-width: 560px) {.st-key-chat_panel {right: 16px; bottom: 86px;} .st-key-chat_fab {right: 16px; bottom: 16px;}}
 </style>
 """
 
@@ -64,7 +121,7 @@ STATUS = {
     "extracted": ("Extracted", ":material/document_scanner:", "blue"),
     "extraction_failed": ("Not readable", ":material/block:", "red"),
     "exception": ("Needs attention", ":material/error:", "red"),
-    "pending_approval": ("Awaiting approval", ":material/pending_actions:", "orange"),
+    "pending_approval": ("Ready to approve", ":material/pending_actions:", "blue"),
     "approved": ("Approved, ready to post", ":material/task_alt:", "blue"),
     "posted": ("Posted", ":material/account_balance:", "green"),
     "paid": ("Paid", ":material/payments:", "green"),
@@ -83,8 +140,25 @@ def md(text: str) -> str:
     return (text or "").replace("$", "\\$").replace("[", "\\[").replace("]", "\\]").replace("<", "\\<")
 
 
+def stylesheet() -> str:
+    return CSS.replace("{CLOUD}", CLOUD)
+
+
 def setup_page() -> None:
-    st.html(CSS)
+    st.html(stylesheet())
+
+
+def brand_svg() -> str:
+    """The application name for the top of the sidebar (a small SVG word mark, white on the navy sidebar)."""
+    import base64
+
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="40" viewBox="0 0 240 40">'
+           '<rect x="0" y="6" width="28" height="28" rx="7" fill="#2563EB"/>'
+           '<path d="M8 25 L14 13 L20 25 M10.5 21 H17.5" stroke="#FFFFFF" stroke-width="2.4" fill="none" '
+           'stroke-linecap="round" stroke-linejoin="round"/>'
+           '<text x="38" y="27" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" '
+           f'font-weight="700" fill="#FFFFFF">{html.escape(APP_NAME)}</text></svg>')
+    return "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("ascii")
 
 
 def header(title: str, subtitle: str | None = None) -> None:
@@ -181,7 +255,7 @@ def guarded(render: Callable[[], None]) -> Callable[[], None]:
             reference = uuid.uuid4().hex[:8].upper()
             log.exception("page error %s", reference)
             st.error(f"Something went wrong on this page. Reference {reference}. Your session's data is unchanged; "
-                     "try again, or reset the demo from the sidebar.", icon=":material/error:")
+                     "try again.", icon=":material/error:")
     page.__name__ = getattr(render, "__name__", "page")
     return page
 

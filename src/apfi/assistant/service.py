@@ -81,6 +81,10 @@ _WORDS = {
     "pending": re.compile(r"(?i)\b(pending|awaiting|waiting\s+for)\s+approval\b|\bneed(s)?\s+approv"),
     "exceptions": re.compile(r"(?i)\bexceptions?\b|\bheld\b|\bon\s+hold\b"),
     "duplicates": re.compile(r"(?i)\bduplicates?\b"),
+    "overview": re.compile(r"(?i)\bhow\s+many\b|\bprocessed\b|\btotal\s+(invoice\s+)?amount|\bsummar|"
+                           r"\b(my|our)\s+(invoice\s+)?records\b|\bowe\b"),
+    "flagged": re.compile(r"(?i)\bflag|\bproblem|\bwrong\b|\bissue"),
+    "this": re.compile(r"(?i)\b(this|that|it)\b"),
 }
 
 
@@ -88,9 +92,15 @@ def route(conn: sqlite3.Connection, question: str, *, context: dict | None, as_o
     """The ledger records a question needs (knowledge passages are added by the assistant)."""
     context = context or {}
     docs = tools.find_documents(conn, question)
-    if context.get("doc_id") and context["doc_id"] not in docs and not docs:
+    general = bool(_WORDS["overview"].search(question)) and not _WORDS["this"].search(question)
+    if context.get("doc_id") and context["doc_id"] not in docs and not docs and not general:
         docs = [context["doc_id"]]
     records: list[Record] = []
+    overview = tools.session_overview(conn)
+    if overview[0].data["documents"] == 0 and not _WHO_MAY.search(question):
+        return overview             # nothing processed: say so, never anything preloaded
+    if not docs and _WORDS["overview"].search(question):
+        records.extend(overview)
     for doc in docs[:2]:
         records.extend(tools.invoice(conn, doc))
         if _WORDS["coding"].search(question):
@@ -112,8 +122,10 @@ def route(conn: sqlite3.Connection, question: str, *, context: dict | None, as_o
             records.extend(tools.list_documents(conn, status="pending_approval"))
         elif _WORDS["duplicates"].search(question):
             records.extend(tools.list_documents(conn, control="CTL-06"))
-        elif _WORDS["exceptions"].search(question):
+        elif _WORDS["exceptions"].search(question) or _WORDS["flagged"].search(question):
             records.extend(tools.list_documents(conn, status="exception"))
+        if _WORDS["journal"].search(question) and not any(r.kind == "summary" for r in records):
+            records.extend(tools.recent_journal(conn))
     return records
 
 
@@ -311,6 +323,11 @@ class Assistant:
     # ------------------------------------------------------------------ offline
 
     def _offline(self, question: str, records: list[Record]) -> Answer:
+        empty = next((r for r in records if r.kind == "overview" and not r.data.get("documents")), None)
+        if empty is not None:
+            return Answer("answer", empty.text, "offline", [Source(empty.source_id, empty.title, empty.citation,
+                                                                   empty.kind)], records,
+                          ["Answered from the records without AI (offline mode)."])
         ledger = [r for r in records if r.kind not in ("policy", "master")]
         knowledge = [r for r in records if r.kind in ("policy", "master")]
         parts: list[str] = []

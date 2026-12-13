@@ -5,7 +5,7 @@
 ```mermaid
 flowchart LR
     subgraph UI["Streamlit app (app/)"]
-        P[5 pages] --> S[state.py<br/>session, simulated roles, AI runtime, limits]
+        P[3 pages + floating assistant] --> S[state.py<br/>session, simulated roles, AI runtime, limits]
     end
     subgraph Core["Domain package (src/apfi/)"]
         SV[services.py<br/>Environment · Session]
@@ -31,9 +31,13 @@ flowchart LR
 
 - **Pages hold no business logic.** Every page calls `services.Session` (actions) or the read-only queries in
   `apfi.ui_support.queries` and `apfi.reporting`. The CLI uses the same facade.
-- **One private ledger per visitor.** `Session.start` copies a seeded SQLite template into
-  `<temp>/apfi-sessions/<random id>/`; the id is 32 random hex characters and is never taken from user input.
-  Idle workspaces are swept after the configured time (120 minutes).
+- **One private ledger per visitor, empty at the start.** `Session.start` copies a seeded SQLite template into
+  `<temp>/apfi-sessions/<random id>/`; the id is 32 random hex characters and is never taken from user input. The
+  application's template holds reference data only (company, chart of accounts, vendors, purchase orders and their
+  receipts, contracts, approval matrix, periods), so a session has no invoices, entries or balances until the
+  visitor posts something. The template with a full synthetic year of history (`history=True`) is a test fixture.
+  A workspace unused for the configured time (120 minutes) is removed by a sweep that runs when a new session
+  starts; a closed tab does not delete it at once.
 - **Writes are transactions, reads are read-only.** Each action opens its own connection and runs one lifecycle
   transaction. Reports, pages and the assistant read through a `mode=ro` connection with `query_only` on.
 - **The database is the last line of defence.** Triggers enforce the accounting and workflow invariants
@@ -43,7 +47,7 @@ flowchart LR
 
 | Layer | Package | Responsibility |
 |---|---|---|
-| Presentation | `app/`, `streamlit_app.py` | Five pages; `invoice.py` (one invoice view and its permitted actions, shared by Process Invoices and Invoice Records); `plain.py` (plain-English check titles); the simulated role behind each action; sidebar (samples, reset, about, AI status, synthetic-data notice); error boundary |
+| Presentation | `app/`, `streamlit_app.py` | Three pages (Dashboard, Invoice Records, Accounting & Reports); `invoice.py` (one invoice view and its permitted actions); `plain.py` (plain-English check titles); `batches.py` (the session's batch history, kept in the browser session); `chat.py` (the floating AP Assistant); the simulated role behind each action; error boundary |
 | Application facade | `apfi.services` | `Environment` (shared, read-only: settings, policy, recorded extractions, template) and `Session` (one visitor) |
 | Extraction | `apfi.extract`, `apfi.providers` | Safe intake, document text with positions, the model call, deterministic verification, caches |
 | Decisions | `apfi.workflow`, `apfi.controls`, `apfi.classify` | Facts from printed strings, the 19 controls, duplicate detection, coding, the lifecycle state machine |
@@ -56,7 +60,7 @@ flowchart LR
 ```mermaid
 sequenceDiagram
     actor U as Visitor
-    participant P as Process Invoices page
+    participant P as Dashboard
     participant S as Session
     participant E as extract
     participant G as GuardChain (daily + session caps)

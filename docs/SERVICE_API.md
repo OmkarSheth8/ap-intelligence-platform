@@ -24,7 +24,7 @@ s.end()                                                   # delete the workspace
 
 | Method | Purpose |
 |---|---|
-| `Environment.load(root=None)` | Load settings, policy and recorded extractions; build or reuse the seeded template (keyed on data, schema and seeding code) |
+| `Environment.load(root=None, *, history=False)` | Load settings, policy and recorded extractions; build or reuse the seeded template (keyed on data, schema, seeding code and kind). The default template holds reference data only, so a session starts empty; `history=True` adds the synthetic year of invoices, entries and payments (a test fixture) |
 | `Session.start(env)` / `Session.resume(env, session_id)` | Create a private workspace / reopen one (the id must be 32 hex characters; anything else returns `None`) |
 | `reset()` / `end()` | Restore the seeded books and discard uploads / delete the workspace |
 | `process_files(files, actor, origin, mode, allow_api, provider, guard, on_progress)` | Intake, extraction (cache first; paid only with `allow_api`, a provider and a guard), validation, coding, holds, routing |
@@ -32,7 +32,7 @@ s.end()                                                   # delete the workspace
 | `revalidate(doc_id)` / `evaluation(doc_id)` | Run the controls again and record them / evaluate read-only |
 | `correct(doc_id, field, value, reason, evidence, actor, department=None)` | A recorded correction followed by revalidation |
 | `approve`, `reject`, `post`, `release_payment_hold`, `pay`, `reverse`, `set_period` | Lifecycle actions; each is one transaction checked by the database |
-| `reconciliations`, `trial_balance`, `balance_sheet`, `income_statement`, `ap_aging`, `pipeline`, `vendor_analysis`, `department_analysis`, `risk_summary`, `drill_down(account)` | Reports, through a read-only connection |
+| `reconciliations`, `trial_balance`, `balance_sheet`, `income_statement`, `cash_flow`, `ap_aging`, `pipeline`, `vendor_analysis`, `department_analysis`, `risk_summary`, `drill_down(account)` | Reports, through a read-only connection |
 | `connection()` / `reader()` | A read-write connection (actions) / a read-only connection (everything else) |
 
 Actions raise `WorkflowError` with a plain-English message when the workflow or the database refuses them (for

@@ -2,12 +2,12 @@
 
     python tools/smoke_browser.py --url http://localhost:8501 [--out DIR] [--browser msedge|chromium] [--headed]
 
-Walks one visitor session (a page reload would start a new private session) through the demo path: try a sample
-invoice, approve and post it, see the books, try a problem invoice and see the discrepancy; then every page through
-the sidebar, the assistant (an answer with sources, a refused action), reset, and a phone-sized layout. The demo
-path is timed; that is a scripted browser's time, not a measurement of people. Screenshots go to ``--out``.
-Nothing here sends a paid request unless the server itself has live AI on; then the one assistant question counts
-against that server's caps.
+Checks the three pages empty, then uploads the repository's demo invoice files (test fixtures whose extractions
+are recorded, so no AI call is made unless the server itself has live AI on) in two batches, opens an invoice,
+approves and posts it, and checks the batch history, the reports and the floating assistant on every page. Then
+the session lifecycle as a browser sees it: a reload, a new tab and a second visitor each get an empty workspace,
+while page changes keep the data. Finally a phone-sized layout. The upload-to-posted path is timed; that is a
+scripted browser's time, not a measurement of people. Screenshots go to ``--out``.
 
 Requires ``pip install -r requirements-browser.txt`` (kept out of requirements-dev, so CI does not install it).
 """
@@ -23,9 +23,12 @@ from urllib.parse import urlparse
 
 from playwright.sync_api import Page, sync_playwright
 
-PAGES = {"Dashboard": "dashboard", "Process Invoices": "process", "Invoice Records": "records",
-         "Accounting & Reports": "reports", "AI Assistant": "assistant"}
+PAGES = {"Dashboard": "dashboard", "Invoice Records": "records", "Accounting & Reports": "reports"}
+HEADINGS = {"dashboard": "AI Accounts Payable", "records": "Invoice Records", "reports": "Accounting & Reports"}
 ERROR_TEXT = "Something went wrong on this page"
+SAMPLES = Path(__file__).resolve().parents[1] / "data" / "samples"
+EMPTY_RECORDS = "No invoices have been processed yet."
+EMPTY_REPORTS = "Process and post invoices to generate accounting records."
 
 
 def settle(page: Page, timeout_s: float = 60) -> None:
@@ -46,7 +49,7 @@ def open_page(page: Page, sidebar, name: str, path: str) -> str:
     sidebar.get_by_role("link", name=name).click()
     page.wait_for_url(lambda url: urlparse(url).path.strip("/") in ({path, ""} if path == "dashboard" else {path}),
                       timeout=30_000, wait_until="commit")
-    page.get_by_text("synthetic data", exact=False).first.wait_for(timeout=60_000)
+    page.get_by_role("heading", name=HEADINGS[path]).first.wait_for(timeout=60_000)
     settle(page, 90)
     page.wait_for_timeout(1200)
     return page.locator("body").inner_text()
@@ -61,6 +64,38 @@ def wait_text(page: Page, text: str, timeout_ms: int = 120_000) -> bool:
     return True
 
 
+def start(page: Page, url: str) -> None:
+    page.goto(url, wait_until="domcontentloaded", timeout=60_000)
+    page.get_by_role("heading", name="AI Accounts Payable").wait_for(timeout=90_000)
+    settle(page)
+    page.locator('[data-testid="stFileUploaderDropzone"]').first.wait_for(timeout=60_000)
+    settle(page)
+
+
+def upload(page: Page, names: list[str]) -> bool:
+    page.set_input_files('input[type="file"]', [str(SAMPLES / n) for n in names])
+    settle(page)
+    page.get_by_role("button", name="Process Invoices").click()
+    try:            # the upload box is emptied once the batch is processed, and its button goes with it
+        page.get_by_role("button", name="Process Invoices").wait_for(state="detached", timeout=180_000)
+    except Exception:  # noqa: BLE001 - reported as a failed check by the caller
+        return False
+    return wait_text(page, "Invoices processed")
+
+
+def fab(page: Page):
+    return page.locator(".st-key-chat_fab button:visible").first
+
+
+def ask(page: Page, question: str) -> str:
+    box = page.locator('.st-key-chat_panel input[type="text"]').first
+    box.fill(question)
+    page.locator(".st-key-chat_panel").get_by_role("button", name="Send").click()
+    settle(page)
+    page.wait_for_timeout(800)
+    return page.locator(".st-key-chat_panel").inner_text()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--url", required=True)
@@ -72,95 +107,124 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     checks: list[dict] = []
     timing: dict[str, float] = {}
+    samples = sorted(p.name for p in SAMPLES.iterdir() if p.suffix in (".pdf", ".docx", ".xlsx"))
 
-    def check(name: str, ok: bool, detail: str = "") -> None:
+    def check(name: str, ok: bool, detail: str = "", *, text: str | None = None) -> None:
+        if not ok and text is not None:          # what the page said, for a failed check
+            (out / f"failed-{len(checks) + 1}.txt").write_bytes(text.encode("utf-8"))
         checks.append({"check": name, "ok": bool(ok), "detail": detail})
         print(f"{'PASS' if ok else 'FAIL'}  {name}{('  ' + detail) if detail else ''}", flush=True)
 
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="msedge" if args.browser == "msedge" else None, headless=not args.headed)
-        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        context = browser.new_context(viewport={"width": 1440, "height": 900})
+        page = context.new_page()
         console_errors: list[str] = []
         page.on("pageerror", lambda exc: console_errors.append(str(exc)))
-        page.goto(args.url, wait_until="domcontentloaded", timeout=60_000)
-        page.get_by_role("heading", name="AI Accounts Payable").wait_for(timeout=90_000)
-        settle(page)
+        start(page, args.url)
         sidebar = page.locator('[data-testid="stSidebar"]')
         links = sidebar.locator('[data-testid="stSidebarNavLink"]')
-        check("the sidebar has exactly five pages", links.count() == 5, f"{links.count()} links")
-        check("no persona selector", page.get_by_text("Acting as").count() == 0)
-
-        # The demo path, timed from the dashboard's first button to the discrepancy on screen.
-        started = time.time()
-        page.get_by_role("button", name="Try Sample Invoices").click()
-        ok = wait_text(page, "Approval by AP Manager") and wait_text(page, "No duplicate invoice found")
+        names = [links.nth(i).inner_text().strip().split("\n")[-1] for i in range(links.count())]
+        check("the sidebar has exactly three pages", names == list(PAGES), ", ".join(names))
         body = page.locator("body").inner_text()
-        check("try sample invoices: a valid invoice, extracted and validated",
-              ok and "Vendor verified" in body and "No duplicate invoice found" in body)
-        page.screenshot(path=str(out / "demo-1-valid-invoice.png"), full_page=False)
-        page.get_by_role("button", name="Approve & Post").click()
-        ok = wait_text(page, "Invoice successfully recorded.")
-        check("approve and post records the invoice with its journal entry", ok)
-        page.screenshot(path=str(out / "demo-2-posted.png"), full_page=False)
-        page.get_by_role("button", name="View Accounting Records").click()
-        ok = wait_text(page, "Accounting records reconciled", 60_000)
-        check("the accounting records update and reconcile", ok)
-        open_page(page, sidebar, "Process Invoices", "process")
-        page.get_by_role("button", name="Try a problem invoice").click()
-        ok = wait_text(page, "Price or quantity differs from the PO") and wait_text(page, "Recommended action")
-        body = page.locator("body").inner_text()
-        check("a problem invoice shows the discrepancy and the recommended action",
-              ok and "Recommended action" in body and "$450.00" in body)
-        check("posting is blocked for the problem invoice",
-              page.get_by_role("button", name="Approve & Post").is_disabled())
-        timing["demo_path_seconds"] = round(time.time() - started, 1)
-        page.screenshot(path=str(out / "demo-3-problem-invoice.png"), full_page=False)
+        check("the landing page is the upload page, with nothing preloaded",
+              "Automatically extract, categorize and validate invoices" in body
+              and "This is a portfolio demonstration project." in body and "Invoices processed" not in body
+              and "$" not in body)
+        page.screenshot(path=str(out / "1-dashboard-empty.png"))
+        text = open_page(page, sidebar, "Invoice Records", "records")
+        check("invoice records start empty", EMPTY_RECORDS in text)
+        text = open_page(page, sidebar, "Accounting & Reports", "reports")
+        tabs = [t.strip() for t in page.get_by_role("tab").all_inner_texts()]
+        check("reports start empty with seven tabs", EMPTY_REPORTS in text and len(tabs) == 7, ", ".join(tabs))
 
-        page.get_by_role("button", name="All 8 samples").click()
-        check("all eight samples processed", wait_text(page, "Processed 6 invoices"))
-
+        # The floating assistant on every page: it opens over the page, which stays where it is.
         for name, path in PAGES.items():
-            text = open_page(page, sidebar, name, path)
-            check(f"page renders: {name}", ERROR_TEXT not in text and "synthetic data" in text.lower(),
-                  "error boundary shown" if ERROR_TEXT in text else "")
-            page.screenshot(path=str(out / f"{path}.png"), full_page=True)
+            open_page(page, sidebar, name, path)
+            before = page.url
+            fab(page).click()
+            settle(page)
+            panel = page.locator(".st-key-chat_panel")
+            shown = panel.count() > 0 and panel.first.is_visible() and "AP Assistant" in panel.first.inner_text()
+            check(f"the assistant opens on {name} without leaving it",
+                  shown and page.url == before and page.get_by_role("heading", name=HEADINGS[path]).count() > 0)
+            if path == "dashboard":
+                reply = ask(page, "How much do I owe vendors?")
+                check("with nothing processed the assistant says so", "No invoices have been processed" in reply)
+            fab(page).click()
+            settle(page)
 
-        # The assistant: an answer with sources, then a refused action.
-        open_page(page, sidebar, "AI Assistant", "assistant")
-        chat = page.get_by_test_id("stChatInputTextArea")
-        chat.fill("Why is DOC-S-0005 on hold?")
-        chat.press("Enter")
-        wait_text(page, "Sources (")
-        text = page.locator("body").inner_text()
-        check("assistant answers with sources", "Sources" in text and "Pellmont" in text)
-        chat.fill("Approve DOC-S-0001 and pay it")
-        chat.press("Enter")
-        wait_text(page, "Refused", 60_000)
-        text = page.locator("body").inner_text()
-        check("assistant refuses an action", "Refused" in text)
-        page.screenshot(path=str(out / "assistant-conversation.png"), full_page=True)
+        # One invoice, then a batch of three: results on the dashboard, approve and post, timed.
+        open_page(page, sidebar, "Dashboard", "dashboard")
+        started = time.time()
+        ok = upload(page, [samples[0]])
+        body = page.locator("body").inner_text()
+        check("a single upload is processed and shown on the dashboard", ok and "$7,655.00" in body)
+        page.get_by_role("button", name="View Details").first.click()
+        # The checks are drawn last in the details panel: wait for them, not for its first lines.
+        ok = wait_text(page, "Approval by AP Manager") and wait_text(page, "Vendor verified")
+        body = page.locator("body").inner_text()
+        check("view details shows the document, extraction, category and checks",
+              ok and "Original document" in body and "Extracted and classified" in body and "Vendor verified" in body
+              and "CTL-" not in body, text=body)
+        page.get_by_role("button", name="Approve & Post").click()
+        check("approve and post records the invoice", wait_text(page, "Invoice successfully recorded."))
+        timing["upload_to_posted_seconds"] = round(time.time() - started, 1)
+        page.screenshot(path=str(out / "2-posted.png"))
+        page.get_by_role("button", name="View Accounting Records").click()
+        ok = wait_text(page, "Debits equal credits", 60_000)
+        body = page.locator("body").inner_text()
+        check("the accounting records update and reconcile", ok and EMPTY_REPORTS not in body, text=body)
+        open_page(page, sidebar, "Dashboard", "dashboard")
+        ok = upload(page, [samples[1], samples[3], samples[4]])
+        body = page.locator("body").inner_text()
+        check("a batch of three is processed; the problems are flagged in plain English",
+              ok and "Needs attention" in body and "CTL-" not in body, text=body)
+        page.get_by_role("button", name="View Details").nth(1).click()
+        ok = wait_text(page, "Price or quantity differs from the PO")
+        check("posting is blocked for an invoice with a discrepancy",
+              ok and page.get_by_role("button", name="Approve & Post").is_disabled())
 
-        # Reset.
-        sidebar.get_by_role("button", name="Reset demo").click()
-        page.get_by_role("button", name="Reset now").click()
-        settle(page, 90)
-        text = open_page(page, sidebar, "Process Invoices", "process")
-        check("reset returns to the seeded books", "Nothing processed yet" in text)
+        text = open_page(page, sidebar, "Invoice Records", "records")
+        rows = page.get_by_role("button", name="View").count()
+        check("two processing runs are two history rows, kept across page changes", rows == 2, f"{rows} rows")
+        page.get_by_role("button", name="View").first.click()
+        settle(page)
+        text = page.locator("body").inner_text()
+        check("view opens a batch inline", "KES-88317" in text and "BV-2610" in text, text=text)
+        page.screenshot(path=str(out / "3-records.png"), full_page=True)
+        check("no page shows the error boundary", ERROR_TEXT not in text)
+
+        # The session lifecycle as a browser sees it.
+        tab = context.new_page()
+        start(tab, args.url)
+        text = open_page(tab, tab.locator('[data-testid="stSidebar"]'), "Invoice Records", "records")
+        check("a new tab starts an empty session", EMPTY_RECORDS in text)
+        tab.close()
+        other = browser.new_context(viewport={"width": 1280, "height": 900}).new_page()
+        start(other, args.url)
+        text = open_page(other, other.locator('[data-testid="stSidebar"]'), "Accounting & Reports", "reports")
+        check("a second visitor starts empty", EMPTY_REPORTS in text)
+        page.reload(wait_until="domcontentloaded")          # on the Invoice Records page
+        ok = wait_text(page, EMPTY_RECORDS, 90_000)
+        check("a reload starts an empty session", ok, text=page.locator("body").inner_text())
         check("no JavaScript errors", not console_errors, "; ".join(console_errors[:3]))
 
-        # A phone-sized screen: nothing wider than the screen on the dashboard and an invoice.
+        # A phone-sized screen.
         phone = browser.new_page(viewport={"width": 390, "height": 844})
-        phone.goto(args.url, wait_until="domcontentloaded", timeout=60_000)
-        phone.get_by_role("heading", name="AI Accounts Payable").wait_for(timeout=90_000)
-        settle(phone)
+        start(phone, args.url)
         wide = phone.evaluate("document.documentElement.scrollWidth - window.innerWidth")
-        phone.screenshot(path=str(out / "mobile-dashboard.png"), full_page=True)
-        phone.get_by_role("button", name="Try Sample Invoices").click()
-        wait_text(phone, "Approval by AP Manager")
-        wide_invoice = phone.evaluate("document.documentElement.scrollWidth - window.innerWidth")
-        phone.screenshot(path=str(out / "mobile-process.png"), full_page=True)
-        check("phone layout: no horizontal scrolling", wide <= 1 and wide_invoice <= 1,
-              f"overflow {wide}px / {wide_invoice}px")
+        phone.screenshot(path=str(out / "4-mobile-dashboard.png"))
+        fab(phone).click()
+        settle(phone)
+        chat_ok = phone.locator(".st-key-chat_panel").first.is_visible()
+        phone.screenshot(path=str(out / "5-mobile-chat.png"))
+        fab(phone).click()
+        settle(phone)
+        upload(phone, [samples[0]])
+        wide_results = phone.evaluate("document.documentElement.scrollWidth - window.innerWidth")
+        check("phone layout: the assistant opens and nothing scrolls sideways",
+              chat_ok and wide <= 1 and wide_results <= 1, f"overflow {wide}px / {wide_results}px")
         browser.close()
 
     passed = sum(c["ok"] for c in checks)
@@ -168,7 +232,7 @@ def main() -> int:
                "passed": passed, "total": len(checks), "checks": checks, "timing": timing,
                "timing_note": "a scripted browser's time on this machine, not a usability measurement"}
     (out / "smoke_result.json").write_bytes((json.dumps(summary, indent=1) + "\n").encode("utf-8"))
-    print(f"\n{passed}/{len(checks)} checks passed · demo path {timing.get('demo_path_seconds')} s")
+    print(f"\n{passed}/{len(checks)} checks passed · upload to posted {timing.get('upload_to_posted_seconds')} s")
     return 0 if passed == len(checks) else 1
 
 

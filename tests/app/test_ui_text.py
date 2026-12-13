@@ -27,3 +27,12 @@ def test_md_neutralizes_link_image_and_autolink_syntax(text):
 
 def test_md_keeps_the_application_formatting():
     assert ui.md("**Bold** · :material/info: note") == "**Bold** · :material/info: note"
+
+
+def test_the_stylesheet_holds_no_markup_the_page_sanitizer_would_drop():
+    """st.html sanitizes its input: a style block with markup inside (an inline SVG, say) is removed whole, and
+    the page then loses its layout (the upload box, the floating assistant)."""
+    css = ui.stylesheet()
+    inner = css.strip().removeprefix("<style>").removesuffix("</style>")
+    assert "<" not in inner                   # no tag inside the style block (">" is a CSS child combinator)
+    assert "{CLOUD}" not in css and "data:image/svg+xml;base64," in css

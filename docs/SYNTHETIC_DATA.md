@@ -32,6 +32,10 @@ The validator proves the trial balance balances, assets equal liabilities plus e
 reconcile to their control accounts, PO consumption matches the receipts, and cash never goes negative. The
 history is loaded through the same database triggers as live processing.
 
+The application loads the master data only (DEC-055), so a session starts with no invoices, entries or
+balances, and its receipts carry no accrual. The history above is loaded by `Environment.load(history=True)`, which
+the engine tests use.
+
 ## Policies
 
 Seven policy documents in `data/policies/` (accounts payable, approval matrix, coding guide, month-end close, tax,

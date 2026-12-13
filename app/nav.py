@@ -7,7 +7,5 @@ import streamlit as st
 PAGES: dict[str, object] = {}
 
 
-def go(path: str, *, doc_id: str | None = None) -> None:
-    if doc_id:
-        st.session_state["selected_doc"] = doc_id
+def go(path: str) -> None:
     st.switch_page(PAGES[path])

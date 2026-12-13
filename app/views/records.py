@@ -1,60 +1,81 @@
-"""Invoice Records: every invoice in the books, searchable, with its details and the actions it permits."""
+"""Invoice Records: the processing history of this session, one row per batch, each opened inline."""
 
 from __future__ import annotations
 
+import html
+
 import streamlit as st
 
-from app import invoice, plain, state, ui
+from app import batches, invoice, state, ui
+from app.views.dashboard import UNREAD, category, status_of
 from apfi.ui_support import format as fmt
 from apfi.ui_support import queries
 
+POSTING = {"posted": "Posted", "paid": "Posted and paid", "applied": "Posted (credit applied)",
+           "reversed": "Posted, then reversed"}
+
+
+def _posting(doc: dict | None) -> str:
+    if doc is None:
+        return "—"
+    return POSTING.get(doc["status"], "Not posted")
+
+
+def _batch(batch: dict, docs: dict[str, dict]) -> None:
+    items = batches.documents(batch, docs)
+    total, missing = batches.total(batch, docs)
+    rows = []
+    for item in items:
+        doc, f = item["doc"], item["file"]
+        label, flagged = status_of(item)
+        rows.append({"Invoice": (doc["invoice_number"] if doc else None) or f["filename"],
+                     "Vendor": (doc["vendor"] if doc else None) or "—",
+                     "Amount": fmt.usd(doc["total"]) if doc and doc["total"] is not None else "Not read",
+                     "Category": category(doc["doc_id"]) if doc else "—",
+                     "Validation": ("Flagged" if flagged else "Passed") if doc else
+                                   "Not read: " + UNREAD.get(f["extraction"], f["extraction"]),
+                     "Status": label, "Posting": _posting(doc)})
+    ui.table(rows)
+    if missing:
+        st.caption(f"{fmt.plural(missing, 'file')} without a reliably read amount {'is' if missing == 1 else 'are'} "
+                   "not included in the batch total.")
+    for item in items:
+        doc = item["doc"]
+        if doc is None:
+            continue
+        title = f"{doc['invoice_number'] or doc['filename']} · {doc['vendor'] or 'Vendor not identified'} · " \
+                f"{fmt.usd(doc['total']) if doc['total'] is not None else 'amount not read'}"
+        with st.expander(ui.md(title)):
+            invoice.summary(doc["doc_id"])
+
 
 def render() -> None:
-    ui.header("Invoice Records", "Find any invoice, see why it is where it is, and take the next step.")
-    s = state.session()
-    with s.reader() as conn:
-        records = queries.invoice_records(conn)
-    grni = s.policy.accounting.accounts.grni
-    for r in records:
-        r["category"] = plain.category(r["account"], r["account_name"], grni=grni)
-    view = st.segmented_control("Show", list(plain.FILTERS), default="All invoices", key="rec_filter",
-                                label_visibility="collapsed") or "All invoices"
-    c1, c2, c3 = st.columns([2, 1, 1])
-    search = c1.text_input("Search", placeholder="Search invoice number, vendor or amount", key="rec_search",
-                           label_visibility="collapsed", icon=":material/search:")
-    vendors = sorted({r["vendor"] for r in records if r["vendor"]})
-    vendor = c2.selectbox("Vendor", ["All vendors", *vendors], key="rec_vendor", label_visibility="collapsed")
-    categories = sorted({r["category"] for r in records})
-    category = c3.selectbox("Category", ["All categories", *categories], key="rec_category",
-                            label_visibility="collapsed")
-    statuses = plain.FILTERS[view]
-    needle = (search or "").strip().lower()
-    shown = [r for r in records
-             if (statuses is None or r["status"] in statuses)
-             and (vendor == "All vendors" or r["vendor"] == vendor)
-             and (category == "All categories" or r["category"] == category)
-             and (not needle or needle in " ".join(str(x) for x in (r["invoice_number"], r["vendor"], r["doc_id"],
-                                                                     fmt.usd(r["total"]), r["total"])).lower())]
-    total = sum((r["total"] or 0 for r in shown), 0)
-    st.caption(ui.md(f"{fmt.plural(len(shown), 'invoice')} · {fmt.usd(total)}"))
-    if not shown:
-        ui.empty("No invoice matches. Clear the search or choose another filter.")
+    ui.header("Invoice Records", "Processing history · Current session")
+    history = batches.all_batches()
+    if not history:
+        ui.empty("No invoices have been processed yet.")
         return
-    picked = ui.table([{"Invoice": r["invoice_number"] or r["doc_id"], "Vendor": r["vendor"] or "Unidentified",
-                        "Invoice date": fmt.day(r["invoice_date"]) if r["invoice_date"] else "",
-                        "Amount": fmt.usd(r["total"]), "Expense category": r["category"],
-                        "Due date": fmt.day(r["due_date"]) if r["due_date"] else "",
-                        "Status": ui.status_text(r["status"]) + (" · payment on hold" if r["payment_hold"] else ""),
-                        "Action": plain.next_action(r["status"], payment_hold=r["payment_hold"])}
-                       for r in shown], key=f"rec_table_{view}", select=True,
-                      height=min(320, 40 + 35 * len(shown)))
-    ids = [r["doc_id"] for r in shown]
-    if picked is not None:
-        st.session_state["selected_doc"] = ids[picked]
-    selected = st.session_state.get("selected_doc")
-    if selected not in {r["doc_id"] for r in records}:
-        st.caption("Select an invoice to see its details, the original document, any discrepancies, its approval "
-                   "history and its accounting entry.")
-        return
-    st.divider()
-    invoice.show(selected, key="records")
+    with state.session().reader() as conn:
+        docs = {d["doc_id"]: d for d in queries.session_documents(conn)}
+    widths = [2.2, 1, 1.4, 1]
+    head = st.columns(widths)
+    for col, name in zip(head, ("Date & Time", "Invoices", "Total Amount", "Details")):
+        col.html(f'<div class="ap-th">{name}</div>')
+    opened = st.session_state.get("open_batch")
+    for batch in reversed(history):
+        total, missing = batches.total(batch, docs)
+        st.html('<div class="ap-rule"></div>')
+        row = st.columns(widths, vertical_alignment="center")
+        row[0].html(f'<div class="ap-cell">{html.escape(batches.when(batch))}</div>')
+        row[1].html(f'<div class="ap-cell num">{len(batch["files"])}</div>')
+        row[2].html(f'<div class="ap-cell num">{html.escape(fmt.usd(total))}{" *" if missing else ""}</div>')
+        is_open = opened == batch["number"]
+        if row[3].button("Hide" if is_open else "View", key=f"batch_{batch['number']}", type="tertiary",
+                         icon=":material/expand_less:" if is_open else ":material/expand_more:"):
+            st.session_state["open_batch"] = None if is_open else batch["number"]
+            st.rerun()
+        if is_open:
+            with st.container(border=True):
+                _batch(batch, docs)
+    if any(batches.total(b, docs)[1] for b in history):
+        st.caption("* Excludes documents whose amount could not be read reliably.")

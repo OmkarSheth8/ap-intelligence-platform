@@ -15,15 +15,15 @@ showErrorDetails = "none"
 [browser]
 gatherUsageStats = false
 
-# Design system: navy navigation, teal actions, slate background, white cards. Every status also carries a
-# label and an icon, never colour alone.
+# Design system: dark navy sidebar, blue actions, white page. Every status also carries a label, never colour
+# alone.
 [theme]
 base = "light"
-primaryColor = "#0F766E"
-backgroundColor = "#F5F7FA"
-secondaryBackgroundColor = "#EEF2F6"
+primaryColor = "#2563EB"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F7FA"
 textColor = "#0F172A"
-linkColor = "#0F766E"
+linkColor = "#2563EB"
 borderColor = "#E2E8F0"
 dataframeBorderColor = "#E2E8F0"
 dataframeHeaderBackgroundColor = "#F1F5F9"
@@ -47,11 +47,11 @@ redTextColor = "#991B1B"
 grayColor = "#64748B"
 grayBackgroundColor = "#E2E8F0"
 grayTextColor = "#334155"
-chartCategoricalColors = ["#0F766E", "#102840", "#64748B", "#B45309", "#7C3AED", "#0369A1"]
+chartCategoricalColors = ["#2563EB", "#0F1E36", "#64748B", "#B45309", "#7C3AED", "#0369A1"]
 
 [theme.sidebar]
-backgroundColor = "#102840"
-secondaryBackgroundColor = "#17324F"
+backgroundColor = "#0F1E36"
+secondaryBackgroundColor = "#172A47"
 textColor = "#E2E8F0"
-primaryColor = "#5EEAD4"
-borderColor = "#24405F"
+primaryColor = "#93C5FD"
+borderColor = "#22385A"

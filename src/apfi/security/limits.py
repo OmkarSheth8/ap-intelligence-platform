@@ -35,7 +35,7 @@ class SessionUsage:
             return f"unknown request kind {kind!r}"
         if self.remaining(kind) < n:
             return (f"this session's limit for {kind.replace('_', ' ')} is reached "
-                    f"({self.limits.get(kind, 0)}); reset the demo or continue offline")
+                    f"({self.limits.get(kind, 0)}); open the application in a new tab to start a new session")
         if ai and self.last_ai_at is not None:
             wait = self.min_interval_s - (self.clock() - self.last_ai_at)
             if wait > 0:

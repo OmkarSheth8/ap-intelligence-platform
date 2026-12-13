@@ -1,6 +1,6 @@
 """One invoice, end to end: the original document, what was extracted and how it was classified, the validation
-in plain English, and the decisions its status and the controls permit. Used by Process Invoices and Invoice
-Records, so both pages show and act on an invoice in exactly the same way.
+in plain English, and the decisions its status and the controls permit. The Dashboard shows it in full under
+View Details; Invoice Records shows the compact ``summary`` of each invoice in a batch.
 
 Every action goes through ``apfi.services.Session``; the workflow checks permission, approval limit, segregation
 of duties and holds again underneath, and a refusal is shown as it is. Nothing here decides an outcome.
@@ -68,7 +68,7 @@ def document_bytes(detail: dict) -> tuple[bytes | None, str]:
 def preview(detail: dict) -> None:
     data, kind = document_bytes(detail)
     if data is None:
-        st.caption("The original file is not kept for this invoice (it came with the company's history).")
+        st.caption("The original file is not available for this invoice.")
         return
     if kind == "pdf":
         from apfi.extract.pdf import page_count, render_page_png
@@ -113,7 +113,7 @@ def extracted(detail: dict) -> None:
     names = detail["account_names"]
     accounts = list(dict.fromkeys(ln["account"] for ln in detail["lines"] if ln["account"]))
     departments = list(dict.fromkeys(ln["department"] for ln in detail["lines"] if ln["department"]))
-    vendor = detail["vendor"] or (f"{inv['vendor_name_printed']} (not in vendor records)"
+    vendor = detail["vendor"] or (f"{inv['vendor_name_printed']} (not found in the reference vendor list)"
                                   if inv["vendor_name_printed"] else None)
     ui.fields([
         ("Vendor", vendor, ""), ("Invoice number", inv["invoice_number"], ""),
@@ -155,7 +155,7 @@ def _problem(detail: dict, c: dict) -> None:
         if c["blocks_payment"] else ("Needs review", "orange")
     with st.container(border=True):
         top = st.columns([5, 2])
-        top[0].markdown(ui.md(f"**{plain.check_title(c['control_id'], c['name'], ok=False)}**"))
+        top[0].markdown(ui.md(f"**{plain.check_title(c['control_id'], c['name'], ok=False, evidence=c['evidence'])}**"))
         with top[1]:
             st.badge(blocks[0], icon=":material/block:" if blocks[1] == "red" else ":material/visibility:",
                      color=blocks[1])
@@ -180,29 +180,6 @@ def validation(detail: dict) -> None:
     for c in problems:
         _problem(detail, c)
     ui.passed([plain.check_title(c["control_id"], c["name"], ok=True) for c in results if c["outcome"] == "pass"])
-
-
-def technical(detail: dict) -> None:
-    """Control IDs, policy references, evidence and the audit trail, for anyone who wants to verify."""
-    with st.expander("Technical details", icon=":material/policy:"):
-        ui.table([{"Control": c["control_id"], "Check": c["name"], "Outcome": c["outcome"],
-                   "Blocks posting": bool(c["blocks_posting"]), "Blocks payment": bool(c["blocks_payment"]),
-                   "Policy": c["policy_ref"], "Evidence source": (c["evidence"] or {}).get("source", "")}
-                  for c in detail["controls"]])
-        grounding = (detail["verification"] or {}).get("grounding", [])
-        if grounding:
-            st.caption("Each extracted value, checked against the document's text")
-            ui.table([{"Field": g.get("field") or g.get("name"), "Value": g.get("value"), "Page": g.get("cited_page"),
-                       "Verified": g.get("status")} for g in grounding])
-        ext = detail["extraction"]
-        if ext:
-            st.caption(f"Extraction {ext['source'] or '—'} · model {ext['model'] or '—'} · recorded "
-                       f"{fmt.when(ext['created_at'])} · validated {fmt.plural(detail['validations'], 'time')}")
-        st.caption("Audit trail")
-        ui.table([{"When": fmt.when(a["at"]), "Who": f"{ui.role_label(a['actor_role'])} · {a['actor_name']}",
-                   "Action": a["action"], "Detail": ", ".join(f"{k}: {v}" for k, v in a["detail"].items()
-                                                               if v not in (None, "", [], {}))[:300]}
-                  for a in detail["audit"]])
 
 
 def explain_button(doc_id: str, control_id: str) -> None:
@@ -438,7 +415,8 @@ def decisions(doc: dict, detail: dict) -> None:
     first_problem = plain.check_title(problems[0]["control_id"], problems[0]["name"], ok=False) if problems else ""
     if status in REVIEWABLE or status == "extraction_failed":
         if blocking:
-            titles = ", ".join(plain.check_title(c["control_id"], c["name"], ok=False) for c in blocking)
+            titles = ", ".join(plain.check_title(c["control_id"], c["name"], ok=False, evidence=c["evidence"])
+                               for c in blocking)
             st.error(ui.md(f"**Cannot be posted yet:** {titles}. See the recommended action below."),
                      icon=":material/block:")
         approver = state.approver_for(doc) if status == "pending_approval" else None
@@ -510,7 +488,7 @@ def show(doc_id: str, *, key: str) -> None:
     head = st.columns([5, 2])
     vendor = detail["vendor"] or inv["vendor_name_printed"] or "Unidentified vendor"
     head[0].subheader(ui.md(f"{inv['invoice_number'] or doc_id} · {vendor}"), anchor=False)
-    head[0].caption(ui.md(f"{fmt.usd_cents(inv['total_cents'])} · {doc_id} · {inv['filename']}"))
+    head[0].caption(ui.md(f"{fmt.usd_cents(inv['total_cents'])} · {inv['filename']}"))
     with head[1]:
         ui.status_badge(inv["status"])
         if doc["payment_hold"]:
@@ -536,4 +514,28 @@ def show(doc_id: str, *, key: str) -> None:
             history(detail)
     st.markdown("**Validation**")
     validation(detail)
-    technical(detail)
+
+
+def summary(doc_id: str) -> None:
+    """A compact read-only view for the processing history: extracted values, problems and the posted entry."""
+    loaded = load(doc_id)
+    if loaded is None:
+        return
+    doc, detail = loaded
+    extracted(detail)
+    problems = [c for c in detail["controls"] if c["outcome"] in ("fail", "review")]
+    if not detail["controls"]:
+        st.caption("Not validated: the file could not be read, or it is not an invoice.")
+    elif not problems:
+        st.caption(":material/check_circle: Every check passed.")
+    for c in problems:
+        effect = ("blocks posting" if c["blocks_posting"] else "blocks payment" if c["blocks_payment"]
+                  else "to review")
+        st.markdown(ui.md(f":material/error: **{plain.check_title(c['control_id'], c['name'], ok=False, evidence=c['evidence'])}** "
+                          f"({effect}): {c['explanation']}"))
+    posted = entry(detail, "posted")
+    if posted:
+        st.caption(ui.md(f"Journal entry {posted['je_id']} · {fmt.day(posted['entry_date'])}"))
+        journal_table(posted["lines"])
+    elif doc["status"] in REVIEWABLE:
+        st.caption("Not posted: nothing is in the accounting records for this invoice yet.")

@@ -1,4 +1,11 @@
-"""Build the seeded template ledger from the company data files (``data/company``).
+"""Build the template ledger from the company data files (``data/company``).
+
+Two kinds of template exist. The **reference** template (the default, and the only one the application gives a
+visitor) holds reference data only: the company, departments, chart of accounts, vendors, tax jurisdictions,
+contracts, personas, the approval matrix, the period calendar, purchase orders and receiving records. It has no
+invoices, journal entries, payments or balances, and its receiving records carry no accrual, so every account is
+zero. The **history** template adds a year of synthetic transactions; it is a test fixture for the accounting
+engine and the evaluation tools and never populates a visitor's session.
 
 The history is loaded through the same rules as everything else: every journal entry is created as a draft
 and posted by the database's own posting trigger (balanced, at least two lines, open period); invoices move
@@ -23,6 +30,7 @@ SEED_FILES = ("company.json", "departments.csv", "chart_of_accounts.csv", "vendo
               "po_lines.csv", "goods_receipts.csv", "ap_invoices.csv", "ap_invoice_lines.csv", "payments.csv",
               "journal_entries.csv", "journal_lines.csv")
 SYSTEM_ROLE, SYSTEM_NAME = "system", "History import"
+REFERENCE_NAME = "Reference data"
 
 
 class SeedError(RuntimeError):
@@ -50,8 +58,9 @@ def data_fingerprint(folder: Path) -> str:
     return digest.hexdigest()
 
 
-def build_template(data_dir: Path, out_path: Path) -> str:
-    """Create a fresh seeded ledger at ``out_path`` (which must not exist). Returns the data fingerprint."""
+def build_template(data_dir: Path, out_path: Path, *, history: bool = False) -> str:
+    """Create a fresh template ledger at ``out_path`` (which must not exist): reference data only, or with the
+    synthetic history when ``history`` is set. Returns the data fingerprint."""
     data_dir, out_path = Path(data_dir), Path(out_path)
     if out_path.exists():
         raise SeedError(f"{out_path.name} already exists")
@@ -64,7 +73,7 @@ def build_template(data_dir: Path, out_path: Path) -> str:
     try:
         conn.executescript(schema_sql())
         with transaction(conn):
-            _load(conn, data_dir, fingerprint)
+            _load(conn, data_dir, fingerprint, history=history)
     except BaseException:
         conn.close()
         out_path.unlink(missing_ok=True)
@@ -73,11 +82,12 @@ def build_template(data_dir: Path, out_path: Path) -> str:
     return fingerprint
 
 
-def _load(conn: sqlite3.Connection, folder: Path, fingerprint: str) -> None:
+def _load(conn: sqlite3.Connection, folder: Path, fingerprint: str, *, history: bool) -> None:
     company = json.loads((folder / "company.json").read_text(encoding="utf-8"))
     ex = conn.execute
     for key, value in (("company", json.dumps(company, sort_keys=True)), ("data_fingerprint", fingerprint),
-                       ("as_of", company["as_of"]), ("schema", "1")):
+                       ("as_of", company["as_of"]), ("schema", "1"),
+                       ("template", "history" if history else "reference")):
         ex("INSERT INTO meta (key, value) VALUES (?, ?)", (key, value))
     for r in _rows(folder, "departments.csv"):
         ex("INSERT INTO departments VALUES (?, ?, ?, ?)", (r["department"], r["name"], r["cost_center"], r["head"]))
@@ -116,6 +126,30 @@ def _load(conn: sqlite3.Connection, folder: Path, fingerprint: str) -> None:
            (r["po_number"], int(r["line_no"]), r["item_code"], r["description"], r["quantity"], r["uom"],
             r["unit_price"], r["account"], _cents(r["amount"])))
 
+    if history:
+        _load_history(conn, folder)
+    else:
+        # Receiving records only: what purchasing received, with no accrual (je_id NULL), so no balance exists.
+        for r in _rows(folder, "goods_receipts.csv"):
+            ex("INSERT INTO goods_receipts VALUES (?,?,?,?,?,?,NULL)",
+               (r["gr_number"], r["po_number"], int(r["line_no"]), r["receipt_date"], r["quantity"],
+                _cents(r["amount"])))
+    name, reason = (SYSTEM_NAME, "month-end close (history)") if history else \
+        (REFERENCE_NAME, "closed before the demonstration period (period calendar)")
+    for r in periods:
+        if r["status"] == "closed":
+            ex("UPDATE periods SET status = 'closed' WHERE period = ?", (r["period"],))
+            ex("INSERT INTO period_events (period, action, actor_role, actor_name, reason, created_at) "
+               "VALUES (?, 'close', ?, ?, ?, ?)", (r["period"], SYSTEM_ROLE, name, reason, r["end_date"]))
+    ex("INSERT INTO audit_log (at, actor_role, actor_name, action, entity, entity_id, detail_json) "
+       "VALUES (?, ?, ?, 'seed', 'ledger', 'template', ?)",
+       (company["as_of"], SYSTEM_ROLE, name,
+        json.dumps({"data_fingerprint": fingerprint, "template": "history" if history else "reference"})))
+
+
+def _load_history(conn: sqlite3.Connection, folder: Path) -> None:
+    """The synthetic transactions: invoices, payments, journal entries and receipts with their accruals."""
+    ex = conn.execute
     invoices = _rows(folder, "ap_invoices.csv")
     for r in invoices:
         opening = r["opening"] == "True"
@@ -170,12 +204,3 @@ def _load(conn: sqlite3.Connection, folder: Path, fingerprint: str) -> None:
         ex("INSERT INTO goods_receipts VALUES (?,?,?,?,?,?,?)",
            (r["gr_number"], r["po_number"], int(r["line_no"]), r["receipt_date"], r["quantity"], _cents(r["amount"]),
             r["je_id"]))
-    for r in periods:
-        if r["status"] == "closed":
-            ex("UPDATE periods SET status = 'closed' WHERE period = ?", (r["period"],))
-            ex("INSERT INTO period_events (period, action, actor_role, actor_name, reason, created_at) "
-               "VALUES (?, 'close', ?, ?, 'month-end close (history)', ?)",
-               (r["period"], SYSTEM_ROLE, SYSTEM_NAME, r["end_date"]))
-    ex("INSERT INTO audit_log (at, actor_role, actor_name, action, entity, entity_id, detail_json) "
-       "VALUES (?, ?, ?, 'seed', 'ledger', 'template', ?)",
-       (company["as_of"], SYSTEM_ROLE, SYSTEM_NAME, json.dumps({"data_fingerprint": fingerprint})))

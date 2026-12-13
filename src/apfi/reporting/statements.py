@@ -261,15 +261,56 @@ def ap_aging(conn: sqlite3.Connection, as_of: date) -> Aging:
     return Aging(as_of, buckets, by_vendor, items)
 
 
+CASH_FLOW_LABELS = {"ap_payment": "Payments to vendors", "reversal": "Reversed cash entries",
+                    "opening": "Opening balance", "summary": "Other recorded cash movements"}
+
+
+@dataclass
+class CashFlow:
+    """Cash movements from the posted journal lines on the cash accounts (direct method): an unpaid invoice moves
+    no cash, so only payments and other entries that touch cash appear."""
+
+    start: date
+    end: date
+    opening: Decimal
+    lines: list[tuple[str, Decimal]]            # (activity, net cash in(+)/out(-))
+
+    @property
+    def net_change(self) -> Decimal:
+        return sum((amount for _, amount in self.lines), ZERO)
+
+    @property
+    def closing(self) -> Decimal:
+        return self.opening + self.net_change
+
+
+def cash_flow(conn: sqlite3.Connection, cash_accounts: tuple[str, ...], *, start: date, end: date) -> CashFlow:
+    marks = ",".join("?" * len(cash_accounts))
+    opening = from_cents(conn.execute(
+        f"SELECT COALESCE(SUM(l.debit_cents - l.credit_cents), 0) FROM journal_lines l JOIN journal_entries e "
+        f"USING (je_id) WHERE {POSTED} AND l.account IN ({marks}) AND e.entry_date < ?",
+        (*cash_accounts, start.isoformat())).fetchone()[0])
+    lines = [(CASH_FLOW_LABELS.get(source, source.replace("_", " ").capitalize()), from_cents(cents))
+             for source, cents in conn.execute(
+                 f"SELECT e.source, SUM(l.debit_cents - l.credit_cents) FROM journal_lines l JOIN journal_entries e "
+                 f"USING (je_id) WHERE {POSTED} AND l.account IN ({marks}) AND e.entry_date BETWEEN ? AND ? "
+                 f"GROUP BY e.source ORDER BY e.source", (*cash_accounts, start.isoformat(), end.isoformat()))]
+    return CashFlow(start, end, opening, lines)
+
+
 def grni_subledger(conn: sqlite3.Connection) -> Decimal:
-    """Goods received less what posted (or paid) invoices cleared: billed quantity x PO unit price. A reversed
-    invoice no longer clears anything, so its goods are back in GRNI."""
-    received = from_cents(conn.execute("SELECT COALESCE(SUM(amount_cents), 0) FROM goods_receipts").fetchone()[0])
+    """Goods received with a receipt accrual less what posted (or paid) invoices cleared: billed quantity x PO unit
+    price. A reversed invoice no longer clears anything, so its goods are back in GRNI. A receipt without an accrual
+    (a receiving record only) never entered GRNI, and an invoice for its goods records them directly."""
+    received = from_cents(conn.execute(
+        "SELECT COALESCE(SUM(amount_cents), 0) FROM goods_receipts WHERE je_id IS NOT NULL").fetchone()[0])
     cleared = ZERO
     for qty, price in conn.execute(
             "SELECT il.quantity, pl.unit_price FROM invoice_lines il JOIN invoices i USING (doc_id) "
             "JOIN po_lines pl ON pl.po_number = il.po_number AND pl.line_no = il.po_line "
-            "WHERE i.status IN ('posted', 'paid') AND i.doc_type = 'invoice' AND il.quantity IS NOT NULL"):
+            "WHERE i.status IN ('posted', 'paid') AND i.doc_type = 'invoice' AND il.quantity IS NOT NULL "
+            "AND EXISTS (SELECT 1 FROM goods_receipts g WHERE g.po_number = il.po_number "
+            "AND g.line_no = il.po_line AND g.je_id IS NOT NULL)"):
         cleared += Decimal(qty) * Decimal(price)
     return (received - cleared).quantize(Decimal("0.01"))
 

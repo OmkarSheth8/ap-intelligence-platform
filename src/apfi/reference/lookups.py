@@ -100,6 +100,7 @@ class POLine:
     amount: Decimal
     received: Decimal                        # goods received to date
     invoiced: Decimal                        # billed on invoices that hold a claim (CONSUMING_STATUSES)
+    accrued: Decimal = Decimal("0")          # received with a receipt accrual in this ledger (Dr goods / Cr GRNI)
 
     @property
     def open_to_invoice(self) -> Decimal:
@@ -276,9 +277,11 @@ class Reference:
         placeholders = ",".join("?" * len(CONSUMING_STATUSES))
         lines = []
         for ln in self.conn.execute("SELECT * FROM po_lines WHERE po_number = ? ORDER BY line_no", (row["po_number"],)):
-            received = sum((Decimal(q) for (q,) in self.conn.execute(
-                "SELECT quantity FROM goods_receipts WHERE po_number = ? AND line_no = ?",
-                (row["po_number"], ln["line_no"]))), Decimal("0"))
+            receipts = self.conn.execute(
+                "SELECT quantity, je_id FROM goods_receipts WHERE po_number = ? AND line_no = ?",
+                (row["po_number"], ln["line_no"])).fetchall()
+            received = sum((Decimal(q) for q, _ in receipts), Decimal("0"))
+            accrued = sum((Decimal(q) for q, je in receipts if je), Decimal("0"))
             invoiced = sum((Decimal(q) for (q,) in self.conn.execute(
                 f"SELECT il.quantity FROM invoice_lines il JOIN invoices i USING (doc_id) "
                 f"WHERE il.po_number = ? AND il.po_line = ? AND il.quantity IS NOT NULL AND i.doc_type = 'invoice' "
@@ -286,7 +289,7 @@ class Reference:
                 (row["po_number"], ln["line_no"], *CONSUMING_STATUSES, exclude_doc))), Decimal("0"))
             lines.append(POLine(ln["line_no"], ln["item_code"], ln["description"], Decimal(ln["quantity"]), ln["uom"],
                                 Decimal(ln["unit_price"]), ln["account"], from_cents(ln["amount_cents"]),
-                                received, invoiced))
+                                received, invoiced, accrued))
         return PurchaseOrder(row["po_number"], row["vendor_id"], row["department"],
                              date.fromisoformat(row["order_date"]), row["freight_terms"], row["approved_by"],
                              row["status"], from_cents(row["total_cents"]), tuple(lines))

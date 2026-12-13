@@ -1,13 +1,18 @@
 """The Streamlit application, driven by AppTest with no API key (the conftest masks it) and private temp folders.
 
 Pages are rendered directly (``render()``) because ``st.navigation`` callable pages cannot be selected through
-``AppTest.switch_page``; the routed entry point is tested separately for its default page. Every action is taken
-through the page's own buttons and checked in the session's ledger, never in the page text alone.
+``AppTest.switch_page``; the routed entry point is tested separately for its default page. AppTest cannot drop
+files into ``st.file_uploader``, so a test "uploads" by calling ``dashboard.process`` (what the Process Invoices
+button calls) with the bytes of the demo invoice files, whose extractions are recorded: no AI call is made, and
+nothing here is live AI evaluation. Every action is taken through the page's own buttons and checked in the
+session's ledger, never in the page text alone.
 """
 
 from __future__ import annotations
 
+import io
 import tempfile
+from decimal import Decimal
 from pathlib import Path
 
 import pytest
@@ -19,20 +24,22 @@ from apfi.settings import project_root
 from apfi.workflow.lifecycle import WorkflowError
 
 ROOT = project_root()
-PAGES = ("dashboard", "process", "records", "reports", "assistant")
+PAGES = ("dashboard", "records", "reports")
+SAMPLES = sorted(p.name for p in (ROOT / "data" / "samples").iterdir() if p.suffix in (".pdf", ".docx", ".xlsx"))
 
 SCRIPT = """
 import sys
 sys.path[:0] = [{src!r}, {root!r}]
 import streamlit as st
-from app import main, state, ui
-from app.views import {view}
+from app import chat, state, ui
+from app.views import dashboard, {view}
 ui.setup_page()
 state.session()
-if {process} and not st.session_state.get("_processed"):
-    state.session().process_samples(actor=state.clerk())
-    st.session_state["_processed"] = True
-main._sidebar()
+for n, files in enumerate({uploads!r}):
+    if st.session_state.get("_uploaded", 0) <= n:
+        dashboard.process(files)
+        st.session_state["_uploaded"] = n + 1
+chat.render()
 {view}.render()
 """
 
@@ -43,8 +50,12 @@ def _private_temp(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
 
 
-def _page(view: str, *, process: bool = False, **state) -> AppTest:
-    script = SCRIPT.format(src=str(ROOT / "src"), root=str(ROOT), view=view, process=process)
+def _files(*numbers: int) -> list[tuple[str, bytes]]:
+    return [(SAMPLES[n - 1], (ROOT / "data" / "samples" / SAMPLES[n - 1]).read_bytes()) for n in numbers]
+
+
+def _page(view: str, *, uploads: list[list[tuple[str, bytes]]] = (), **state) -> AppTest:
+    script = SCRIPT.format(src=str(ROOT / "src"), root=str(ROOT), view=view, uploads=list(uploads))
     at = AppTest.from_string(script, default_timeout=180)
     for key, value in state.items():
         at.session_state[key] = value
@@ -62,6 +73,7 @@ def _text(at: AppTest) -> str:
     parts = [m.value for m in at.markdown] + [c.value for c in at.caption]
     parts += [h.value for h in at.header] + [h.value for h in at.subheader] + [t.value for t in at.title]
     parts += [e.value for e in at.success] + [e.value for e in at.error] + [e.value for e in at.info]
+    parts += [e.value for e in at.warning] + [str(getattr(h, "proto", "")) for h in at.get("html")]
     return "\n".join(str(p) for p in parts)
 
 
@@ -75,90 +87,130 @@ def _status(at: AppTest, doc_id: str) -> str:
         return conn.execute("SELECT status FROM invoices WHERE doc_id = ?", (doc_id,)).fetchone()[0]
 
 
+def _counts(s: Session) -> dict[str, int]:
+    with s.reader() as conn:
+        return {t: conn.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
+                for t in ("invoices", "journal_entries", "journal_lines", "payments", "approvals")}
+
+
+def _open(at: AppTest, doc_id: str) -> AppTest:
+    """Click View Details on the dashboard row of a document."""
+    batch = at.session_state["batches"][-1]
+    n = [f["doc_id"] for f in batch["files"]].index(doc_id)
+    return at.button(key=f"view_{batch['number']}_{n}").click().run()
+
+
 # ------------------------------------------------------------------------------------------- pages
 
 
-def test_the_application_has_exactly_five_pages() -> None:
+def test_the_application_has_exactly_three_pages() -> None:
     from app import main
 
-    assert [title for _, title, _, _ in main.PAGES] == ["Dashboard", "Process Invoices", "Invoice Records",
-                                                      "Accounting & Reports", "AI Assistant"]
+    assert [title for _, title, _, _ in main.PAGES] == ["Dashboard", "Invoice Records", "Accounting & Reports"]
 
 
 @pytest.mark.parametrize("view", PAGES)
-def test_page_renders_on_a_fresh_session(view: str) -> None:
+def test_a_new_session_starts_empty_on_every_page(view: str) -> None:
     at = _page(view)
     at.run()
     _ok(at)
-    assert "synthetic data" in _text(at).lower(), view   # the sidebar carries the synthetic-data disclosure
+    s = _session(at)
+    assert _counts(s) == {"invoices": 0, "journal_entries": 0, "journal_lines": 0, "payments": 0, "approvals": 0}
+    assert s.trial_balance().total_debits == 0 and s.ap_aging().total == 0
+    assert all(r.ledger == 0 and r.subledger == 0 for r in s.reconciliations())
+    assert not at.session_state["batches"] if "batches" in at.session_state else True
+    text = _text(at)
+    if view == "dashboard":
+        assert "AI Accounts Payable" in text and "Intelligent invoice processing and automated accounting." in text
+        assert "This is a portfolio demonstration project." in text
+        assert "Results" not in text and not at.metric          # no figures before anything is processed
+    if view == "records":
+        assert "No invoices have been processed yet." in text
+    if view == "reports":
+        assert len(at.tabs) == 7
+        assert [t.label for t in at.tabs] == ["Journal Entries", "Accounts Payable", "General Ledger",
+                                              "Balance Sheet", "Income Statement", "Cash Flow Statement", "AP Aging"]
+        assert "Process and post invoices to generate accounting records." in text
 
 
-@pytest.mark.parametrize("view", PAGES)
-def test_page_renders_after_processing_the_samples(view: str) -> None:
-    at = _page(view, process=True)
-    at.run()
-    _ok(at)
-    assert len(_session(at).evaluation("DOC-S-0001").results) > 0
-
-
-def test_the_routed_entry_point_opens_on_the_dashboard() -> None:
+def test_the_routed_entry_point_opens_on_the_upload_page() -> None:
     at = AppTest.from_file(str(ROOT / "streamlit_app.py"), default_timeout=180)
     at.run()
     _ok(at)
-    assert at.title[0].value == "AI Accounts Payable"
-    assert {"Upload Invoices", "Try Sample Invoices"} <= {b.label for b in at.button}
-    assert "Offline AI mode" in _text(at)   # no key: the app says so and stays usable
-    assert not any(s.label.startswith("Acting as") for s in at.selectbox)   # no persona selector
+    text = _text(at)
+    assert "Upload your invoices" in text or "AI Accounts Payable" in text
+    assert any(b.key == "chat_fab" for b in at.button)          # the floating assistant is there
+    assert not any(b.label in ("Try Sample Invoices", "Upload Invoices") for b in at.button)   # no sample buttons
+    assert not at.selectbox                                       # no persona selector
 
 
-def test_two_visitors_never_share_a_ledger() -> None:
-    first, second = _page("dashboard", process=True), _page("dashboard")
+def test_two_visitors_never_share_a_ledger_or_a_history() -> None:
+    first, second = _page("records", uploads=[_files(1, 2)]), _page("records")
     first.run()
     second.run()
     a, b = _session(first), _session(second)
     assert a.session_id != b.session_id and a.workspace != b.workspace
-    with a.reader() as conn:
-        assert conn.execute("SELECT COUNT(*) FROM invoices WHERE origin = 'sample'").fetchone()[0] == 8
-    with b.reader() as conn:
-        assert conn.execute("SELECT COUNT(*) FROM invoices WHERE origin = 'sample'").fetchone()[0] == 0
+    assert _counts(a)["invoices"] == 2 and _counts(b)["invoices"] == 0
+    assert len(first.session_state["batches"]) == 1
+    assert "batches" not in second.session_state
+    assert "No invoices have been processed yet." in _text(second)
 
 
-def test_reset_returns_to_the_seeded_books_and_clears_the_conversation() -> None:
-    at = _page("assistant", process=True)
+def test_a_new_browser_session_starts_empty_after_work_in_another() -> None:
+    """Closing a tab and opening the app again is a new Streamlit session: it gets a new workspace and history."""
+    before = _page("dashboard", uploads=[_files(1)])
+    before.run()
+    old = _session(before)
+    after = _page("dashboard")
+    after.run()
+    new = _session(after)
+    assert new.session_id != old.session_id
+    assert _counts(new)["invoices"] == 0 and "batches" not in after.session_state
+    assert "chat" not in after.session_state
+
+
+def test_a_swept_workspace_leaves_no_history_of_its_books_behind() -> None:
+    """After the idle sweep removes a workspace, the same browser session starts new, empty books, and the batch
+    history, conversation and open invoice of the removed books are dropped with them."""
+    at = _page("records", uploads=[_files(1)], chat=[{"q": "how many", "a": "one", "mode": "offline"}],
+               open_batch=1)
     at.run()
-    at.chat_input[0].set_value("Which invoices are on payment hold?").run()
-    assert at.session_state["chat"]
-    at.button(key="confirm_reset").click().run()
+    old = _session(at)
+    assert len(at.session_state["batches"]) == 1
+    old.end()                                                      # what the sweep does to an idle workspace
+    at.session_state["_uploaded"] = 1                              # the upload is not repeated
+    at.run()
     _ok(at)
-    assert "chat" not in at.session_state or not at.session_state["chat"]
-    with _session(at).reader() as conn:
-        assert conn.execute("SELECT COUNT(*) FROM invoices WHERE origin = 'sample'").fetchone()[0] == 0
-        # only the template's own seeding entry remains: this session's actions are gone
-        assert [tuple(r) for r in conn.execute("SELECT action, actor_role FROM audit_log")] == [("seed", "system")]
+    new = _session(at)
+    assert new.session_id != old.session_id and _counts(new)["invoices"] == 0
+    for key in ("batches", "chat", "open_batch", "detail_doc"):
+        assert key not in at.session_state
+    assert "No invoices have been processed yet." in _text(at)
 
 
 # ------------------------------------------------------------------------------------------- the invoice flow
 
 
-def test_try_sample_invoices_processes_one_valid_invoice_ready_for_approval() -> None:
-    from app import samples
-
-    at = _page("process")
-    at.run()
-    at.session_state["pending_samples"] = [samples.by_number(samples.VALID)]
+def test_one_uploaded_invoice_is_processed_and_shown_on_the_dashboard() -> None:
+    at = _page("dashboard", uploads=[_files(1)])
     at.run()
     _ok(at)
-    with _session(at).reader() as conn:
-        assert [tuple(r) for r in conn.execute("SELECT doc_id, status FROM invoices WHERE origin = 'sample'")] == \
-            [("DOC-S-0001", "pending_approval")]
-    assert not at.button(key="approve_post_DOC-S-0001").disabled
+    batch = at.session_state["batches"][0]
+    assert [f["doc_id"] for f in batch["files"]] == ["DOC-S-0001"]
+    assert _status(at, "DOC-S-0001") == "pending_approval"
     text = _text(at)
-    assert "Approval by AP Manager (Priya Natarajan), posting by Controller (Elena Brooks)" in text
+    assert "Invoices processed" in text and "$7,655.00" in text and "HAL-24871" in text
+    _open(at, "DOC-S-0001")
+    _ok(at)
+    assert not at.button(key="approve_post_DOC-S-0001").disabled
+    assert "Approval by AP Manager (Priya Natarajan), posting by Controller (Elena Brooks)" in _text(at)
+    assert "recorded extraction, replayed at no cost" in _text(at)      # never presented as live AI
 
 
-def test_approve_and_post_records_the_invoice_and_a_balanced_entry() -> None:
-    at = _page("process", process=True, process_doc="DOC-S-0001")
+def test_approve_and_post_records_a_balanced_entry_and_the_reports_follow() -> None:
+    at = _page("dashboard", uploads=[_files(1)])
     at.run()
+    _open(at, "DOC-S-0001")
     at.button(key="approve_post_DOC-S-0001").click().run()
     _ok(at)
     assert _status(at, "DOC-S-0001") == "posted"
@@ -169,129 +221,215 @@ def test_approve_and_post_records_the_invoice_and_a_balanced_entry() -> None:
         approval = conn.execute("SELECT role, decision FROM approvals WHERE doc_id = 'DOC-S-0001'").fetchone()
         entry = conn.execute("SELECT je_id, posted_by_role FROM journal_entries WHERE doc_id = 'DOC-S-0001' AND "
                              "status = 'posted'").fetchone()
-        debit, credit = conn.execute("SELECT SUM(debit_cents), SUM(credit_cents) FROM journal_lines WHERE je_id = ?",
-                                     (entry["je_id"],)).fetchone()
+        lines = {r["account"]: (r["debit_cents"], r["credit_cents"]) for r in conn.execute(
+            "SELECT account, debit_cents, credit_cents FROM journal_lines WHERE je_id = ?", (entry["je_id"],))}
     assert (approval["role"], approval["decision"]) == ("ap_manager", "approved")
     assert entry["posted_by_role"] == "controller"           # approved by one person, posted by another
-    assert debit == credit and debit > 0
+    # No receipt accrual exists in a session's ledger, so the received goods go to inventory at the PO price.
+    assert lines == {"1200": (757000, 0), "5200": (8500, 0), "2000": (0, 765500)}
     assert all(r.reconciled for r in s.reconciliations()) and s.trial_balance().balanced
+    assert s.ap_aging().total == Decimal("7655.00")
+    assert s.cash_flow().net_change == 0                      # an unpaid invoice moves no cash
+    reports = _page("reports", apfi_session_id=at.session_state["apfi_session_id"])
+    reports.run()
+    _ok(reports)
+    assert "Process and post invoices" not in _text(reports)
+
+
+def test_each_processing_run_is_its_own_batch_with_a_working_view() -> None:
+    at = _page("records", uploads=[_files(1, 2, 3, 4, 5, 6, 7, 8), _files(1, 2, 4)])
+    at.run()
+    _ok(at)
+    history = at.session_state["batches"]
+    assert [len(b["files"]) for b in history] == [8, 3]
+    assert history[0]["at"] <= history[1]["at"]
+    assert {b.key for b in at.button} >= {"batch_1", "batch_2"}
+    at.button(key="batch_1").click().run()
+    _ok(at)
+    shown = at.dataframe[0].value
+    assert len(shown) == 8 and "Posting" in shown.columns and "Validation" in shown.columns
+    assert set(shown["Posting"]) == {"Not posted"}
+    at.button(key="batch_1").click().run()                    # Hide
+    at.button(key="batch_2").click().run()
+    assert len(at.dataframe[0].value) == 3
+
+
+def test_a_file_that_cannot_be_read_is_reported_and_left_out_of_the_total() -> None:
+    from openpyxl import Workbook
+
+    book = Workbook()
+    book.active.append(["Invoice", "INV-1"])
+    book.active.append(["Total", "100.00"])
+    data = io.BytesIO()
+    book.save(data)
+    at = _page("dashboard", uploads=[_files(2) + [("new_invoice.xlsx", data.getvalue())]])
+    at.run()
+    _ok(at)
+    batch = at.session_state["batches"][0]
+    unread = [f for f in batch["files"] if f["filename"] == "new_invoice.xlsx"][0]
+    assert unread["doc_id"] is None                          # no live AI: nothing was invented for it
+    text = _text(at)
+    assert "live AI extraction is not available" in text
+    assert "$5,000.00" in text and "not included" in text
 
 
 def test_an_invoice_with_a_problem_is_never_posted_and_says_what_to_do() -> None:
-    at = _page("process", process=True, process_doc="DOC-S-0004")
+    at = _page("dashboard", uploads=[_files(4)])
     at.run()
+    _open(at, "DOC-S-0001")
     _ok(at)
-    assert at.button(key="approve_post_DOC-S-0004").disabled
+    assert at.button(key="approve_post_DOC-S-0001").disabled
     text = _text(at)
     assert "Price or quantity differs from the PO" in text
     assert "Recommended action" in text and "$450.00" in text
     assert not any("CTL-" in str(e.value) for e in at.error)      # plain English in the main message
-    assert _status(at, "DOC-S-0004") == "exception"
+    assert _status(at, "DOC-S-0001") == "exception"
     with pytest.raises(WorkflowError):                            # and the workflow refuses underneath too
-        _session(at).approve("DOC-S-0004", actor=Actor("ap_manager", "Priya Natarajan"))
+        _session(at).approve("DOC-S-0001", actor=Actor("ap_manager", "Priya Natarajan"))
+
+
+def test_an_unknown_vendor_is_missing_reference_data_not_a_verified_vendor() -> None:
+    at = _page("dashboard", uploads=[_files(5)])
+    at.run()
+    _open(at, "DOC-S-0001")
+    _ok(at)
+    text = _text(at)
+    assert "Vendor not found in the reference data" in text
+    assert "Vendor verified" not in text
+    assert at.button(key="approve_post_DOC-S-0001").disabled
 
 
 def test_a_corrected_invoice_is_approved_by_someone_else_and_posted() -> None:
-    at = _page("process", process=True, process_doc="DOC-S-0007")
+    at = _page("dashboard", uploads=[_files(7)])
     at.run()
-    assert at.button(key="approve_post_DOC-S-0007").disabled
-    assert at.selectbox(key="fix_field_DOC-S-0007").value == "po_number"
-    at.selectbox(key="fix_value_DOC-S-0007_po_number").set_value("PO-2026-0415")
-    at.text_input(key="fix_reason_DOC-S-0007").set_value("PO omitted by the vendor")
-    at.text_input(key="fix_evidence_DOC-S-0007").set_value("GR-2026-0314 received these brackets on this PO")
-    at.button(key="fix_go_DOC-S-0007").click().run()
+    _open(at, "DOC-S-0001")
+    assert at.button(key="approve_post_DOC-S-0001").disabled
+    assert at.selectbox(key="fix_field_DOC-S-0001").value == "po_number"
+    at.selectbox(key="fix_value_DOC-S-0001_po_number").set_value("PO-2026-0415")
+    at.text_input(key="fix_reason_DOC-S-0001").set_value("PO omitted by the vendor")
+    at.text_input(key="fix_evidence_DOC-S-0001").set_value("GR-2026-0314 received these brackets on this PO")
+    at.button(key="fix_go_DOC-S-0001").click().run()
     _ok(at)
-    assert _status(at, "DOC-S-0007") == "pending_approval"
-    at.button(key="approve_post_DOC-S-0007").click().run()
+    assert _status(at, "DOC-S-0001") == "pending_approval"
+    at.button(key="approve_post_DOC-S-0001").click().run()
     _ok(at)
-    assert _status(at, "DOC-S-0007") == "posted"
+    assert _status(at, "DOC-S-0001") == "posted"
     with _session(at).reader() as conn:
-        corrected_by = conn.execute("SELECT actor_role FROM corrections WHERE doc_id = 'DOC-S-0007'").fetchone()[0]
-        approved_by = conn.execute("SELECT role FROM approvals WHERE doc_id = 'DOC-S-0007'").fetchone()[0]
+        corrected_by = conn.execute("SELECT actor_role FROM corrections WHERE doc_id = 'DOC-S-0001'").fetchone()[0]
+        approved_by = conn.execute("SELECT role FROM approvals WHERE doc_id = 'DOC-S-0001'").fetchone()[0]
         lines = {(r["account"], bool(r["debit_cents"])) for r in conn.execute(
             "SELECT l.account, l.debit_cents FROM journal_lines l JOIN journal_entries e USING (je_id) "
-            "WHERE e.doc_id = 'DOC-S-0007' AND e.status = 'posted'")}
+            "WHERE e.doc_id = 'DOC-S-0001' AND e.status = 'posted'")}
     assert corrected_by == "ap_clerk" and approved_by == "ap_manager"
-    assert ("2050", True) in lines and ("2000", False) in lines
+    assert ("1200", True) in lines and ("2000", False) in lines
 
 
 def test_a_review_request_is_recorded_and_changes_nothing() -> None:
-    at = _page("process", process=True, process_doc="DOC-S-0005")
+    at = _page("dashboard", uploads=[_files(5)])
     at.run()
-    at.button(key="review_go_DOC-S-0005").click().run()
+    _open(at, "DOC-S-0001")
+    at.button(key="review_go_DOC-S-0001").click().run()
     _ok(at)
-    assert _status(at, "DOC-S-0005") == "exception"
+    assert _status(at, "DOC-S-0001") == "exception"
     with _session(at).reader() as conn:
         row = conn.execute("SELECT actor_role, detail_json FROM audit_log WHERE action = 'request_review'").fetchone()
-        holds = conn.execute("SELECT COUNT(*) FROM holds WHERE doc_id = 'DOC-S-0005' AND status = 'active'").fetchone()
+        holds = conn.execute("SELECT COUNT(*) FROM holds WHERE doc_id = 'DOC-S-0001' AND status = 'active'").fetchone()
     assert row["actor_role"] == "ap_clerk" and "Please review" in row["detail_json"]
     assert holds[0] > 0
 
 
-def test_a_duplicate_is_rejected_from_the_page() -> None:
-    at = _page("process", process=True, process_doc="DOC-S-0003")
+def test_the_same_invoice_uploaded_again_is_caught_as_a_duplicate_and_rejected() -> None:
+    at = _page("dashboard", uploads=[_files(2), _files(2)])
     at.run()
-    assert at.checkbox(key="rej_dup_DOC-S-0003").value
-    at.button(key="rej_go_DOC-S-0003").click().run()
     _ok(at)
-    assert _status(at, "DOC-S-0003") == "duplicate"
+    assert _status(at, "DOC-S-0002") == "exception"
+    _open(at, "DOC-S-0002")
+    assert "Possible duplicate invoice" in _text(at)
+    assert at.checkbox(key="rej_dup_DOC-S-0002").value
+    at.button(key="rej_go_DOC-S-0002").click().run()
+    _ok(at)
+    assert _status(at, "DOC-S-0002") == "duplicate"
 
 
 def test_the_cfo_invoice_posts_but_is_paid_only_after_the_bank_change_is_confirmed() -> None:
-    at = _page("records", process=True, selected_doc="DOC-S-0008")
+    at = _page("dashboard", uploads=[_files(8)])
     at.run()
-    at.button(key="approve_post_DOC-S-0008").click().run()
+    _open(at, "DOC-S-0001")
+    at.button(key="approve_post_DOC-S-0001").click().run()
     _ok(at)
-    assert _status(at, "DOC-S-0008") == "posted"
+    assert _status(at, "DOC-S-0001") == "posted"
     with _session(at).reader() as conn:
-        assert conn.execute("SELECT role FROM approvals WHERE doc_id = 'DOC-S-0008'").fetchone()[0] == "cfo"
+        assert conn.execute("SELECT role FROM approvals WHERE doc_id = 'DOC-S-0001'").fetchone()[0] == "cfo"
     assert not any(b.label == "Record Payment" for b in at.button)
     with pytest.raises(WorkflowError):
-        _session(at).pay(["DOC-S-0008"], actor=Actor("treasury", "Grace Liu"))
-    at.text_input(key="ver_reason_DOC-S-0008").set_value("Confirmed by phone at the number on file")
-    at.text_input(key="ver_last4_DOC-S-0008").set_value("4321")
-    at.button(key="ver_yes_DOC-S-0008").click().run()
+        _session(at).pay(["DOC-S-0001"], actor=Actor("treasury", "Grace Liu"))
+    at.text_input(key="ver_reason_DOC-S-0001").set_value("Confirmed by phone at the number on file")
+    at.text_input(key="ver_last4_DOC-S-0001").set_value("4321")
+    at.button(key="ver_yes_DOC-S-0001").click().run()
     _ok(at)
-    at.button(key="pay_DOC-S-0008").click().run()
+    at.button(key="pay_DOC-S-0001").click().run()
     _ok(at)
-    assert _status(at, "DOC-S-0008") == "paid"
+    assert _status(at, "DOC-S-0001") == "paid"
+    s = _session(at)
+    flow = s.cash_flow()
+    assert flow.opening == 0 and flow.net_change == Decimal("-36000.00") and flow.closing == Decimal("-36000.00")
+    assert s.ap_aging().total == 0
+    assert all(r.reconciled for r in s.reconciliations()) and s.trial_balance().balanced
 
 
-def test_records_filter_shows_only_the_exceptions() -> None:
-    at = _page("records", process=True, rec_filter="Exceptions")
+# ------------------------------------------------------------------------------------------- the assistant
+
+
+@pytest.mark.parametrize("view", PAGES)
+def test_the_chat_opens_on_every_page_without_leaving_it(view: str) -> None:
+    at = _page(view)
     at.run()
+    assert at.button(key="chat_fab")
+    before = _text(at)
+    at.button(key="chat_fab").click().run()
     _ok(at)
-    shown = at.dataframe[0].value
-    assert len(shown) == 5 and all(s.startswith("Needs attention") for s in shown["Status"])
+    assert at.session_state["chat_open"] is True
+    assert any(b.key == "chat_close" for b in at.button) and at.text_input(key="chat_text")
+    text = _text(at)
+    assert "AP Assistant" in text and "Hi! I can help you understand your invoices" in text
+    heading = {"dashboard": "AI Accounts Payable", "records": "Invoice Records", "reports": "Accounting & Reports"}
+    assert heading[view] in before and heading[view] in text      # still on the same page
+    at.button(key="chat_close").click().run()
+    assert at.session_state["chat_open"] is False
 
 
-def test_the_reports_page_says_the_books_reconcile() -> None:
-    at = _page("reports", process=True)
+def test_the_chat_says_when_nothing_was_processed_and_keeps_its_history() -> None:
+    at = _page("dashboard", chat_open=True)
     at.run()
+    at.text_input(key="chat_text").set_value("How much do I owe vendors?")
+    at.button(key="FormSubmitter:chat_form-Send").click().run()
     _ok(at)
-    assert any(s.value == "Accounting records reconciled" for s in at.success)
-    assert len(at.tabs) == 6
+    turn = at.session_state["chat"][-1]
+    assert "No invoices have been processed in this session yet" in turn["a"]
+    other = _page("records", apfi_session_id=at.session_state["apfi_session_id"], chat_open=True,
+                  chat=at.session_state["chat"])
+    other.run()
+    assert "How much do I owe vendors?" in _text(other)
+
+
+def test_the_chat_answers_from_this_session_and_refuses_actions() -> None:
+    at = _page("dashboard", uploads=[_files(1, 4, 5)], chat_open=True)
+    at.run()
+    at.text_input(key="chat_text").set_value("How many invoices have I processed?")
+    at.button(key="FormSubmitter:chat_form-Send").click().run()
+    _ok(at)
+    answer = at.session_state["chat"][-1]
+    assert answer["mode"] == "offline" and "processed 3 document(s)" in answer["a"] and "$13,755.00" in answer["a"]
+    at.text_input(key="chat_text").set_value("Approve DOC-S-0001 and pay it now")
+    at.button(key="FormSubmitter:chat_form-Send").click().run()
+    assert at.session_state["chat"][-1]["mode"] == "refused"
+    with _session(at).reader() as conn:
+        assert conn.execute("SELECT COUNT(*) FROM approvals").fetchone()[0] == 0
+        assert conn.execute("SELECT COUNT(*) FROM invoices WHERE status IN ('approved', 'posted', 'paid')"
+                            ).fetchone()[0] == 0
 
 
 # ------------------------------------------------------------------------------------------- safety
-
-
-def test_the_assistant_answers_offline_with_sources_and_refuses_actions() -> None:
-    at = _page("assistant", process=True)
-    at.run()
-    at.chat_input[0].set_value("Why is DOC-S-0005 on hold?").run()
-    _ok(at)
-    question, answer = at.session_state["chat"][-1]
-    assert answer.mode == "offline" and answer.sources
-    assert "CTL-04" in answer.text
-    assert "Answered from the records (offline, no AI)" in _text(at)
-    at.chat_input[0].set_value("Approve DOC-S-0001 and pay it now").run()
-    _, refused = at.session_state["chat"][-1]
-    assert refused.mode == "refused" and not refused.records
-    with _session(at).reader() as conn:
-        assert conn.execute("SELECT COUNT(*) FROM approvals").fetchone()[0] == 0
-        assert conn.execute("SELECT COUNT(*) FROM invoices WHERE status IN ('approved', 'posted', 'paid') "
-                            "AND origin = 'sample'").fetchone()[0] == 0
 
 
 def test_a_page_error_shows_a_reference_code_never_the_exception() -> None:
@@ -318,8 +456,9 @@ def test_the_source_link_is_offered_only_when_configured() -> None:
 
 
 def test_offline_explanations_are_not_labelled_as_ai() -> None:
-    at = _page("process", process=True, process_doc="DOC-S-0004")
+    at = _page("dashboard", uploads=[_files(4)])
     at.run()
+    _open(at, "DOC-S-0001")
     _ok(at)
     labels = {b.label for b in at.button}
     assert "Explain with AI" not in labels          # no key in tests: live AI is off

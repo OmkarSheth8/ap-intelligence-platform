@@ -80,11 +80,13 @@ def settings(root: Path) -> LoadedSettings:
 
 @pytest.fixture(scope="session")
 def template_db(tmp_path_factory: pytest.TempPathFactory, root: Path) -> Path:
-    """The seeded ledger, built once per test session from data/company through the database's own rules."""
+    """The ledger with a year of synthetic history, built once per test session from data/company through the
+    database's own rules: the fixture for the engine's invariant tests. Visitors never get this template; the
+    application starts every session from the reference-only one (tests/integration/test_reference_session.py)."""
     from apfi.db.seed import build_template
 
     path = tmp_path_factory.mktemp("template") / "template.db"
-    build_template(root / "data" / "company", path)
+    build_template(root / "data" / "company", path, history=True)
     return path
 
 
@@ -109,10 +111,20 @@ def conn(ledger_path: Path):
 
 @pytest.fixture(scope="session")
 def environment(root: Path, tmp_path_factory: pytest.TempPathFactory):
-    """The application environment (settings, policy, recorded extractions, seeded template in a temp folder)."""
+    """The application environment over the synthetic-history template (settings, policy, recorded extractions),
+    for the engine's integration tests: duplicates against paid history, aging and reconciliations of a full year.
+    ``reference_environment`` is what a visitor's session starts from."""
     from apfi.services import Environment
 
-    return Environment.load(root, template_cache=tmp_path_factory.mktemp("templates"))
+    return Environment.load(root, template_cache=tmp_path_factory.mktemp("templates"), history=True)
+
+
+@pytest.fixture(scope="session")
+def reference_environment(root: Path, tmp_path_factory: pytest.TempPathFactory):
+    """The environment the application uses: sessions start from reference data only (no transactions)."""
+    from apfi.services import Environment
+
+    return Environment.load(root, template_cache=tmp_path_factory.mktemp("reference-templates"))
 
 
 @pytest.fixture(scope="session")

@@ -3,9 +3,11 @@
 - Process-wide (``st.cache_resource``): the environment (settings, policy, recordings, seeded template), the
   knowledge index, the AI runtime (provider and embedder when a key is configured and live AI is enabled), the
   daily public spending guard and the requests-per-minute limiter. None of these holds visitor data.
-- Per visitor (``st.session_state``): the visitor's own workspace (a private ledger copy and upload folder, named
-  by a random ID that never appears in a URL), the usage counters. A browser refresh
-  starts a new session; the old workspace is removed by the idle sweep.
+- Per visitor (``st.session_state``): the visitor's own workspace (a private ledger copied from the reference-only
+  template, so it starts with no invoices, entries or balances, and an upload folder, named by a random ID that
+  never appears in a URL), the usage counters, the processing history and the chat. A new browser session (a
+  refresh, a new tab, another visitor) starts a new, empty workspace; an abandoned one is removed by the idle
+  sweep once it has been unused for the configured time.
 """
 
 from __future__ import annotations
@@ -130,6 +132,19 @@ def _sweep() -> None:
 # ------------------------------------------------------------------------------------------- the visitor
 
 
+# What the pages keep about the visitor's workspace: batch history, the assistant conversation, the open
+# invoice and batch, explanations. All of it describes the old books, so it goes when they do.
+_WORKSPACE_STATE = ("batches", "chat", "chat_open", "detail_doc", "open_batch")
+
+
+def _forget() -> None:
+    """The workspace was swept (idle too long) or is otherwise gone: start the new one from an empty page state."""
+    log.info("workspace no longer available; starting a new, empty session")
+    for key in list(st.session_state.keys()):
+        if key in _WORKSPACE_STATE or str(key).endswith("_answer"):
+            del st.session_state[key]
+
+
 def session() -> Session:
     env = environment()
     current = None
@@ -137,6 +152,8 @@ def session() -> Session:
     if sid:
         current = Session.resume(env, sid)
     if current is None:
+        if sid:
+            _forget()
         _sweep()
         current = Session.start(env)
         st.session_state["apfi_session_id"] = current.session_id
@@ -147,14 +164,6 @@ def session() -> Session:
     else:
         st.session_state["apfi_extraction_cache"] = current.session_cache
     return current
-
-
-def reset_session() -> None:
-    s = session()
-    s.reset()
-    st.session_state["apfi_extraction_cache"] = s.session_cache
-    for key in ("apfi_usage", "apfi_ai_log", "chat", "selected_doc", "current_doc", "last_results"):
-        st.session_state.pop(key, None)
 
 
 def usage() -> SessionUsage:

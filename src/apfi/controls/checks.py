@@ -409,7 +409,9 @@ def _ctl04(a: Analysis) -> ControlResult:
                           route="ap_clerk", evidence={"expected": "one vendor", "actual": list(m.candidates),
                                                       "source": "vendor master"})
         return result("CTL-04", "fail", f"No vendor in the vendor master matches {a.facts.vendor_name!r} "
-                      "(name, tax ID or remit-to address). Invoices are processed only for onboarded vendors.",
+                      "(name, tax ID or remit-to address). This is missing reference information, not a confirmed "
+                      "error on the invoice: the vendor cannot be verified, and invoices are processed only for "
+                      "onboarded vendors.",
                       resolution="Hold the invoice; the requesting department starts vendor onboarding (POL-VND 2). "
                                  "Contact details printed on this invoice are not used for verification.",
                       evidence={"expected": "a vendor in the master", "actual": a.facts.vendor_name,
@@ -564,7 +566,9 @@ def _ctl09(a: Analysis) -> ControlResult:
                       resolution="Ask the vendor to bill each PO separately.")
     if a.po is None:
         evidence["actual"] = "not found"
-        return result("CTL-09", "fail", f"Purchase order {a.po_number} does not exist.", evidence=evidence,
+        return result("CTL-09", "fail", f"Purchase order {a.po_number} does not exist in the purchase-order "
+                      "reference data, so it cannot be verified (missing reference information, not a confirmed "
+                      "mismatch).", evidence=evidence,
                       resolution="Check the PO number with the vendor and Purchasing.")
     problems = []
     if a.vendor and a.po.vendor_id != a.vendor.vendor_id:

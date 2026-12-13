@@ -151,6 +151,7 @@ def code_document(ref: Reference, policy: Policy, a: Analysis, confirmed: dict |
     items: list[_Item] = []
     deductions = ZERO
     tax_lines = ZERO
+    receipt_unaccrued = False
     for m in a.line_matches:
         ln = m.line
         if ln.amount is None:
@@ -172,14 +173,19 @@ def code_document(ref: Reference, policy: Policy, a: Analysis, confirmed: dict |
         if m.kind == "goods" and m.po_line and po_ok and ln.quantity is not None:
             pl = m.po_line
             at_po_price = quantize_cents(ln.quantity * pl.unit_price)
-            items.append(_Item(acct.grni, None, at_po_price, f"{pl.item_code} x {ln.quantity} at PO price",
-                               f"PO {a.po.po_number} line {pl.line_no}", taxable, pl.account))
+            if pl.accrued:              # the receipt credited GRNI, so the invoice clears it (POL-AP 11.4)
+                goods, goods_dept, tax_account = acct.grni, None, pl.account
+            else:                       # no receipt accrual in this ledger: the goods are recorded on the invoice
+                goods, goods_dept, tax_account = pl.account, dept_for(pl.account, a.po.department), None
+                receipt_unaccrued = True
+            items.append(_Item(goods, goods_dept, at_po_price, f"{pl.item_code} x {ln.quantity} at PO price",
+                               f"PO {a.po.po_number} line {pl.line_no}", taxable, tax_account))
             variance = ln.amount - at_po_price
             if variance:
                 target = acct.ppv if pl.account in acct.inventory else pl.account
                 items.append(_Item(target, dept_for(target, a.po.department), variance,
                                    f"price variance {pl.item_code}", "match tolerance (POL-AP 7.1)", False))
-            plan.line_coding.append(LineCoding(ln.index, acct.grni, None, a.po.po_number, pl.line_no))
+            plan.line_coding.append(LineCoding(ln.index, goods, goods_dept, a.po.po_number, pl.line_no))
             continue
         account, department, source = base, base_dept, base_source
         price = unit_price_of(ln)
@@ -254,7 +260,11 @@ def code_document(ref: Reference, policy: Policy, a: Analysis, confirmed: dict |
     if debited != f.total:
         plan.problems.append(f"the coded amounts {money(debited)} do not add up to the total {money(f.total)} "
                              f"(difference {money(f.total - debited)})")
-    if po_ok:
+    if po_ok and receipt_unaccrued:
+        plan.treatments.insert(0, f"goods received on PO {a.po.po_number} are recorded at the PO price in their PO "
+                                  f"line's account: the receipt has no accrual in this ledger, so there is no goods "
+                                  f"received not invoiced ({acct.grni}) balance to clear")
+    elif po_ok:
         plan.treatments.insert(0, f"goods received on PO {a.po.po_number} clear goods received not invoiced "
                                   f"({acct.grni}) at the PO price (POL-AP 11.4)")
     elif base_source.startswith("contract"):

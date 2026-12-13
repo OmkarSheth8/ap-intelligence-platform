@@ -4,9 +4,9 @@
 
 | Data | Where it goes | How long |
 |---|---|---|
-| Files you upload | Your session's private folder on the server (named by document id) | Until you press **Reset demo**, or 120 minutes after your last activity, when the folder is deleted |
+| Files you upload | Your session's private folder on the server (named by document id) | Deleted by a sweep once the session has been unused for 120 minutes; the sweep runs when a new session starts, so a closed tab is not deleted at that moment |
 | Your session's ledger (corrections, approvals, postings, payments, audit log) | A private SQLite file in the same folder | Same as above |
-| Assistant conversation | Your browser session's memory on the server | Until reset or the session ends |
+| Assistant conversation and batch history | Your browser session's memory on the server | Until the browser session ends (a new tab or a reload starts a new one) |
 | Text of an uploaded document (live AI on) | Sent to OpenAI's Responses API for extraction; PDFs as the file, Word and Excel as the text the app read | Sent with `store=false`; OpenAI's API data-retention terms apply (abuse-monitoring logs may be kept for a limited period) |
 | Assistant question and the selected records (live AI on) | Sent to OpenAI's Responses API | As above |
 | The question's text for retrieval (live AI on) | Sent to OpenAI's embeddings API | As above |

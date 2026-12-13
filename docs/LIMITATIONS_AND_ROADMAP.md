@@ -9,13 +9,20 @@
   authentication, so one visitor plays every role. Segregation of duties is enforced between roles, not between
   real people.
 - **Not in the app.** Closing and reopening periods, the vendor master list, the control matrix across documents
-  and the measured evaluation results are not pages (the five-page redesign, DEC-054). Period control and every
-  safeguard remain in the backend and its tests; the evaluation evidence is in `evaluation/results/` and
+  and the measured evaluation results are not pages (DEC-054, DEC-055). Period control and every safeguard remain
+  in the backend and its tests; the evaluation evidence is in `evaluation/results/` and
   [EVALUATION.md](EVALUATION.md).
-- **Phones.** Every page fits a 390 px screen without sideways scrolling, but on Process Invoices the invoice
-  comes after the upload area, so it needs scrolling.
+- **Only recorded documents can be read while live AI is off.** The public demo has no live AI, so only the eight
+  files in `data/samples/` (recorded extractions) are read. Any other upload is listed as not read, with the
+  reason, and nothing is registered for it.
+- **A session starts empty (DEC-055).** Duplicate detection therefore covers the invoices of the session only, and
+  purchase-order and contract consumption starts at zero. Receipts carry no accrual, so a received purchase-order
+  invoice debits the PO line's account (inventory) directly instead of clearing goods received not invoiced. There
+  is no opening cash, so recording a payment makes cash negative; the balance sheet says so.
+- **Deletion is not immediate.** A session's files are removed by a sweep once they have been unused for 120
+  minutes; the sweep runs when a new session starts. Closing a tab does not delete them at that moment.
 - **The assistant cannot rank spending by category.** It has no read-only tool for spend by account; asked about
-  categories, it answers from the coding policy. Spend by category is on the Dashboard.
+  categories, it answers from the coding policy.
 - **No OCR.** Image-only documents are refused for extraction and routed to a person, rather than read.
 - **Measured on a small set.** Extraction, workflow and assistant results come from 8 designed samples, 11
   fixtures, 32 retrieval questions and 24 assistant questions. They show the system behaves as designed on those

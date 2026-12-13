@@ -58,12 +58,15 @@ class Environment:
     template: Path
 
     @classmethod
-    def load(cls, root: Path | None = None, *, template_cache: Path | None = None) -> Environment:
+    def load(cls, root: Path | None = None, *, template_cache: Path | None = None,
+             history: bool = False) -> Environment:
+        """Sessions start from reference data only (no invoices, entries or balances). ``history`` seeds a
+        year of synthetic transactions instead: a fixture for engine tests and evaluations, never for visitors."""
         loaded = load_settings(root)
         paths = loaded.settings.paths
         return cls(loaded, load_policy(loaded.root), load_setup(loaded),
                    RecordedExtractions(loaded.path(paths.recorded_extractions), writable=False),
-                   template_for(loaded.path(paths.company_dir), template_cache))
+                   template_for(loaded.path(paths.company_dir), template_cache, history=history))
 
     @property
     def as_of(self) -> date:
@@ -246,6 +249,10 @@ class Session:
             wf.set_period(conn, period, status=status, actor=actor, reason=reason)
 
     # ------------------------------------------------------------------------------ reports
+
+    def cash_flow(self) -> st.CashFlow:
+        with self.reader() as conn:
+            return st.cash_flow(conn, (self.policy.accounting.accounts.cash,), start=self.env.fiscal_year_start, end=self.env.as_of)
 
     def reconciliations(self) -> list[st.Reconciliation]:
         accounts = self.policy.accounting.accounts
