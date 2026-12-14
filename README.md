@@ -1,5 +1,9 @@
 # AP Intelligence Platform
 
+[![Launch Live Application](https://img.shields.io/badge/Launch%20Live%20Application-2563EB?style=for-the-badge&logo=streamlit&logoColor=white)](https://ap-intelligence.streamlit.app)
+
+**Live application:** [https://ap-intelligence.streamlit.app](https://ap-intelligence.streamlit.app)
+
 **AI-assisted accounts payable, from vendor invoice to financial statements.** The AI reads the documents.
 Deterministic code makes every financial decision: controls, coding, approval routing, journal entries and
 holds. A read-only assistant explains the results with citations.
